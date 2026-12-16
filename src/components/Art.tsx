@@ -3,14 +3,12 @@ import type { Trip } from '../types';
 import { cx } from './ui';
 
 export function Logo({ className }: { className?: string }) {
-  // Rondelek: biała emalia, czarny rant i rączka, pinezka w środku, para nad garnkiem w kolorze tekstu
+  // Rondelek: biała emalia, czarny rant i rączka, para nad garnkiem w kolorze tekstu
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
       <path d="M41 31h15a3.5 3.5 0 0 1 0 7H41z" fill="#000" />
       <path d="M8 27h34v13a11 11 0 0 1-11 11H19A11 11 0 0 1 8 40z" fill="#E5EBE4" stroke="#000" strokeWidth="3" strokeLinejoin="round" />
       <rect x="4" y="23" width="42" height="6" rx="3" fill="#000" />
-      <path d="M25 46s-6.5-6.6-6.5-11a6.5 6.5 0 0 1 13 0c0 4.4-6.5 11-6.5 11z" fill="#FF6B4A" />
-      <circle cx="25" cy="35" r="2.4" fill="#E5EBE4" />
       <path d="M16 17c2-2 2-4 0-6M25 17c2-2 2-4 0-6M34 17c2-2 2-4 0-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
