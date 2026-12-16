@@ -35,4 +35,4 @@ Jeśli wrzucisz do repozytorium cały kod źródłowy (razem z ukrytym folderem 
 - `DESIGN.md` — kolory, typografia i komponenty,
 - `src/lib/parser.ts` — importer planów z ChatGPT.
 
-Mapa: © OpenStreetMap, kafelki CARTO.
+Mapa: © OpenStreetMap.

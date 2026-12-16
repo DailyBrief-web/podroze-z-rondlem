@@ -4,7 +4,7 @@ import type { Trip } from '../types';
 import { useStore } from '../lib/store';
 import { daysBetween, download, fmtRange, nextTrip, plural, pointsDone, todayISO, tripStats, yearOf } from '../lib/utils';
 import { Cover } from '../components/Art';
-import { Badge, Button, Card, LinkButton, SectionTitle, Stars, cx, inputCls, useToast } from '../components/ui';
+import { Badge, Button, Card, LinkButton, SectionTitle, Stars, cx, useToast } from '../components/ui';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -265,6 +265,12 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
       ) : (
         <section>
           <SectionTitle eyebrow="Archiwum wspomnień">Gdzie już byliśmy</SectionTitle>
+          {!archive.length ? (
+            <Card className="p-8 text-center">
+              <p className="font-display text-xl font-semibold">Archiwum jest jeszcze puste</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">Po powrocie z wyprawy otwórz ją i wybierz <b>Więcej → Przenieś do historii</b>. Pojawią się tu wspomnienia, galeria, oceny i to, co udało się zrealizować.</p>
+            </Card>
+          ) : (<>
           <div className="mb-6 flex flex-wrap gap-2">
             {[
               ['year', 'Rok', years],
@@ -276,7 +282,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
                 aria-label={label as string}
                 value={f[k as keyof typeof f]}
                 onChange={(e) => setF({ ...f, [k as string]: e.target.value })}
-                className={cx(inputCls, 'w-auto min-w-[140px]')}
+                className="h-10 min-w-[150px] rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-copper focus:outline-none"
               >
                 <option value="">{label as string}: wszystkie</option>
                 {(opts as string[]).map((o) => <option key={o} value={o}>{o}</option>)}
@@ -289,6 +295,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
           ) : (
             <p className="text-ink-soft">Brak podróży dla tych filtrów.</p>
           )}
+          </>)}
         </section>
       )}
 

@@ -48,10 +48,10 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
     if (!el.current || map.current) return;
     const m = L.map(el.current, { zoomControl: false, attributionControl: true, scrollWheelZoom: true, tap: true } as L.MapOptions);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // Kafelki OpenStreetMap — bez klucza API (CARTO zaczęło wymagać klucza)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);
     m.setView([42, 43.5], 7);
     m.on('click', (e: L.LeafletMouseEvent) => cbs.current.onMapClick?.(e.latlng.lat, e.latlng.lng));

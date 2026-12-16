@@ -93,6 +93,8 @@ h1, h2, h3, .font-display {
 .leaflet-popup-tip { box-shadow: none; }
 .leaflet-container a.leaflet-popup-close-button { color: #fff; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 999px; background: rgba(28,42,57,.55); font: 600 16px/22px var(--font-sans); }
 .leaflet-control-attribution { font-size: 10px; }
+/* stonowane kolory mapy OSM, żeby pasowały do palety */
+.leaflet-tile-pane { filter: saturate(0.7) sepia(0.12) brightness(1.02); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .anim-rise { animation: rise 0.25s ease both; }

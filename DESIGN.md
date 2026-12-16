@@ -75,4 +75,4 @@ Skala 4 px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. Odstęp między sekcjami stron
 - Ikony: **Lucide**, 18 px w UI, 16 px w chipach, obrys 2. Żadnych emoji jako ikon.
 - Logo: autorski znak — rondel (garnek z rączką) z pinezką mapy w środku, kreska `ink`, pinezka `copper`.
 - Okładki: zdjęcie użytkownika albo generowana ilustracja (warstwy gór/morza w kolorach palety), zawsze z napisem na stałym tle, nie na zdjęciu bez przyciemnienia.
-- Mapa: kafelki CARTO Voyager (OpenStreetMap) — stonowane, nie kłócą się z paletą.
+- Mapa: kafelki OpenStreetMap (bez klucza API), przygaszone filtrem CSS, żeby nie kłóciły się z paletą.
