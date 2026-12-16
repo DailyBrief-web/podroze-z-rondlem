@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Save } from 'lucide-react';
 import { StoreProvider, go, useRoute, useStore } from './lib/store';
 import { readShared } from './lib/media';
 import { daysBetween, fmtRange, nextTrip, plural, todayISO } from './lib/utils';
 import { BottomNav, TopNav } from './components/Nav';
 import { Button, LinkButton, ToastProvider, useToast } from './components/ui';
-import Dashboard from './pages/Dashboard';
+import Home from './pages/Home';
+import { Finished, Planned } from './pages/Worlds';
 import TripView from './pages/TripView';
 import NewTrip, { TripForm } from './pages/Editor';
 
@@ -35,7 +36,7 @@ function Today() {
           </div>
         </>
       ) : (
-        <LinkButton href="#/new" variant="primary" className="mt-6">Zaplanuj podróż</LinkButton>
+        <LinkButton href="#/planowane/dodaj" variant="primary" className="mt-6">Zaplanuj wycieczkę</LinkButton>
       )}
     </div>
   );
@@ -74,7 +75,7 @@ function NotFound({ text = 'Nie ma takiej strony.' }: { text?: string }) {
     <div className="mx-auto max-w-xl px-4 pt-16">
       <h1 className="text-[56px] leading-[0.95] md:text-4xl">Zgubiliśmy drogę</h1>
       <p className="mt-2 text-ink-soft">{text}</p>
-      <LinkButton href="#/" variant="primary" className="mt-6">Wróć do wypraw</LinkButton>
+      <LinkButton href="#/" variant="primary" className="mt-6">Wróć na start</LinkButton>
     </div>
   );
 }
@@ -85,11 +86,16 @@ function Routes() {
   const [a, b, c] = route.parts;
   const key = route.parts.join('/');
 
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [key]);
+  useLayoutEffect(() => { window.scrollTo({ top: 0 }); }, [key]);
+  // stare adresy z poprzedniej wersji
+  useEffect(() => { if (!a && route.query.get('tab') === 'archive') go('/zakonczone', true); }, [a, route.query]);
 
+  const archived = a === 'trip' && b ? store.get(b)?.status === 'archive' : false;
   let page;
-  if (!a) page = <Dashboard tab={route.query.get('tab') === 'archive' ? 'archive' : 'upcoming'} />;
-  else if (a === 'new') page = <NewTrip />;
+  if (!a) page = <Home />;
+  else if (a === 'planowane') page = <Planned view={b || ''} />;
+  else if (a === 'zakonczone') page = <Finished />;
+  else if (a === 'new') page = <NewTrip mode={route.query.get('mode')} />;
   else if (a === 'today') page = <Today />;
   else if (a === 'share' && b) page = <Shared data={b} day={route.query.get('day')} />;
   else if (a === 'trip' && b) {
@@ -98,7 +104,7 @@ function Routes() {
     else if (c === 'edit')
       page = (
         <div className="mx-auto max-w-[1200px] px-4 pt-8 md:px-6">
-          <div className="mb-6"><p className="text-ink-soft">Edytujesz podróż</p><h1 className="text-3xl">{trip.title}</h1></div>
+          <div className="mb-6"><a href={`#/trip/${trip.id}`} className="text-sm font-bold text-ink-soft hover:text-ink">Wróć do wycieczki</a><p className="mt-4 text-ink-soft">Edytujesz wycieczkę</p><h1 className="text-3xl">{trip.title}</h1></div>
           <TripForm key={trip.id} initial={trip} isNew={false} />
         </div>
       );
@@ -107,9 +113,9 @@ function Routes() {
 
   return (
     <div className="min-h-dvh pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
-      <TopNav route={route} />
+      <TopNav route={route} archived={archived} />
       <main>{page}</main>
-      <BottomNav route={route} />
+      <BottomNav route={route} archived={archived} />
     </div>
   );
 }

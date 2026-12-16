@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { ReactNode } from 'react';
 import type { Trip, TripsFile } from '../types';
 import bundled from '../../public/trips.json';
@@ -134,10 +135,43 @@ const readRoute = (): Route => {
   const [path, q = ''] = raw.split('?');
   return { parts: path.split('/').filter(Boolean), query: new URLSearchParams(q) };
 };
+/* Warstwy: start (0) → świat planowanych / zakończonych (1) → wycieczka, dodawanie (2) → edycja (3). */
+const SUB = ['', 'kalendarz', 'dodaj'];
+const depthOf = (r: Route) => {
+  const [a, , c] = r.parts;
+  if (!a) return 0;
+  if (a === 'planowane' || a === 'zakonczone' || a === 'today') return 1;
+  if (a === 'trip' && c === 'edit') return 3;
+  return 2;
+};
+type Vt = 'forward' | 'back' | 'next' | 'prev' | null;
+const transitionKind = (from: Route, to: Route): Vt => {
+  const d1 = depthOf(from), d2 = depthOf(to);
+  if (d2 > d1) return 'forward';
+  if (d2 < d1) return 'back';
+  if (from.parts[0] !== to.parts[0]) return 'next';
+  if (from.parts[0] === 'planowane') {
+    const i1 = SUB.indexOf(from.parts[1] || ''), i2 = SUB.indexOf(to.parts[1] || '');
+    if (i1 !== i2) return i2 > i1 ? 'next' : 'prev';
+  }
+  return null; // np. zmiana dnia w tej samej wycieczce: bez animacji warstw
+};
+type StartVt = (cb: () => void) => { finished: Promise<void> };
+
 export function useRoute() {
   const [route, setRoute] = useState(readRoute);
   useEffect(() => {
-    const on = () => setRoute(readRoute());
+    let cur = readRoute();
+    const on = () => {
+      const next = readRoute();
+      const kind = transitionKind(cur, next);
+      cur = next;
+      const start = (document as Document & { startViewTransition?: StartVt }).startViewTransition?.bind(document);
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!kind || !start || calm) return setRoute(next);
+      document.documentElement.dataset.vt = kind;
+      start(() => flushSync(() => setRoute(next))).finished.finally(() => { delete document.documentElement.dataset.vt; });
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);

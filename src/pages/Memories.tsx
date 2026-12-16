@@ -96,7 +96,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
                   <button type="button" className="block aspect-[4/3] w-full" onClick={() => setLightbox(i)} aria-label={`Powiększ: ${g.caption || 'zdjęcie'}`}>
                     <PhotoImg src={g.src} alt={g.caption || 'Zdjęcie z podróży'} className="h-full w-full" />
                   </button>
-                  {g.caption && <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-ink/75 px-2.5 py-1.5 text-xs font-medium text-white">{g.caption}</figcaption>}
+                  {g.caption && <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/75 px-2.5 py-1.5 text-xs font-medium text-white">{g.caption}</figcaption>}
                   {!readOnly && (
                     <button type="button" onClick={() => editMem((m) => { m.gallery = m.gallery.filter((x) => x.id !== g.id); })}
                       className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full bg-surface/90 text-danger opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100" aria-label="Usuń zdjęcie">
@@ -176,7 +176,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
             {places.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full', r.done ? 'bg-ok text-white' : 'border border-line')}>{r.done && <Check size={12} strokeWidth={3} />}</span>
+                  <span className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full', r.done ? 'bg-ok text-black' : 'border border-line')}>{r.done && <Check size={12} strokeWidth={3} />}</span>
                   <span className="min-w-0"><span className={cx('block truncate text-sm font-semibold', !r.done && 'text-ink-soft')}>{r.name}</span><span className="text-xs text-ink-soft">{r.sub}</span></span>
                 </span>
                 <Stars value={r.rating} size={14} onChange={readOnly ? undefined : (v) => setRating(r, v)} />
@@ -187,7 +187,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
       </aside>
 
       {lightbox !== null && mem.gallery[lightbox] && (
-        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-ink/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
           <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white" aria-label="Zamknij"><X size={20} /></button>
           <figure className="max-h-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <PhotoImg src={mem.gallery[lightbox].src} alt={mem.gallery[lightbox].caption || ''} className="max-h-[80vh] w-full rounded-xl" />

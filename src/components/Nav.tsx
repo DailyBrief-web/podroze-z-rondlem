@@ -1,80 +1,82 @@
-import { Archive, CalendarCheck, Compass, Plus } from 'lucide-react';
+import { CalendarRange, Home, Mountain, Plus } from 'lucide-react';
 import type { Route } from '../lib/store';
 import { Logo } from './Art';
 import { cx } from './ui';
 
-type Key = 'upcoming' | 'archive' | 'new' | 'today' | null;
+type Key = 'home' | 'planned' | 'finished' | 'add' | null;
 
-export function activeKey(route: Route): Key {
-  const [a] = route.parts;
-  if (!a) return route.query.get('tab') === 'archive' ? 'archive' : 'upcoming';
-  if (a === 'new') return 'new';
-  if (a === 'today') return 'today';
+export function activeKey(route: Route, archived?: boolean): Key {
+  const [a, b] = route.parts;
+  if (!a) return 'home';
+  if (a === 'planowane') return b === 'dodaj' ? 'add' : 'planned';
+  if (a === 'zakonczone') return 'finished';
+  if (a === 'new') return 'add';
+  if (a === 'trip' || a === 'today') return archived ? 'finished' : 'planned';
   return null;
 }
 
-const ITEMS = [
-  { key: 'upcoming', href: '#/', label: 'Nadchodzące wyprawy', short: 'Wyprawy', Icon: Compass },
-  { key: 'archive', href: '#/?tab=archive', label: 'Historia podróży', short: 'Archiwum', Icon: Archive },
-  { key: 'new', href: '#/new', label: 'Dodaj nową podróż', short: 'Dodaj', Icon: Plus },
+const TOP = [
+  { key: 'planned', href: '#/planowane', label: 'Wycieczki planowane' },
+  { key: 'finished', href: '#/zakonczone', label: 'Wycieczki zakończone' },
 ] as const;
 
-export function TopNav({ route }: { route: Route }) {
-  const k = activeKey(route);
+export function TopNav({ route, archived }: { route: Route; archived?: boolean }) {
+  const k = activeKey(route, archived);
   return (
-    <header className="sticky top-0 z-[1100] bg-brand text-white" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-4 md:px-6">
-        <a href="#/" className="flex items-center gap-2 text-white" aria-label="Podróże z Rondlem, strona główna">
-          <Logo className="h-10 w-10" />
-          <span className="font-display text-[26px] font-extrabold leading-none">Podróże z Rondlem</span>
+    <header className="vt-topnav sticky top-0 z-[1100] bg-surface" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+      <div className="flex h-16 items-stretch">
+        <a
+          href="#/"
+          className="flex items-center gap-2.5 bg-brand pl-4 pr-5 text-black md:min-w-[260px] md:pl-8"
+          aria-label="Podróże z Rondlem, strona startowa"
+        >
+          <Logo className="h-11 w-11" />
+          <span className="font-display text-[15px] font-bold leading-[1.05]">Podróże<br />z Rondlem</span>
         </a>
-        <nav className="ml-auto hidden items-stretch self-stretch md:flex" aria-label="Główna nawigacja">
-          {ITEMS.map(({ key, href, label }) => (
+        <nav className="ml-auto hidden items-stretch gap-2 pr-6 md:flex" aria-label="Główna nawigacja">
+          {TOP.map(({ key, href, label }) => (
             <a
               key={key}
               href={href}
               aria-current={k === key ? 'page' : undefined}
               className={cx(
-                'inline-flex items-center border-b-4 px-3 pt-1 text-sm font-semibold transition-colors',
-                k === key ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white',
+                'inline-flex items-center border-b-4 px-5 pt-1 text-[15px] font-bold transition-colors',
+                k === key ? 'border-brand text-ink' : 'border-transparent text-ink-soft hover:text-ink',
               )}
             >
               {label}
             </a>
           ))}
-          <a
-            href="#/today"
-            className={cx(
-              'my-3 ml-3 inline-flex items-center gap-1.5 rounded-md px-3.5 text-sm font-bold transition-colors',
-              k === 'today' ? 'bg-ink text-white' : 'bg-white text-brand-deep hover:bg-paper-2',
-            )}
-          >
-            <CalendarCheck size={16} aria-hidden /> Dzisiaj w trasie
-          </a>
         </nav>
       </div>
     </header>
   );
 }
 
-export function BottomNav({ route }: { route: Route }) {
-  const k = activeKey(route);
-  const items = [...ITEMS, { key: 'today', href: '#/today', label: 'Dzisiaj w trasie', short: 'Dzisiaj', Icon: CalendarCheck }] as const;
+const BOTTOM = [
+  { key: 'home', href: '#/', short: 'Start', Icon: Home },
+  { key: 'planned', href: '#/planowane', short: 'Planowane', Icon: CalendarRange },
+  { key: 'finished', href: '#/zakonczone', short: 'Zakończone', Icon: Mountain },
+  { key: 'add', href: '#/planowane/dodaj', short: 'Dodaj', Icon: Plus },
+] as const;
+
+export function BottomNav({ route, archived }: { route: Route; archived?: boolean }) {
+  const k = activeKey(route, archived);
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-[1100] border-t-4 border-brand bg-surface md:hidden"
+      className="vt-botnav fixed inset-x-0 bottom-0 z-[1100] border-t border-line bg-surface md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Nawigacja"
     >
       <div className="grid h-16 grid-cols-4">
-        {items.map(({ key, href, short, Icon }) => (
+        {BOTTOM.map(({ key, href, short, Icon }) => (
           <a
             key={key}
             href={href}
             aria-current={k === key ? 'page' : undefined}
-            className={cx('flex flex-col items-center justify-center gap-0.5 text-[12px] font-semibold', k === key ? 'text-brand-deep' : 'text-ink-soft')}
+            className={cx('flex flex-col items-center justify-center gap-0.5 text-[12px] font-bold', k === key ? 'text-brand' : 'text-ink-soft')}
           >
-            <span className={cx('grid h-7 w-12 place-items-center rounded-md transition-colors', k === key && 'bg-brand text-white')}>
+            <span className={cx('grid h-7 w-12 place-items-center rounded-md transition-colors', k === key && 'bg-brand text-black')}>
               <Icon size={19} aria-hidden />
             </span>
             {short}

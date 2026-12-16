@@ -35,15 +35,15 @@ function popupHtml(s: Stop, labelByDay?: boolean) {
     ? `<img src="${esc(s.photo)}" alt="" style="width:100%;height:120px;object-fit:cover;display:block">`
     : `<div style="height:6px;background:${cat.pin}"></div>`;
   const link = s.link
-    ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;color:#193690;font-weight:600;font-size:13px">${esc(s.linkLabel || 'Link')}</a>`
+    ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;color:#00D538;font-weight:600;font-size:13px">${esc(s.linkLabel || 'Link')}</a>`
     : '';
   return `${photo}<div style="padding:12px 14px 14px">
     <div style="font-size:13px;font-weight:700;color:${cat.pin}">${esc(cat.label)}${labelByDay ? `, dzień ${s.dayIndex + 1}` : ''}${s.time ? `, ${esc(s.time)}` : ''}</div>
-    <div style="font-family:var(--font-display);font-size:24px;line-height:26px;font-weight:800;color:#14213D;margin:3px 0 4px">${esc(s.title)}</div>
-    ${s.desc ? `<div style="color:#4B5872;font-size:13px;line-height:19px;max-height:96px;overflow:auto">${esc(s.desc)}</div>` : ''}
-    <div style="margin-top:8px;font-size:12px;color:#4B5872;font-variant-numeric:tabular-nums">GPS: ${fmtGps(s.lat, s.lng)}</div>
+    <div style="font-family:var(--font-display);font-size:17px;line-height:22px;font-weight:700;color:#E5EBE4;margin:3px 0 4px">${esc(s.title)}</div>
+    ${s.desc ? `<div style="color:#A7ADA8;font-size:13px;line-height:19px;max-height:96px;overflow:auto">${esc(s.desc)}</div>` : ''}
+    <div style="margin-top:8px;font-size:12px;color:#A7ADA8;font-variant-numeric:tabular-nums">GPS: ${fmtGps(s.lat, s.lng)}</div>
     ${link}
-    <a href="${mapsUrl(s.lat, s.lng)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:36px;border-radius:6px;background:#2245B5;color:#fff;font-weight:600;font-size:13px;text-decoration:none">Nawiguj w Google Maps</a>
+    <a href="${mapsUrl(s.lat, s.lng)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:36px;border-radius:6px;background:#00D538;color:#000;font-weight:700;font-size:13px;text-decoration:none">Nawiguj w Google Maps</a>
   </div>`;
 }
 
@@ -115,6 +115,9 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
       window.clearTimeout(watchdog);
       window.clearTimeout(timer);
       ro.disconnect();
+      // zatrzymaj animacje przybliżania, zanim mapa zniknie (np. przy przejściu między warstwami)
+      m.stop();
+      m.off();
       m.remove();
       map.current = null;
     };
@@ -129,7 +132,7 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
     const numbered = stops.filter((s) => s.n > 0);
     if (route && numbered.length > 1) {
       L.polyline(numbered.map((s) => [s.lat, s.lng] as [number, number]), {
-        color: '#2245B5', weight: 3, opacity: 0.85, dashArray: '6 8', lineCap: 'round',
+        color: '#00D538', weight: 3, opacity: 0.85, dashArray: '6 8', lineCap: 'round',
       }).addTo(g);
     }
     stops.forEach((s) => {
@@ -155,11 +158,13 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
     const m = map.current;
     if (!m) return;
     const pts = stops.map((s) => [s.lat, s.lng] as [number, number]);
-    requestAnimationFrame(() => {
+    const raf = requestAnimationFrame(() => {
+      if (map.current !== m) return;
       m.invalidateSize();
       if (pts.length === 1) m.setView(pts[0], 14);
       else if (pts.length > 1) m.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 15 });
     });
+    return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitKey]);
 
