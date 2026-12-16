@@ -48,7 +48,7 @@ function Box({ title, children, action }: { title: string; children: ReactNode; 
   return (
     <Card className="p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="text-xl">{title}</h2>
         {action}
       </div>
       {children}
@@ -173,12 +173,12 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
           <div className="flex flex-wrap items-center gap-2">
             {COVER_THEMES.map(([k, l]) => (
               <button key={k} type="button" onClick={() => set((x) => { x.cover = { theme: k }; })}
-                className={cx('overflow-hidden rounded-lg border-2', !t.cover?.src && t.cover?.theme === k ? 'border-copper' : 'border-transparent')} title={l} aria-label={`Okładka: ${l}`}>
+                className={cx('overflow-hidden rounded-lg border-2', !t.cover?.src && t.cover?.theme === k ? 'border-brand' : 'border-transparent')} title={l} aria-label={`Okładka: ${l}`}>
                 <Scene theme={k} className="h-12 w-20" />
               </button>
             ))}
             <Button type="button" size="sm" onClick={() => coverFile.current?.click()}><FileUp size={14} aria-hidden /> Własne zdjęcie</Button>
-            {t.cover?.src && <Badge tone="sage"><CheckCircle2 size={13} /> zdjęcie ustawione</Badge>}
+            {t.cover?.src && <Badge tone="ok"><CheckCircle2 size={13} /> zdjęcie ustawione</Badge>}
             <input ref={coverFile} type="file" accept="image/*" hidden onChange={async (e) => {
               const f = e.target.files?.[0]; e.target.value = '';
               if (f) { const src = await compressImage(f, 1600, 0.78); set((x) => { x.cover = { src }; }); }
@@ -212,7 +212,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
       {/* DNI */}
       <Card className="p-5 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-semibold">Dni podróży</h2>
+          <h2 className="text-xl">Dni podróży</h2>
           <Button size="sm" onClick={() => { set((x) => { const last = x.days[x.days.length - 1]; x.days.push(emptyDay(last ? addDays(last.date, 1) : x.start)); }); setDi(t.days.length); }}>
             <Plus size={14} /> Dodaj dzień
           </Button>
@@ -220,8 +220,8 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
         <div className="no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1">
           {t.days.map((d, i) => (
             <button key={d.id} type="button" onClick={() => { setDi(i); setPick(null); }}
-              className={cx('shrink-0 rounded-full border px-3.5 py-1.5 text-sm', i === di ? 'border-copper bg-copper text-white' : 'border-line bg-surface hover:border-copper')}>
-              <b>Dzień {i + 1}</b> <span className={i === di ? 'text-white/90' : 'text-ink-soft'}>{fmtDayShort(d.date)}{d.city ? ` · ${d.city}` : ''}</span>
+              className={cx('shrink-0 rounded-md px-3.5 py-1.5 text-sm', i === di ? 'bg-brand text-white' : 'bg-paper-2 hover:bg-brand-soft')}>
+              <b>Dzień {i + 1}</b> <span className={i === di ? 'text-white/90' : 'text-ink-soft'}>{fmtDayShort(d.date)}{d.city ? `, ${d.city}` : ''}</span>
             </button>
           ))}
         </div>
@@ -243,14 +243,14 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
               {/* Punkty */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Harmonogram</h3>
+                  <h3 className="text-lg">Harmonogram</h3>
                   <Button size="sm" onClick={() => setDay((d) => { d.points.push({ id: uid('p'), time: '', title: '', category: 'zabytek' }); })}><Plus size={14} /> Punkt</Button>
                 </div>
                 <div className="space-y-3">
                   {day.points.map((p, i) => {
                     const up = (fn: (x: Point) => void) => setDay((d) => fn(d.points[i]));
                     return (
-                      <div key={p.id} className={cx('rounded-xl border p-3', pick?.id === p.id ? 'border-copper' : 'border-line')}>
+                      <div key={p.id} className={cx('rounded-xl border p-3', pick?.id === p.id ? 'border-brand' : 'border-line')}>
                         <div className="grid gap-2 sm:grid-cols-[130px_1fr_150px_auto] sm:items-end">
                           <Field label="Godzina"><input className={cx(inputCls, 'tnum')} value={p.time} onChange={(e) => up((x) => { x.time = e.target.value; })} placeholder="11:00–12:00" /></Field>
                           <Field label="Nazwa"><input className={inputCls} value={p.title} onChange={(e) => up((x) => { x.title = e.target.value; })} /></Field>
@@ -285,7 +285,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
               {/* Wycieczki */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Wycieczki zorganizowane / transfery</h3>
+                  <h3 className="text-lg">Wycieczki zorganizowane / transfery</h3>
                   <Button size="sm" onClick={() => setDay((d) => { d.tours.push({ id: uid('t'), title: d.title, status: 'wykupiona', provider: 'GetYourGuide' }); })}><Plus size={14} /> Wycieczka</Button>
                 </div>
                 <div className="space-y-3">
@@ -322,14 +322,14 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
               {/* Restauracje */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Kącik Rondla — restauracje</h3>
+                  <h3 className="text-lg">Restauracje</h3>
                   <Button size="sm" onClick={() => setDay((d) => { d.restaurants.push({ id: uid('r'), meal: 'Obiad', name: '', dishes: [] }); })}><Plus size={14} /> Restauracja</Button>
                 </div>
                 <div className="space-y-3">
                   {day.restaurants.map((r, i) => {
                     const up = (fn: (x: Restaurant) => void) => setDay((d) => fn(d.restaurants[i]));
                     return (
-                      <div key={r.id} className="rounded-xl border border-[#F0DFC6] bg-saffron-soft/40 p-3">
+                      <div key={r.id} className="rounded-lg bg-food-soft p-3">
                         <div className="grid gap-2 sm:grid-cols-[130px_100px_1fr_auto] sm:items-end">
                           <Field label="Posiłek"><input className={inputCls} list="meals" value={r.meal} onChange={(e) => up((x) => { x.meal = e.target.value; })} /></Field>
                           <Field label="Godzina"><input className={cx(inputCls, 'tnum')} value={r.time || ''} onChange={(e) => up((x) => { x.time = e.target.value; })} /></Field>
@@ -379,8 +379,8 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
 
             <div>
               <div className="lg:sticky lg:top-24">
-                <div className="mb-2 text-sm font-semibold">Podgląd mapy dnia {pick && <span className="text-copper-deep">— kliknij miejsce, żeby ustawić GPS</span>}</div>
-                <TripMap stops={stops} fitKey={`${di}-${stops.length}`} onMapClick={onMapClick} className={cx('h-[360px] lg:h-[520px]', pick && 'ring-2 ring-copper [&_.leaflet-container]:cursor-crosshair')} />
+                <div className="mb-2 text-sm font-semibold">Podgląd mapy dnia {pick && <span className="text-brand-deep">— kliknij miejsce, żeby ustawić GPS</span>}</div>
+                <TripMap stops={stops} fitKey={`${di}-${stops.length}`} onMapClick={onMapClick} className={cx('h-[360px] lg:h-[520px]', pick && 'ring-2 ring-brand [&_.leaflet-container]:cursor-crosshair')} />
               </div>
             </div>
           </div>
@@ -395,7 +395,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
 
       <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-[1050] border-t border-line bg-surface/95 backdrop-blur md:bottom-0">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 md:px-6">
-          <span className="hidden text-sm text-ink-soft sm:block">{t.days.length} dni · {t.days.reduce((s, d) => s + d.points.length, 0)} punktów · zapis w tej przeglądarce</span>
+          <span className="hidden text-sm text-ink-soft sm:block">{t.days.length} dni, {t.days.reduce((s, d) => s + d.points.length, 0)} punktów. Zapis w tej przeglądarce.</span>
           <div className="ml-auto flex gap-2">
             <Button onClick={() => (isNew ? go('/') : go(`/trip/${t.id}`))}>Anuluj</Button>
             <Button variant="primary" onClick={save}><Save size={16} aria-hidden /> Zapisz podróż</Button>
@@ -425,23 +425,22 @@ export default function NewTrip() {
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-8 md:px-6">
       <div className="mb-6">
-        <div className="text-xs font-bold uppercase tracking-[0.12em] text-copper-deep">Nowa podróż</div>
-        <h1 className="text-[32px] font-semibold leading-tight md:text-4xl">Dodaj wyprawę</h1>
+        <h1 className="text-[56px] leading-[0.95] md:text-4xl">Nowa podróż</h1>
       </div>
 
       {mode === 'choose' && (
         <div className="grid gap-4 pb-16 md:grid-cols-2">
-          <button onClick={() => setMode('paste')} className="group rounded-2xl border border-line bg-surface p-6 text-left shadow-card transition-shadow hover:shadow-float">
-            <span className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-copper-soft text-copper-deep"><Bot size={24} aria-hidden /></span>
-            <h2 className="text-2xl font-semibold">Wklej plan z ChatGPT</h2>
+          <button onClick={() => setMode('paste')} className="group rounded-xl border-2 border-line bg-surface p-6 text-left transition-colors hover:border-brand">
+            <span className="mb-4 grid h-12 w-12 place-items-center rounded-md bg-brand text-white"><Bot size={24} aria-hidden /></span>
+            <h2 className="text-2xl">Wklej plan z ChatGPT</h2>
             <p className="mt-2 text-ink-soft">Wklej tekst albo wgraj zapisany plik HTML rozmowy. Aplikacja sama wyłapie dni, godziny, atrakcje, GPS, restauracje, wycieczki i linki. Potem poprawisz to, co trzeba.</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-copper-deep group-hover:underline"><Wand2 size={16} aria-hidden /> Inteligentny importer</span>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline"><Wand2 size={16} aria-hidden /> Importer planów</span>
           </button>
-          <button onClick={() => { setRes(null); setMode('form'); }} className="group rounded-2xl border border-line bg-surface p-6 text-left shadow-card transition-shadow hover:shadow-float">
+          <button onClick={() => { setRes(null); setMode('form'); }} className="group rounded-xl border-2 border-line bg-surface p-6 text-left transition-colors hover:border-brand">
             <span className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-paper-2 text-ink"><ListChecks size={24} aria-hidden /></span>
-            <h2 className="text-2xl font-semibold">Formularz krok po kroku</h2>
+            <h2 className="text-2xl">Formularz krok po kroku</h2>
             <p className="mt-2 text-ink-soft">Tytuł, daty, a potem dzień po dniu: punkty z godzinami, GPS z podglądem na mapie, restauracje i wycieczki. Dobre też dla podróży z archiwum.</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-copper-deep group-hover:underline"><Plus size={16} aria-hidden /> Zacznij od pustej</span>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline"><Plus size={16} aria-hidden /> Zacznij od pustej</span>
           </button>
         </div>
       )}
@@ -449,7 +448,7 @@ export default function NewTrip() {
       {mode === 'paste' && (
         <div className="grid gap-6 pb-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Card className="p-5 md:p-6">
-            <h2 className="mb-1 text-xl font-semibold">Wklej plan</h2>
+            <h2 className="mb-1 text-xl">Wklej plan</h2>
             <p className="mb-3 text-sm text-ink-soft">Cały tekst odpowiedzi z ChatGPT. Najlepiej przyciskiem „Kopiuj” pod odpowiedzią — wtedy zostają też linki.</p>
             <textarea value={text} onChange={(e) => setText(e.target.value)} rows={16} className={cx(inputCls, 'font-mono text-[13px] leading-5')}
               placeholder={'Gruzja 2027 – szczegółowy plan podróży\nTbilisi • Kazbegi • Kutaisi\n\n18 września 2027 (sobota) – Tbilisi: Stare Miasto\nGodzina | Atrakcja\n11:00–12:00 | Pomnik Kroniki Gruzji – … GPS: 41.7708, 44.8105\n…'} aria-label="Tekst planu" />
@@ -460,11 +459,11 @@ export default function NewTrip() {
             </div>
           </Card>
           <Card className="p-5 md:p-6">
-            <h2 className="mb-1 text-xl font-semibold">…albo wgraj plik</h2>
+            <h2 className="mb-1 text-xl">…albo wgraj plik</h2>
             <p className="mb-4 text-sm text-ink-soft">
               Otwórz rozmowę (lub link udostępniania) w przeglądarce, przewiń do końca i zapisz stronę: <b>Ctrl+S → „Strona internetowa, kompletna”</b> (lub „tylko HTML”). Wgraj tutaj plik <code>.html</code> — linki do wycieczek i biletów zostaną odczytane.
             </p>
-            <button onClick={() => file.current?.click()} className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line px-4 py-10 text-ink-soft transition-colors hover:border-copper hover:text-copper-deep">
+            <button onClick={() => file.current?.click()} className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line px-4 py-10 text-ink-soft transition-colors hover:border-brand hover:text-brand-deep">
               <FileUp size={28} aria-hidden />
               <span className="font-semibold">{fileName || 'Wybierz plik .html, .txt lub .md'}</span>
             </button>
@@ -490,9 +489,9 @@ export default function NewTrip() {
           initial={res?.trip || emptyTrip()}
           banner={res && (
             <Card className="overflow-hidden">
-              <div className="flex flex-wrap items-center gap-3 border-b border-line bg-sage-soft/60 px-5 py-3">
-                <CheckCircle2 size={18} className="text-sage" aria-hidden />
-                <b className="text-sage">Plan rozpoznany</b>
+              <div className="flex flex-wrap items-center gap-3 border-b border-line bg-ok-soft/60 px-5 py-3">
+                <CheckCircle2 size={18} className="text-ok" aria-hidden />
+                <b className="text-ok">Plan rozpoznany</b>
                 <span className="text-sm text-ink-soft">Sprawdź i popraw poniżej, potem „Zapisz podróż”.</span>
                 <Button size="sm" variant="quiet" className="ml-auto" onClick={() => setMode('paste')}>Wróć do tekstu</Button>
               </div>
@@ -501,11 +500,11 @@ export default function NewTrip() {
                   ['dni', res.stats.days], ['punktów', res.stats.points], ['z GPS', res.stats.withGps],
                   ['restauracji', res.stats.restaurants], ['wycieczek', res.stats.tours], ['linków', res.stats.links],
                 ].map(([l, n]) => (
-                  <div key={l as string}><div className="font-display text-3xl font-semibold tnum">{n}</div><div className="text-xs text-ink-soft">{l}</div></div>
+                  <div key={l as string}><div className="font-display text-3xl font-extrabold tnum">{n}</div><div className="text-xs text-ink-soft">{l}</div></div>
                 ))}
               </div>
               {res.warnings.map((w) => (
-                <p key={w} className="flex items-start gap-2 border-t border-line px-5 py-2.5 text-sm text-ink-soft"><AlertTriangle size={16} className="mt-0.5 shrink-0 text-saffron-ink" aria-hidden /> {w}</p>
+                <p key={w} className="flex items-start gap-2 border-t border-line px-5 py-2.5 text-sm text-ink-soft"><AlertTriangle size={16} className="mt-0.5 shrink-0 text-food-ink" aria-hidden /> {w}</p>
               ))}
             </Card>
           )}

@@ -35,15 +35,15 @@ function popupHtml(s: Stop, labelByDay?: boolean) {
     ? `<img src="${esc(s.photo)}" alt="" style="width:100%;height:120px;object-fit:cover;display:block">`
     : `<div style="height:6px;background:${cat.pin}"></div>`;
   const link = s.link
-    ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;color:#A94622;font-weight:600;font-size:13px">${esc(s.linkLabel || 'Link')} ↗</a>`
+    ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:6px;color:#193690;font-weight:600;font-size:13px">${esc(s.linkLabel || 'Link')}</a>`
     : '';
   return `${photo}<div style="padding:12px 14px 14px">
-    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6673">${esc(cat.label)}${labelByDay ? ` · Dzień ${s.dayIndex + 1}` : ''}${s.time ? ` · ${esc(s.time)}` : ''}</div>
-    <div style="font-family:var(--font-display);font-size:18px;line-height:23px;font-weight:600;color:#1C2A39;margin:3px 0 4px">${esc(s.title)}</div>
-    ${s.desc ? `<div style="color:#5B6673;font-size:13px;line-height:19px;max-height:96px;overflow:auto">${esc(s.desc)}</div>` : ''}
-    <div style="margin-top:8px;font-size:12px;color:#5B6673;font-variant-numeric:tabular-nums">GPS: ${fmtGps(s.lat, s.lng)}</div>
+    <div style="font-size:13px;font-weight:700;color:${cat.pin}">${esc(cat.label)}${labelByDay ? `, dzień ${s.dayIndex + 1}` : ''}${s.time ? `, ${esc(s.time)}` : ''}</div>
+    <div style="font-family:var(--font-display);font-size:24px;line-height:26px;font-weight:800;color:#14213D;margin:3px 0 4px">${esc(s.title)}</div>
+    ${s.desc ? `<div style="color:#4B5872;font-size:13px;line-height:19px;max-height:96px;overflow:auto">${esc(s.desc)}</div>` : ''}
+    <div style="margin-top:8px;font-size:12px;color:#4B5872;font-variant-numeric:tabular-nums">GPS: ${fmtGps(s.lat, s.lng)}</div>
     ${link}
-    <a href="${mapsUrl(s.lat, s.lng)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:36px;border-radius:8px;background:#B8501F;color:#fff;font-weight:600;font-size:13px;text-decoration:none">Nawiguj w Google Maps ↗</a>
+    <a href="${mapsUrl(s.lat, s.lng)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:36px;border-radius:6px;background:#2245B5;color:#fff;font-weight:600;font-size:13px;text-decoration:none">Nawiguj w Google Maps</a>
   </div>`;
 }
 
@@ -129,7 +129,7 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
     const numbered = stops.filter((s) => s.n > 0);
     if (route && numbered.length > 1) {
       L.polyline(numbered.map((s) => [s.lat, s.lng] as [number, number]), {
-        color: '#C85A32', weight: 3, opacity: 0.85, dashArray: '6 8', lineCap: 'round',
+        color: '#2245B5', weight: 3, opacity: 0.85, dashArray: '6 8', lineCap: 'round',
       }).addTo(g);
     }
     stops.forEach((s) => {
@@ -187,7 +187,7 @@ export default function TripMap({ stops, activeKey, onSelect, route = true, labe
           <div className="pointer-events-auto max-w-sm rounded-xl bg-surface/95 px-3.5 py-2.5 text-center text-[13px] leading-5 text-ink-soft shadow-card">
             Nie udało się pobrać podkładu mapy (sprawdź internet lub wyłącz blokadę reklam dla tej strony). Pinezki i trasa działają dalej.
             {stops[0] && (
-              <a className="mt-1 block font-semibold text-copper-deep underline" href={mapsUrl(stops[0].lat, stops[0].lng)} target="_blank" rel="noopener noreferrer">
+              <a className="mt-1 block font-semibold text-brand-deep underline" href={mapsUrl(stops[0].lat, stops[0].lng)} target="_blank" rel="noopener noreferrer">
                 Otwórz w Google Maps ↗
               </a>
             )}
