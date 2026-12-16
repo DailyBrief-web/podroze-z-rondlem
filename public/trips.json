@@ -2,14 +2,14 @@
  "version": 1,
  "trips": [
   {
-   "id": "gruzja-2027",
-   "title": "Gruzja 2027",
-   "subtitle": "Szczegółowy plan podróży, 18–28 września",
-   "status": "planned",
+   "id": "gruzja-2026",
+   "title": "Gruzja 2026",
+   "subtitle": "11 dni po Gruzji, 18–28 września",
+   "status": "archive",
    "country": "Gruzja",
    "category": "objazdówka",
-   "start": "2027-09-18",
-   "end": "2027-09-28",
+   "start": "2026-09-18",
+   "end": "2026-09-28",
    "cities": [
     "Tbilisi",
     "Kazbegi",
@@ -23,52 +23,52 @@
    "cover": {
     "theme": "mountains"
    },
-   "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2027. Współrzędne są orientacyjne.",
+   "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2026. Współrzędne są orientacyjne.",
    "stages": [
     {
      "id": "s-4",
      "kind": "pobyt",
      "label": "Tbilisi + 4 wycieczki GetYourGuide",
-     "from": "2027-09-18",
-     "to": "2027-09-23",
+     "from": "2026-09-18",
+     "to": "2026-09-23",
      "base": "Tbilisi"
     },
     {
      "id": "s-5",
      "kind": "przejazd",
      "label": "Autobus Tbilisi → Kutaisi, ok. 16:00",
-     "from": "2027-09-23",
-     "to": "2027-09-23"
+     "from": "2026-09-23",
+     "to": "2026-09-23"
     },
     {
      "id": "s-6",
      "kind": "pobyt",
      "label": "Kutaisi, kaniony i Jaskinia Prometeusza",
-     "from": "2027-09-24",
-     "to": "2027-09-25",
+     "from": "2026-09-24",
+     "to": "2026-09-25",
      "base": "Kutaisi"
     },
     {
      "id": "s-7",
      "kind": "przejazd",
      "label": "Marszrutka Kutaisi → Batumi, 08:00",
-     "from": "2027-09-26",
-     "to": "2027-09-26"
+     "from": "2026-09-26",
+     "to": "2026-09-26"
     },
     {
      "id": "s-8",
      "kind": "wypoczynek",
      "label": "Batumi i plaża przy Vera Mare",
-     "from": "2027-09-26",
-     "to": "2027-09-28",
+     "from": "2026-09-26",
+     "to": "2026-09-28",
      "base": "Vera Mare Batumi"
     },
     {
      "id": "s-9",
      "kind": "przejazd",
      "label": "Powrót Batumi → Kutaisi po 16:00",
-     "from": "2027-09-28",
-     "to": "2027-09-28"
+     "from": "2026-09-28",
+     "to": "2026-09-28"
     }
    ],
    "checklist": [
@@ -104,14 +104,14 @@
     },
     {
      "id": "c-g",
-     "text": "Godziny otwarcia restauracji i stolik na sobotę 18.09",
+     "text": "Godziny otwarcia restauracji i stolik na piątek 18.09",
      "done": false
     }
    ],
    "days": [
     {
      "id": "d-r",
-     "date": "2027-09-18",
+     "date": "2026-09-18",
      "city": "Tbilisi",
      "title": "Stare Miasto i Kroniki Gruzji",
      "intro": "Dzień w dwóch częściach: monumentalny Pomnik Kroniki Gruzji na północy miasta, a potem spacer po historycznym centrum Tbilisi. Zacznij od pomnika i przesuwaj się w stronę Starego Miasta.",
@@ -119,7 +119,7 @@
       "Dojazd do Kronik Gruzji i powrót do centrum najwygodniej taksówką Bolt.",
       "Najbardziej napięty dzień wyjazdu. Jeśli coś się przeciągnie, skróć spacer aleją Rustawelego, a nie Narikalę i Stare Miasto.",
       "Narikalę widać z punktów widokowych nawet wtedy, gdy część twierdzy jest zamknięta.",
-      "Kolację można przedłużyć po 19:00. Zarezerwuj stolik na sobotę."
+      "Kolację można przedłużyć po 19:00. Zarezerwuj stolik na piątek."
      ],
      "points": [
       {
@@ -213,7 +213,7 @@
        "category": "jedzenie",
        "lat": 41.6875,
        "lng": 44.8114,
-       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych. Na sobotni wieczór warto zarezerwować stolik."
+       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych. Na piątkowy wieczór warto zarezerwować stolik."
       }
      ],
      "restaurants": [
@@ -249,14 +249,14 @@
        "lat": 41.6875,
        "lng": 44.8114,
        "pointId": "p-3",
-       "reservation": "Warto zarezerwować stolik na sobotę."
+       "reservation": "Warto zarezerwować stolik na piątek."
       }
      ],
      "tours": []
     },
     {
      "id": "d-y",
-     "date": "2027-09-19",
+     "date": "2026-09-19",
      "city": "Kazbegi",
      "title": "Kazbegi, Ananuri, Gudauri i Gergeti",
      "intro": "Cały dzień w Kaukazie z wykupioną wycieczką. Droga Wojenna prowadzi przez zbiornik Żinwali i twierdzę Ananuri, przez Gudauri do Stepancmindy pod Kazbekiem.",
@@ -321,7 +321,7 @@
     },
     {
      "id": "d-16",
-     "date": "2027-09-20",
+     "date": "2026-09-20",
      "city": "Mccheta i Gori",
      "title": "Mccheta, Dżwari, Gori i Uplisciche",
      "intro": "Wycieczka do dawnej stolicy Gruzji i do starożytnego skalnego miasta.",
@@ -395,7 +395,7 @@
     },
     {
      "id": "d-1d",
-     "date": "2027-09-21",
+     "date": "2026-09-21",
      "city": "Wardzia",
      "title": "Bordżomi, twierdza Rabati i Wardzia",
      "intro": "Najdłuższy dzień wyjazdu: uzdrowisko Bordżomi, twierdza Rabati w Achalciche i skalny kompleks klasztorny Wardzia.",
@@ -461,7 +461,7 @@
     },
     {
      "id": "d-1j",
-     "date": "2027-09-22",
+     "date": "2026-09-22",
      "city": "Daszbaszi",
      "title": "Kanion Daszbaszi, jezioro Algeti i Diamentowy Most",
      "intro": "Dzień przyrody: panoramy kanionu i szklany most z zawieszoną pośrodku konstrukcją w kształcie diamentu.",
@@ -517,7 +517,7 @@
     },
     {
      "id": "d-1u",
-     "date": "2027-09-23",
+     "date": "2026-09-23",
      "city": "Tbilisi → Kutaisi",
      "title": "Ostatnie zwiedzanie Tbilisi i przejazd do Kutaisi",
      "intro": "Spokojne zwiedzanie mniej oczywistych miejsc w centrum. Trasa kończy się obiadem o 13:00, potem jest czas na bagaż i dojazd do autobusu.",
@@ -629,7 +629,7 @@
     },
     {
      "id": "d-29",
-     "date": "2027-09-24",
+     "date": "2026-09-24",
      "city": "Kutaisi",
      "title": "Kutaisi, zabytki i kuchnia Imeretii",
      "intro": "Kutaisi to jedno z najstarszych miast Gruzji. Centrum zwiedzisz pieszo, a do Gelati i Mocamety najlepiej dojechać taksówką.",
@@ -775,7 +775,7 @@
     },
     {
      "id": "d-2h",
-     "date": "2027-09-25",
+     "date": "2026-09-25",
      "city": "Okolice Kutaisi",
      "title": "Kaniony Martwili i Okatse oraz Jaskinia Prometeusza",
      "intro": "Wykupiona wycieczka z Kutaisi. Godziny są propozycją do potwierdzenia na voucherze, a kolejność może być inna.",
@@ -847,13 +847,13 @@
     },
     {
      "id": "d-2u",
-     "date": "2027-09-26",
+     "date": "2026-09-26",
      "city": "Kutaisi → Batumi",
      "title": "Przejazd do Batumi i spokojne zwiedzanie",
      "intro": "Poranna marszrutka z głównego dworca w Kutaisi, potem bez pośpiechu po Batumi.",
      "tips": [
       "Dworzec w Kutaisi: rejon alei Chavchavadzego, przy McDonald’s. Bądź tam ok. 07:30.",
-      "Jazda 2,5–3 godziny, ok. 15–25 GEL od osoby. Kurs na 26.09.2027 niepotwierdzony.",
+      "Jazda 2,5–3 godziny, ok. 15–25 GEL od osoby. Kurs na 26.09.2026 niepotwierdzony.",
       "Autobusy City Bus Georgia jadą ok. 2–2,5 godziny i są wygodniejsze z walizką, ale nie każdy poranny kurs pasuje.",
       "Po przyjeździe licz 20–40 minut transportem miejskim do noclegu."
      ],
@@ -994,7 +994,7 @@
     },
     {
      "id": "d-31",
-     "date": "2027-09-27",
+     "date": "2026-09-27",
      "city": "Batumi",
      "title": "Wypoczynek na plaży",
      "intro": "Dzień wyłącznie na odpoczynek, bez wycieczek i długich spacerów.",
@@ -1054,12 +1054,12 @@
     },
     {
      "id": "d-38",
-     "date": "2027-09-28",
+     "date": "2026-09-28",
      "city": "Batumi → Kutaisi",
      "title": "Ostatnie plażowanie i powrót do Kutaisi",
      "intro": "Rano jeszcze plaża, po południu powrót do Kutaisi.",
      "tips": [
-      "Rekomendacja: autobus City Bus Georgia ok. 18:00, przyjazd ok. 20:40, z rezerwacją miejsca. Rozkład na wrzesień 2027 do sprawdzenia.",
+      "Rekomendacja: autobus City Bus Georgia ok. 18:00, przyjazd ok. 20:40, z rezerwacją miejsca. Rozkład na wrzesień 2026 do sprawdzenia.",
       "Alternatywa: marszrutka ze Starego Dworca (Old Bus Station), zwykle co godzinę, 2,5–3 godziny, ok. 20 GEL."
      ],
      "points": [
@@ -1120,7 +1120,12 @@
       }
      ]
     }
-   ]
+   ],
+   "memories": {
+    "summary": "",
+    "journal": [],
+    "gallery": []
+   }
   }
  ]
 }
