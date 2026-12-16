@@ -18,7 +18,7 @@ export function Button({
       className={cx(
         'inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap',
         size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-4 text-sm',
-        variant === 'primary' && 'bg-brand-btn text-white hover:bg-brand-deep',
+        variant === 'primary' && 'bg-brand-btn text-black hover:bg-brand-deep',
         variant === 'secondary' && 'bg-surface border border-line text-ink hover:bg-paper-2',
         variant === 'quiet' && 'text-ink-soft hover:text-ink hover:bg-paper-2',
         variant === 'danger' && 'bg-surface border border-line text-danger hover:bg-red-50',
@@ -40,7 +40,7 @@ export function LinkButton({
       className={cx(
         'inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors whitespace-nowrap',
         size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-4 text-sm',
-        variant === 'primary' && 'bg-brand-btn text-white hover:bg-brand-deep',
+        variant === 'primary' && 'bg-brand-btn text-black hover:bg-brand-deep',
         variant === 'secondary' && 'bg-surface border border-line text-ink hover:bg-paper-2',
         variant === 'quiet' && 'text-ink-soft hover:text-ink hover:bg-paper-2',
         className,
@@ -81,14 +81,14 @@ export function CategoryIcon({ category, size = 18, className }: { category: Cat
   return <I size={size} className={className} aria-hidden />;
 }
 export function CategoryDot({ category, n }: { category: Category; n?: number }) {
-  const bg = CATEGORY[category]?.pin || '#4B5872';
+  const bg = CATEGORY[category]?.pin || '#A7ADA8';
   return (
     <span
-      className={'grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-white text-white'}
+      className={'grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-paper text-black'}
       style={{ background: bg }}
       title={CATEGORY[category]?.label}
     >
-      {n ? <span className="font-display text-[17px] font-extrabold leading-none">{n}</span> : <CategoryIcon category={category} size={16} />}
+      {n ? <span className="font-display text-[13px] font-bold leading-none">{n}</span> : <CategoryIcon category={category} size={16} />}
     </span>
   );
 }
@@ -177,7 +177,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[2000] flex justify-center px-4 md:bottom-8">
         {msg && (
-          <div className="anim-rise pointer-events-auto flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-float">
+          <div className="anim-rise pointer-events-auto flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-black shadow-float">
             <Check size={16} aria-hidden /> {msg}
           </div>
         )}

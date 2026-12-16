@@ -220,8 +220,8 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
         <div className="no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1">
           {t.days.map((d, i) => (
             <button key={d.id} type="button" onClick={() => { setDi(i); setPick(null); }}
-              className={cx('shrink-0 rounded-md px-3.5 py-1.5 text-sm', i === di ? 'bg-brand text-white' : 'bg-paper-2 hover:bg-brand-soft')}>
-              <b>Dzień {i + 1}</b> <span className={i === di ? 'text-white/90' : 'text-ink-soft'}>{fmtDayShort(d.date)}{d.city ? `, ${d.city}` : ''}</span>
+              className={cx('shrink-0 rounded-md px-3.5 py-1.5 text-sm', i === di ? 'bg-brand text-black' : 'bg-paper-2 hover:bg-brand-soft')}>
+              <b>Dzień {i + 1}</b> <span className={i === di ? 'text-black/70' : 'text-ink-soft'}>{fmtDayShort(d.date)}{d.city ? `, ${d.city}` : ''}</span>
             </button>
           ))}
         </div>
@@ -407,8 +407,8 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
 }
 
 /* ---------- Kreator nowej podróży ---------- */
-export default function NewTrip() {
-  const [mode, setMode] = useState<'choose' | 'paste' | 'form'>('choose');
+export default function NewTrip({ mode: initialMode }: { mode?: string | null }) {
+  const [mode, setMode] = useState<'choose' | 'paste' | 'form'>(initialMode === 'paste' || initialMode === 'form' ? initialMode : 'choose');
   const [text, setText] = useState('');
   const [res, setRes] = useState<ParseResult | null>(null);
   const [fileName, setFileName] = useState('');
@@ -425,13 +425,14 @@ export default function NewTrip() {
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-8 md:px-6">
       <div className="mb-8">
-        <h1 className="text-[56px] leading-[0.95] md:text-4xl">Nowa podróż</h1>
+        <a href="#/planowane/dodaj" className="text-sm font-bold text-ink-soft hover:text-ink">Wycieczki planowane</a>
+        <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-black uppercase leading-[0.95]">{mode === 'paste' ? 'Wczytaj plan' : 'Nowa wycieczka'}</h1>
       </div>
 
       {mode === 'choose' && (
         <div className="grid gap-4 pb-16 md:grid-cols-2">
           <button onClick={() => setMode('paste')} className="group rounded-xl border-2 border-line bg-surface p-6 text-left transition-colors hover:border-brand">
-            <span className="mb-4 grid h-12 w-12 place-items-center rounded-md bg-brand text-white"><Bot size={24} aria-hidden /></span>
+            <span className="mb-4 grid h-12 w-12 place-items-center rounded-md bg-brand text-black"><Bot size={24} aria-hidden /></span>
             <h2 className="text-2xl">Wklej plan z ChatGPT</h2>
             <p className="mt-2 text-ink-soft">Wklej tekst albo wgraj zapisany plik HTML rozmowy. Aplikacja sama wyłapie dni, godziny, atrakcje, GPS, restauracje, wycieczki i linki. Potem poprawisz to, co trzeba.</p>
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline"><Wand2 size={16} aria-hidden /> Importer planów</span>
@@ -455,7 +456,7 @@ export default function NewTrip() {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button variant="primary" disabled={text.trim().length < 20} onClick={() => run(text)}><Sparkles size={16} aria-hidden /> Rozpoznaj plan</Button>
               <Button onClick={async () => { try { const v = await navigator.clipboard.readText(); setText(v); } catch { toast('Wklej ręcznie (Ctrl+V)'); } }}><ClipboardPaste size={16} aria-hidden /> Wklej ze schowka</Button>
-              <Button variant="quiet" onClick={() => setMode('choose')}>Wróć</Button>
+              <Button variant="quiet" onClick={() => go('/planowane/dodaj')}>Wróć</Button>
             </div>
           </Card>
           <Card className="p-5 md:p-6">

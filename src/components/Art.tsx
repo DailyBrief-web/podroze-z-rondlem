@@ -3,14 +3,14 @@ import type { Trip } from '../types';
 import { cx } from './ui';
 
 export function Logo({ className }: { className?: string }) {
-  // Emaliowany rondel: biała emalia, granatowy rant, w środku pomidorowa pinezka
+  // Rondelek: biała emalia, czarny rant i rączka, pinezka w środku, para nad garnkiem w kolorze tekstu
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <path d="M41 31h15a3.5 3.5 0 0 1 0 7H41z" fill="#14213D" />
-      <path d="M8 27h34v13a11 11 0 0 1-11 11H19A11 11 0 0 1 8 40z" fill="#fff" stroke="#14213D" strokeWidth="3" strokeLinejoin="round" />
-      <rect x="4" y="23" width="42" height="6" rx="3" fill="#14213D" />
-      <path d="M25 46s-6.5-6.6-6.5-11a6.5 6.5 0 0 1 13 0c0 4.4-6.5 11-6.5 11z" fill="#D4321F" />
-      <circle cx="25" cy="35" r="2.4" fill="#fff" />
+      <path d="M41 31h15a3.5 3.5 0 0 1 0 7H41z" fill="#000" />
+      <path d="M8 27h34v13a11 11 0 0 1-11 11H19A11 11 0 0 1 8 40z" fill="#E5EBE4" stroke="#000" strokeWidth="3" strokeLinejoin="round" />
+      <rect x="4" y="23" width="42" height="6" rx="3" fill="#000" />
+      <path d="M25 46s-6.5-6.6-6.5-11a6.5 6.5 0 0 1 13 0c0 4.4-6.5 11-6.5 11z" fill="#FF6B4A" />
+      <circle cx="25" cy="35" r="2.4" fill="#E5EBE4" />
       <path d="M16 17c2-2 2-4 0-6M25 17c2-2 2-4 0-6M34 17c2-2 2-4 0-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
@@ -18,58 +18,58 @@ export function Logo({ className }: { className?: string }) {
 
 const SCENES: Record<string, { sky: [string, string]; sun: string; layers: { d: string; fill: string }[] }> = {
   mountains: {
-    sky: ['#DCE5F5', '#FFFFFF'], sun: '#F0B43C',
+    sky: ['#2A1640', '#0D0114'], sun: '#E5EBE4',
     layers: [
-      { d: 'M0 150 L70 80 L120 120 L190 50 L250 110 L320 60 L400 130 L400 240 L0 240Z', fill: '#A9B6CC' },
-      { d: 'M190 50 L212 72 L200 70 L190 80 L178 68Z', fill: '#FFFFFF' },
-      { d: 'M0 175 L90 120 L160 165 L240 115 L330 160 L400 140 L400 240 L0 240Z', fill: '#5A6B8C' },
-      { d: 'M0 205 L120 170 L230 200 L320 178 L400 200 L400 240 L0 240Z', fill: '#2245B5' },
-      { d: 'M0 225 L140 205 L260 222 L400 210 L400 240 L0 240Z', fill: '#14213D' },
+      { d: 'M0 150 L70 80 L120 120 L190 50 L250 110 L320 60 L400 130 L400 240 L0 240Z', fill: '#3A2D47' },
+      { d: 'M190 50 L212 72 L200 70 L190 80 L178 68Z', fill: '#E5EBE4' },
+      { d: 'M0 175 L90 120 L160 165 L240 115 L330 160 L400 140 L400 240 L0 240Z', fill: '#24182F' },
+      { d: 'M0 205 L120 170 L230 200 L320 178 L400 200 L400 240 L0 240Z', fill: '#00D538' },
+      { d: 'M0 225 L140 205 L260 222 L400 210 L400 240 L0 240Z', fill: '#000000' },
     ],
   },
   hills: {
-    sky: ['#E4ECF7', '#FFFFFF'], sun: '#D4321F',
+    sky: ['#2A1640', '#0D0114'], sun: '#FF6B4A',
     layers: [
-      { d: 'M0 150 C80 110 160 140 220 120 C290 98 350 125 400 112 L400 240 L0 240Z', fill: '#C9D3B0' },
-      { d: 'M0 180 C90 140 170 175 250 150 C320 128 360 150 400 145 L400 240 L0 240Z', fill: '#9AA46B' },
-      { d: 'M0 210 C100 185 200 212 300 190 C350 180 380 190 400 188 L400 240 L0 240Z', fill: '#5E7A4E' },
-      { d: 'M262 190 q4 -40 8 0Z M282 186 q4 -46 8 0Z M302 182 q4 -38 8 0Z', fill: '#2F4A35' },
-      { d: 'M0 228 L400 220 L400 240 L0 240Z', fill: '#2245B5' },
+      { d: 'M0 150 C80 110 160 140 220 120 C290 98 350 125 400 112 L400 240 L0 240Z', fill: '#1F3A24' },
+      { d: 'M0 180 C90 140 170 175 250 150 C320 128 360 150 400 145 L400 240 L0 240Z', fill: '#0F4A1C' },
+      { d: 'M0 210 C100 185 200 212 300 190 C350 180 380 190 400 188 L400 240 L0 240Z', fill: '#002C0A' },
+      { d: 'M262 190 q4 -40 8 0Z M282 186 q4 -46 8 0Z M302 182 q4 -38 8 0Z', fill: '#000000' },
+      { d: 'M0 228 L400 220 L400 240 L0 240Z', fill: '#00D538' },
     ],
   },
   sea: {
-    sky: ['#DCE9EE', '#FFFFFF'], sun: '#F0B43C',
+    sky: ['#2A1640', '#0D0114'], sun: '#E5EBE4',
     layers: [
-      { d: 'M0 140 C60 120 120 135 160 128 L160 160 L0 160Z', fill: '#A9B6CC' },
-      { d: 'M0 150 L400 150 L400 240 L0 240Z', fill: '#4F7F94' },
-      { d: 'M0 175 C60 168 120 182 200 174 C280 166 340 180 400 172 L400 240 L0 240Z', fill: '#2F5E73' },
-      { d: 'M0 205 C80 198 170 212 260 202 C320 196 370 206 400 200 L400 240 L0 240Z', fill: '#14213D' },
-      { d: 'M290 140 l20 -18 l20 18Z M300 140 l0 -16', fill: '#FFFFFF' },
+      { d: 'M0 140 C60 120 120 135 160 128 L160 160 L0 160Z', fill: '#3A2D47' },
+      { d: 'M0 150 L400 150 L400 240 L0 240Z', fill: '#0F3A2A' },
+      { d: 'M0 175 C60 168 120 182 200 174 C280 166 340 180 400 172 L400 240 L0 240Z', fill: '#002C0A' },
+      { d: 'M0 205 C80 198 170 212 260 202 C320 196 370 206 400 200 L400 240 L0 240Z', fill: '#000000' },
+      { d: 'M290 140 l20 -18 l20 18Z M300 140 l0 -16', fill: '#E5EBE4' },
     ],
   },
   city: {
-    sky: ['#DCE5F5', '#FFFFFF'], sun: '#2245B5',
+    sky: ['#2A1640', '#0D0114'], sun: '#00D538',
     layers: [
-      { d: 'M0 240 L0 150 L30 150 L30 120 L55 120 L55 160 L90 160 L90 100 L100 85 L110 100 L110 165 L150 165 L150 130 L190 130 L190 70 C190 50 230 50 230 70 L230 140 L270 140 L270 115 L300 115 L300 155 L340 155 L340 125 L370 125 L370 160 L400 160 L400 240Z', fill: '#5A6B8C' },
-      { d: 'M0 240 L0 190 L60 190 L60 175 L120 175 L120 195 L200 195 L200 180 L280 180 L280 198 L400 190 L400 240Z', fill: '#14213D' },
+      { d: 'M0 240 L0 150 L30 150 L30 120 L55 120 L55 160 L90 160 L90 100 L100 85 L110 100 L110 165 L150 165 L150 130 L190 130 L190 70 C190 50 230 50 230 70 L230 140 L270 140 L270 115 L300 115 L300 155 L340 155 L340 125 L370 125 L370 160 L400 160 L400 240Z', fill: '#24182F' },
+      { d: 'M0 240 L0 190 L60 190 L60 175 L120 175 L120 195 L200 195 L200 180 L280 180 L280 198 L400 190 L400 240Z', fill: '#000000' },
     ],
   },
   food: {
-    sky: ['#EEF2F8', '#FFFFFF'], sun: '#D4321F',
+    sky: ['#1B1024', '#0D0114'], sun: '#FF6B4A',
     layers: [
-      { d: 'M0 170 L400 170 L400 240 L0 240Z', fill: '#D4321F' },
-      { d: 'M110 165 a90 26 0 0 0 180 0Z', fill: '#FFFFFF' },
-      { d: 'M140 162 a60 16 0 0 0 120 0Z', fill: '#D4321F' },
-      { d: 'M0 200 L400 200 L400 240 L0 240Z', fill: '#14213D' },
+      { d: 'M0 170 L400 170 L400 240 L0 240Z', fill: '#FF6B4A' },
+      { d: 'M110 165 a90 26 0 0 0 180 0Z', fill: '#E5EBE4' },
+      { d: 'M140 162 a60 16 0 0 0 120 0Z', fill: '#FF6B4A' },
+      { d: 'M0 200 L400 200 L400 240 L0 240Z', fill: '#000000' },
     ],
   },
   ruins: {
-    sky: ['#E4ECF7', '#FFFFFF'], sun: '#D4321F',
+    sky: ['#2A1640', '#0D0114'], sun: '#FF6B4A',
     layers: [
-      { d: 'M0 170 C100 150 300 150 400 165 L400 240 L0 240Z', fill: '#A9B6CC' },
-      { d: 'M110 175 L110 110 L125 110 L125 175Z M160 175 L160 110 L175 110 L175 175Z M210 175 L210 110 L225 110 L225 175Z M260 175 L260 110 L275 110 L275 175Z M100 110 L285 110 L285 98 L100 98Z', fill: '#FFFFFF' },
-      { d: 'M0 200 C120 188 260 205 400 195 L400 240 L0 240Z', fill: '#5A6B8C' },
-      { d: 'M0 225 L400 218 L400 240 L0 240Z', fill: '#14213D' },
+      { d: 'M0 170 C100 150 300 150 400 165 L400 240 L0 240Z', fill: '#3A2D47' },
+      { d: 'M110 175 L110 110 L125 110 L125 175Z M160 175 L160 110 L175 110 L175 175Z M210 175 L210 110 L225 110 L225 175Z M260 175 L260 110 L275 110 L275 175Z M100 110 L285 110 L285 98 L100 98Z', fill: '#E5EBE4' },
+      { d: 'M0 200 C120 188 260 205 400 195 L400 240 L0 240Z', fill: '#24182F' },
+      { d: 'M0 225 L400 218 L400 240 L0 240Z', fill: '#000000' },
     ],
   },
 };
