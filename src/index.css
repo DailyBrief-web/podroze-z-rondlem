@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'leaflet/dist/leaflet.css';
+
+/* Tokeny z DESIGN.md */
+@theme {
+  --color-paper: #faf7f2;
+  --color-paper-2: #f3ede4;
+  --color-surface: #ffffff;
+  --color-line: #e8e0d5;
+  --color-ink: #1c2a39;
+  --color-ink-soft: #5b6673;
+  --color-copper: #c85a32;
+  --color-copper-btn: #b8501f;
+  --color-copper-deep: #a94622;
+  --color-copper-soft: #f8e9e1;
+  --color-saffron: #d98a2b;
+  --color-saffron-ink: #9a5a14;
+  --color-saffron-soft: #fbf0e1;
+  --color-sage: #2e6f56;
+  --color-sage-soft: #e6f0eb;
+  --color-danger: #b42318;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 28px;
+  --text-2xl--line-height: 34px;
+  --text-3xl: 36px;
+  --text-3xl--line-height: 42px;
+  --text-4xl: 48px;
+  --text-4xl--line-height: 52px;
+
+  --shadow-card: 0 1px 2px rgba(28, 42, 57, 0.06);
+  --shadow-float: 0 12px 32px -12px rgba(28, 42, 57, 0.25);
+}
+
+html {
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Leaflet: pinezki i dymki w stylu aplikacji */
+.leaflet-container { font-family: var(--font-sans); background: var(--color-paper-2); }
+.rondel-pin { background: none; border: 0; }
+.rondel-pin > div {
+  width: 30px; height: 30px; border-radius: 999px;
+  display: grid; place-items: center;
+  color: #fff; font: 700 13px/1 var(--font-sans);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(28, 42, 57, 0.35);
+  transition: transform 0.15s ease;
+}
+.rondel-pin.is-food > div { color: var(--color-ink); }
+.rondel-pin.is-active > div { transform: scale(1.25); box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.3), 0 2px 6px rgba(28, 42, 57, 0.35); }
+.leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--shadow-float); padding: 0; overflow: hidden; }
+.leaflet-popup-content { margin: 0; width: 260px !important; font-size: 14px; line-height: 20px; }
+.leaflet-popup-tip { box-shadow: none; }
+.leaflet-container a.leaflet-popup-close-button { color: #fff; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 999px; background: rgba(28,42,57,.55); font: 600 16px/22px var(--font-sans); }
+.leaflet-control-attribution { font-size: 10px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.anim-rise { animation: rise 0.25s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise { animation: none; }
+  * { scroll-behavior: auto !important; }
+}

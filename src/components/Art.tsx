@@ -1,0 +1,106 @@
+/** Logo i ilustracje okładek (bez zewnętrznych zdjęć — działają zawsze). */
+import type { Trip } from '../types';
+import { cx } from './ui';
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <path d="M38 33h18a3 3 0 0 1 0 6H38" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      <path d="M8 26h32v14a10 10 0 0 1-10 10H18A10 10 0 0 1 8 40z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M5 26h38" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      <path d="M24 44s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="#C85A32" />
+      <circle cx="24" cy="32" r="2.6" fill="#FAF7F2" />
+      <path d="M15 15c2-2 2-4 0-6M24 15c2-2 2-4 0-6M33 15c2-2 2-4 0-6" fill="none" stroke="#C85A32" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const SCENES: Record<string, { sky: [string, string]; sun: string; layers: { d: string; fill: string }[] }> = {
+  mountains: {
+    sky: ['#F3D9C4', '#FAF7F2'], sun: '#E9A56B',
+    layers: [
+      { d: 'M0 150 L70 80 L120 120 L190 50 L250 110 L320 60 L400 130 L400 240 L0 240Z', fill: '#C9B8A8' },
+      { d: 'M190 50 L212 72 L200 70 L190 80 L178 68Z', fill: '#FAF7F2' },
+      { d: 'M0 175 L90 120 L160 165 L240 115 L330 160 L400 140 L400 240 L0 240Z', fill: '#8E6F5A' },
+      { d: 'M0 205 L120 170 L230 200 L320 178 L400 200 L400 240 L0 240Z', fill: '#C85A32' },
+      { d: 'M0 225 L140 205 L260 222 L400 210 L400 240 L0 240Z', fill: '#1C2A39' },
+    ],
+  },
+  hills: {
+    sky: ['#F7E3C3', '#FAF7F2'], sun: '#D98A2B',
+    layers: [
+      { d: 'M0 150 C80 110 160 140 220 120 C290 98 350 125 400 112 L400 240 L0 240Z', fill: '#D9C7A3' },
+      { d: 'M0 180 C90 140 170 175 250 150 C320 128 360 150 400 145 L400 240 L0 240Z', fill: '#9AA46B' },
+      { d: 'M0 210 C100 185 200 212 300 190 C350 180 380 190 400 188 L400 240 L0 240Z', fill: '#5E7A4E' },
+      { d: 'M262 190 q4 -40 8 0Z M282 186 q4 -46 8 0Z M302 182 q4 -38 8 0Z', fill: '#2F4A35' },
+      { d: 'M0 228 L400 220 L400 240 L0 240Z', fill: '#C85A32' },
+    ],
+  },
+  sea: {
+    sky: ['#DCE9EE', '#FAF7F2'], sun: '#E9A56B',
+    layers: [
+      { d: 'M0 140 C60 120 120 135 160 128 L160 160 L0 160Z', fill: '#B9A18C' },
+      { d: 'M0 150 L400 150 L400 240 L0 240Z', fill: '#4F7F94' },
+      { d: 'M0 175 C60 168 120 182 200 174 C280 166 340 180 400 172 L400 240 L0 240Z', fill: '#2F5E73' },
+      { d: 'M0 205 C80 198 170 212 260 202 C320 196 370 206 400 200 L400 240 L0 240Z', fill: '#1C2A39' },
+      { d: 'M290 140 l20 -18 l20 18Z M300 140 l0 -16', fill: '#FAF7F2' },
+    ],
+  },
+  city: {
+    sky: ['#F3D9C4', '#FAF7F2'], sun: '#C85A32',
+    layers: [
+      { d: 'M0 240 L0 150 L30 150 L30 120 L55 120 L55 160 L90 160 L90 100 L100 85 L110 100 L110 165 L150 165 L150 130 L190 130 L190 70 C190 50 230 50 230 70 L230 140 L270 140 L270 115 L300 115 L300 155 L340 155 L340 125 L370 125 L370 160 L400 160 L400 240Z', fill: '#8E6F5A' },
+      { d: 'M0 240 L0 190 L60 190 L60 175 L120 175 L120 195 L200 195 L200 180 L280 180 L280 198 L400 190 L400 240Z', fill: '#1C2A39' },
+    ],
+  },
+  food: {
+    sky: ['#FBF0E1', '#FAF7F2'], sun: '#D98A2B',
+    layers: [
+      { d: 'M0 170 L400 170 L400 240 L0 240Z', fill: '#C85A32' },
+      { d: 'M110 165 a90 26 0 0 0 180 0Z', fill: '#FAF7F2' },
+      { d: 'M140 162 a60 16 0 0 0 120 0Z', fill: '#D98A2B' },
+      { d: 'M0 200 L400 200 L400 240 L0 240Z', fill: '#1C2A39' },
+    ],
+  },
+  ruins: {
+    sky: ['#F7E3C3', '#FAF7F2'], sun: '#D98A2B',
+    layers: [
+      { d: 'M0 170 C100 150 300 150 400 165 L400 240 L0 240Z', fill: '#C9B8A8' },
+      { d: 'M110 175 L110 110 L125 110 L125 175Z M160 175 L160 110 L175 110 L175 175Z M210 175 L210 110 L225 110 L225 175Z M260 175 L260 110 L275 110 L275 175Z M100 110 L285 110 L285 98 L100 98Z', fill: '#FAF7F2' },
+      { d: 'M0 200 C120 188 260 205 400 195 L400 240 L0 240Z', fill: '#8E6F5A' },
+      { d: 'M0 225 L400 218 L400 240 L0 240Z', fill: '#1C2A39' },
+    ],
+  },
+};
+export const COVER_THEMES = [
+  ['mountains', 'Góry'], ['hills', 'Wzgórza'], ['sea', 'Morze'], ['city', 'Miasto'], ['ruins', 'Antyk'], ['food', 'Kuchnia'],
+] as const;
+
+export function Scene({ theme = 'mountains', className, label }: { theme?: string; className?: string; label?: string }) {
+  const s = SCENES[theme] || SCENES.mountains;
+  const gid = `sky-${theme}`;
+  return (
+    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={s.sky[0]} />
+          <stop offset="1" stopColor={s.sky[1]} />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="240" fill={`url(#${gid})`} />
+      <circle cx="300" cy="70" r="28" fill={s.sun} opacity=".85" />
+      {s.layers.map((l, i) => <path key={i} d={l.d} fill={l.fill} />)}
+    </svg>
+  );
+}
+
+export function Cover({ trip, className }: { trip: Trip; className?: string }) {
+  if (trip.cover?.src)
+    return <img src={trip.cover.src} alt="" className={cx('h-full w-full object-cover', className)} loading="lazy" />;
+  return <Scene theme={trip.cover?.theme} className={cx('h-full w-full', className)} />;
+}
+
+export function PhotoImg({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  if (src.startsWith('postcard:')) return <Scene theme={src.slice(9)} className={className} label={alt} />;
+  return <img src={src} alt={alt} className={cx('object-cover', className)} loading="lazy" />;
+}

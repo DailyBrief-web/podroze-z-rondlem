@@ -1,0 +1,1671 @@
+{
+ "version": 1,
+ "trips": [
+  {
+   "id": "gruzja-2027",
+   "title": "Gruzja 2027",
+   "subtitle": "Szczegółowy plan podróży, 18–28 września",
+   "status": "planned",
+   "country": "Gruzja",
+   "category": "objazdówka",
+   "start": "2027-09-18",
+   "end": "2027-09-28",
+   "cities": [
+    "Tbilisi",
+    "Kazbegi",
+    "Mccheta",
+    "Gori",
+    "Wardzia",
+    "Kutaisi",
+    "Batumi"
+   ],
+   "description": "11 dni po Gruzji bez samochodu: Tbilisi z czterema wykupionymi wycieczkami jednodniowymi, Kutaisi z kanionami i Jaskinią Prometeusza, na koniec wypoczynek nad Morzem Czarnym w Batumi. Lokalna kuchnia, transport publiczny i krótkie przejazdy taksówką tam, gdzie oszczędzają czas.",
+   "cover": {
+    "theme": "mountains"
+   },
+   "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2027. Współrzędne są orientacyjne.",
+   "stages": [
+    {
+     "id": "s-4",
+     "kind": "pobyt",
+     "label": "Tbilisi + 4 wycieczki GetYourGuide",
+     "from": "2027-09-18",
+     "to": "2027-09-23",
+     "base": "Tbilisi"
+    },
+    {
+     "id": "s-5",
+     "kind": "przejazd",
+     "label": "Autobus Tbilisi → Kutaisi, ok. 16:00",
+     "from": "2027-09-23",
+     "to": "2027-09-23"
+    },
+    {
+     "id": "s-6",
+     "kind": "pobyt",
+     "label": "Kutaisi, kaniony i Jaskinia Prometeusza",
+     "from": "2027-09-24",
+     "to": "2027-09-25",
+     "base": "Kutaisi"
+    },
+    {
+     "id": "s-7",
+     "kind": "przejazd",
+     "label": "Marszrutka Kutaisi → Batumi, 08:00",
+     "from": "2027-09-26",
+     "to": "2027-09-26"
+    },
+    {
+     "id": "s-8",
+     "kind": "wypoczynek",
+     "label": "Batumi i plaża przy Vera Mare",
+     "from": "2027-09-26",
+     "to": "2027-09-28",
+     "base": "Vera Mare Batumi"
+    },
+    {
+     "id": "s-9",
+     "kind": "przejazd",
+     "label": "Powrót Batumi → Kutaisi po 16:00",
+     "from": "2027-09-28",
+     "to": "2027-09-28"
+    }
+   ],
+   "checklist": [
+    {
+     "id": "c-a",
+     "text": "Godziny i miejsca zbiórek 6 usług GetYourGuide (sprawdzić na voucherach)",
+     "done": false
+    },
+    {
+     "id": "c-b",
+     "text": "Transfer Tbilisi–Kutaisi 23.09: godzina, przystanek, centrum czy lotnisko",
+     "done": false
+    },
+    {
+     "id": "c-c",
+     "text": "Rozkład marszrutki Kutaisi–Batumi na 26.09",
+     "done": false
+    },
+    {
+     "id": "c-d",
+     "text": "Autobus Batumi–Kutaisi 28.09 (ok. 18:00) i rezerwacja miejsca",
+     "done": false
+    },
+    {
+     "id": "c-e",
+     "text": "Godziny kolejki linowej w Tbilisi (Narikala)",
+     "done": false
+    },
+    {
+     "id": "c-f",
+     "text": "Dostępność klasztoru Gelati (prace konserwatorskie)",
+     "done": false
+    },
+    {
+     "id": "c-g",
+     "text": "Godziny otwarcia restauracji i stolik na sobotę 18.09",
+     "done": false
+    }
+   ],
+   "days": [
+    {
+     "id": "d-r",
+     "date": "2027-09-18",
+     "city": "Tbilisi",
+     "title": "Stare Miasto i Kroniki Gruzji",
+     "intro": "Dzień w dwóch częściach: monumentalny Pomnik Kroniki Gruzji na północy miasta, a potem spacer po historycznym centrum Tbilisi. Zacznij od pomnika i przesuwaj się w stronę Starego Miasta.",
+     "tips": [
+      "Dojazd do Kronik Gruzji i powrót do centrum najwygodniej taksówką Bolt.",
+      "Najbardziej napięty dzień wyjazdu. Jeśli coś się przeciągnie, skróć spacer aleją Rustawelego, a nie Narikalę i Stare Miasto.",
+      "Narikalę widać z punktów widokowych nawet wtedy, gdy część twierdzy jest zamknięta.",
+      "Kolację można przedłużyć po 19:00. Zarezerwuj stolik na sobotę."
+     ],
+     "points": [
+      {
+       "id": "p-1",
+       "time": "11:00–12:00",
+       "title": "Pomnik Kroniki Gruzji",
+       "category": "zabytek",
+       "lat": 41.7708,
+       "lng": 44.8105,
+       "desc": "Monumentalne, kilkunastometrowe kolumny z płaskorzeźbami przedstawiającymi historię Gruzji i sceny biblijne. Stoją na wzgórzu nad Zalewem Tbiliskim (Morzem Tbiliskim), więc są tu też rozległe widoki. Najlepiej dojechać taksówką."
+      },
+      {
+       "id": "p-h",
+       "time": "12:00–12:45",
+       "title": "Przejazd do centrum taksówką Bolt",
+       "category": "transport"
+      },
+      {
+       "id": "p-i",
+       "time": "12:45–13:20",
+       "title": "Sobór Trójcy Świętej (Sameba)",
+       "category": "zabytek",
+       "lat": 41.6975,
+       "lng": 44.8167,
+       "desc": "Największa i jedna z najważniejszych świątyń Gruzji, katedra prawosławnego patriarchatu. Konsekrowana w 2004 roku, góruje nad dzielnicą Awlabari. Wejście w stroju zakrywającym ramiona i kolana; kobiety zwykle z nakryciem głowy."
+      },
+      {
+       "id": "p-j",
+       "time": "13:20–13:45",
+       "title": "Przejazd w okolice alei Rustawelego",
+       "category": "transport"
+      },
+      {
+       "id": "p-2",
+       "time": "13:45–14:45",
+       "title": "Obiad: Salobie Bia",
+       "category": "jedzenie",
+       "lat": 41.7005,
+       "lng": 44.796,
+       "desc": "Restauracja przy Teatrze Rustawelego, znana z tradycyjnych potraw. Dobra na pierwszy kontakt z gruzińską kuchnią."
+      },
+      {
+       "id": "p-k",
+       "time": "14:45–15:15",
+       "title": "Plac Wolności i aleja Rustawelego",
+       "category": "zabytek",
+       "lat": 41.6934,
+       "lng": 44.8015,
+       "desc": "Reprezentacyjne centrum miasta. Na placu stoi kolumna ze świętym Jerzym, a aleja Rustawelego prowadzi obok parlamentu, opery i teatrów."
+      },
+      {
+       "id": "p-l",
+       "time": "15:15–15:45",
+       "title": "Most Pokoju i park Rike",
+       "category": "widok",
+       "lat": 41.693,
+       "lng": 44.8084,
+       "desc": "Nowoczesna, przeszklona kładka nad rzeką Kurą, wieczorem podświetlana. Po drugiej stronie park Rike i dolna stacja kolejki linowej."
+      },
+      {
+       "id": "p-m",
+       "time": "15:45–16:45",
+       "title": "Kolejka linowa, twierdza Narikala i Matka Gruzji",
+       "category": "widok",
+       "lat": 41.6881,
+       "lng": 44.8087,
+       "desc": "Kolejka z parku Rike wjeżdża pod twierdzę Narikala z IV wieku. Z murów najlepsza panorama Starego Miasta, a obok stoi aluminiowy pomnik Kartlis Deda, czyli Matki Gruzji, z mieczem i czarą wina."
+      },
+      {
+       "id": "p-n",
+       "time": "16:45–17:30",
+       "title": "Abanotubani i wodospad Leghvtakhevi",
+       "category": "zabytek",
+       "lat": 41.6873,
+       "lng": 44.8111,
+       "desc": "Zabytkowa dzielnica łaźni siarkowych z charakterystycznymi kopułami. Wąwozem za łaźniami dochodzi się do małego wodospadu w środku miasta."
+      },
+      {
+       "id": "p-o",
+       "time": "17:30–18:15",
+       "title": "Stare Miasto, plac Meidan i katedra Sioni",
+       "category": "zabytek",
+       "lat": 41.6911,
+       "lng": 44.8075,
+       "desc": "Kręte uliczki z drewnianymi balkonami. Katedra Sioni przechowuje tradycyjnie czczony krzyż świętej Nino, chrzcicielki Gruzji."
+      },
+      {
+       "id": "p-3",
+       "time": "18:15–19:00",
+       "title": "Kolacja: Usakhelouri",
+       "category": "jedzenie",
+       "lat": 41.6875,
+       "lng": 44.8114,
+       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych. Na sobotni wieczór warto zarezerwować stolik."
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-p",
+       "meal": "Obiad",
+       "time": "13:45",
+       "name": "Salobie Bia",
+       "address": "Rustaveli Theater, 17 Shota Rustaveli Ave, Tbilisi 0108",
+       "desc": "Restauracja przy Teatrze Rustawelego, dobra na pierwszy kontakt z gruzińską kuchnią.",
+       "dishes": [
+        "lobio",
+        "bakłażany z orzechami",
+        "dania mięsne"
+       ],
+       "lat": 41.7005,
+       "lng": 44.796,
+       "pointId": "p-2"
+      },
+      {
+       "id": "r-q",
+       "meal": "Kolacja",
+       "time": "18:15",
+       "name": "Restaurant Usakhelouri",
+       "address": "17/19 Abano St, Tbilisi",
+       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych.",
+       "dishes": [
+        "chinkali",
+        "gruzińskie sery",
+        "szaszłyki mtsvadi",
+        "lokalne wino"
+       ],
+       "lat": 41.6875,
+       "lng": 44.8114,
+       "pointId": "p-3",
+       "reservation": "Warto zarezerwować stolik na sobotę."
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-y",
+     "date": "2027-09-19",
+     "city": "Kazbegi",
+     "title": "Kazbegi, Ananuri, Gudauri i Gergeti",
+     "intro": "Cały dzień w Kaukazie z wykupioną wycieczką. Droga Wojenna prowadzi przez zbiornik Żinwali i twierdzę Ananuri, przez Gudauri do Stepancmindy pod Kazbekiem.",
+     "tips": [
+      "Weź ciepłą warstwę: na przełęczy i przy Gergeti jest wyraźnie chłodniej niż w Tbilisi."
+     ],
+     "points": [
+      {
+       "id": "p-s",
+       "time": "08:00",
+       "title": "Wyjazd z Tbilisi (zbiórka wg vouchera)",
+       "category": "transport"
+      },
+      {
+       "id": "p-t",
+       "time": "ok. 09:30",
+       "title": "Zbiornik Żinwali i twierdza Ananuri",
+       "category": "zabytek",
+       "lat": 42.164,
+       "lng": 44.7031,
+       "desc": "Twierdza z XVII wieku nad turkusowym zbiornikiem Żinwali. W obrębie murów stoją dwa kościoły z kamiennymi zdobieniami."
+      },
+      {
+       "id": "p-u",
+       "time": "ok. 11:30",
+       "title": "Punkty widokowe w Gudauri",
+       "category": "widok",
+       "lat": 42.4917,
+       "lng": 44.4553,
+       "desc": "Okolica pomnika Przyjaźni Narodów, półkolistej platformy z mozaiką nad doliną. Rozległe widoki na Kaukaz."
+      },
+      {
+       "id": "p-v",
+       "time": "ok. 13:30",
+       "title": "Kościół Świętej Trójcy w Gergeti",
+       "category": "zabytek",
+       "lat": 42.6622,
+       "lng": 44.6208,
+       "desc": "Kościół z XIV wieku na wysokości ok. 2170 m n.p.m., na tle Kazbeku. Jeden z najbardziej rozpoznawalnych widoków Gruzji."
+      },
+      {
+       "id": "p-w",
+       "time": "ok. 20:00",
+       "title": "Powrót do Tbilisi",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [
+      {
+       "id": "t-x",
+       "title": "Kazbegi, Ananuri, Gudauri i Gergeti",
+       "time": "08:00–20:00",
+       "desc": "Zbiornik Żinwali, twierdza Ananuri, punkty widokowe w Gudauri, Stepancminda i kościół Świętej Trójcy w Gergeti na tle Kaukazu.",
+       "lat": 42.6622,
+       "lng": 44.6208,
+       "link": "https://www.getyourguide.com/pl-pl/tbilisi-l1379/z-tbilisi-do-stepancmindy-ananuri-gudauri-i-gergeti-t573712/",
+       "status": "wykupiona",
+       "provider": "GetYourGuide"
+      }
+     ]
+    },
+    {
+     "id": "d-16",
+     "date": "2027-09-20",
+     "city": "Mccheta i Gori",
+     "title": "Mccheta, Dżwari, Gori i Uplisciche",
+     "intro": "Wycieczka do dawnej stolicy Gruzji i do starożytnego skalnego miasta.",
+     "tips": [
+      "Do świątyń w Mcchecie potrzebny strój zakrywający ramiona i kolana."
+     ],
+     "points": [
+      {
+       "id": "p-z",
+       "time": "09:00",
+       "title": "Wyjazd z Tbilisi (zbiórka wg vouchera)",
+       "category": "transport"
+      },
+      {
+       "id": "p-10",
+       "time": "ok. 09:45",
+       "title": "Klasztor Dżwari",
+       "category": "zabytek",
+       "lat": 41.8381,
+       "lng": 44.7334,
+       "desc": "Klasztor z VI wieku na wzgórzu nad zbiegiem rzek Aragwi i Kury. Wpisany na listę UNESCO razem z zabytkami Mcchety."
+      },
+      {
+       "id": "p-11",
+       "time": "ok. 10:45",
+       "title": "Katedra Sweti Cchoweli, Mccheta",
+       "category": "zabytek",
+       "lat": 41.8421,
+       "lng": 44.7208,
+       "desc": "Jedna z najważniejszych świątyń Gruzji, miejsce koronacji i pochówków królów. Według tradycji spoczywa tu szata Chrystusa."
+      },
+      {
+       "id": "p-12",
+       "time": "ok. 13:00",
+       "title": "Gori",
+       "category": "zabytek",
+       "lat": 41.9842,
+       "lng": 44.1158,
+       "desc": "Miasto w Kartlii z twierdzą na wzgórzu i muzeum Stalina, który się tu urodził."
+      },
+      {
+       "id": "p-13",
+       "time": "ok. 15:00",
+       "title": "Uplisciche, skalne miasto",
+       "category": "zabytek",
+       "lat": 41.9677,
+       "lng": 44.2075,
+       "desc": "Wykute w skale miasto sprzed naszej ery, przez wieki ważny ośrodek na szlaku handlowym. Sale, ulice i dawna świątynia w piaskowcu nad Kurą."
+      },
+      {
+       "id": "p-14",
+       "time": "ok. 19:00",
+       "title": "Powrót do Tbilisi",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [
+      {
+       "id": "t-15",
+       "title": "Mccheta, Dżwari, Gori i Uplisciche",
+       "time": "09:00–19:00",
+       "desc": "Dawna stolica Gruzji, klasztor Dżwari, katedra Sweti Cchoweli, Gori i starożytne skalne miasto Uplisciche.",
+       "lat": 41.9677,
+       "lng": 44.2075,
+       "link": "https://www.getyourguide.com/pl-pl/tbilisi-l1379/tbilisi-mccheta-dzwari-gori-i-uplisciche-wycieczka-1-dniowa-t213894/",
+       "status": "wykupiona",
+       "provider": "GetYourGuide"
+      }
+     ]
+    },
+    {
+     "id": "d-1d",
+     "date": "2027-09-21",
+     "city": "Wardzia",
+     "title": "Bordżomi, twierdza Rabati i Wardzia",
+     "intro": "Najdłuższy dzień wyjazdu: uzdrowisko Bordżomi, twierdza Rabati w Achalciche i skalny kompleks klasztorny Wardzia.",
+     "tips": [
+      "To może być bardzo długi dzień (orientacyjnie 07:00–21:00). Weź przekąski i wodę.",
+      "Dodatkowe bilety wstępu i posiłki mogą być płatne osobno, zależnie od wariantu wycieczki."
+     ],
+     "points": [
+      {
+       "id": "p-17",
+       "time": "07:00",
+       "title": "Wyjazd z Tbilisi (zbiórka wg vouchera)",
+       "category": "transport"
+      },
+      {
+       "id": "p-18",
+       "time": "ok. 10:00",
+       "title": "Bordżomi, park źródeł mineralnych",
+       "category": "widok",
+       "lat": 41.8396,
+       "lng": 43.3787,
+       "desc": "Uzdrowisko znane z wody mineralnej Borjomi. W parku można spróbować wody prosto ze źródła."
+      },
+      {
+       "id": "p-19",
+       "time": "ok. 12:30",
+       "title": "Twierdza Rabati, Achalciche",
+       "category": "zabytek",
+       "lat": 41.6437,
+       "lng": 42.9765,
+       "desc": "Odnowiony kompleks obronny z meczetem, kościołem i synagogą w jednych murach, ślad wielu kultur regionu."
+      },
+      {
+       "id": "p-1a",
+       "time": "ok. 15:00",
+       "title": "Wardzia, skalny klasztor",
+       "category": "zabytek",
+       "lat": 41.3814,
+       "lng": 43.2842,
+       "desc": "Wykuty w zboczu kompleks klasztorny z XII wieku, związany z królową Tamarą. Setki pomieszczeń na kilku poziomach i kościół z freskami."
+      },
+      {
+       "id": "p-1b",
+       "time": "ok. 21:00",
+       "title": "Powrót do Tbilisi",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [
+      {
+       "id": "t-1c",
+       "title": "Bordżomi, twierdza Rabati i Wardzia",
+       "time": "07:00–21:00",
+       "desc": "Uzdrowisko Bordżomi, historyczna twierdza Rabati w Achalciche i imponujący skalny kompleks klasztorny Wardzia.",
+       "lat": 41.3814,
+       "lng": 43.2842,
+       "link": "https://www.getyourguide.com/pl-pl/tbilisi-l1379/tbilisi-wycieczka-z-przewodnikiem-bordzomi-rabati-i-wardzia-t553230/",
+       "status": "wykupiona",
+       "provider": "GetYourGuide"
+      }
+     ]
+    },
+    {
+     "id": "d-1j",
+     "date": "2027-09-22",
+     "city": "Daszbaszi",
+     "title": "Kanion Daszbaszi, jezioro Algeti i Diamentowy Most",
+     "intro": "Dzień przyrody: panoramy kanionu i szklany most z zawieszoną pośrodku konstrukcją w kształcie diamentu.",
+     "tips": [
+      "Wygodne buty: przy kanionie są ścieżki i schody."
+     ],
+     "points": [
+      {
+       "id": "p-1e",
+       "time": "09:00",
+       "title": "Wyjazd z Tbilisi (zbiórka wg vouchera)",
+       "category": "transport"
+      },
+      {
+       "id": "p-1f",
+       "time": "ok. 11:00",
+       "title": "Jezioro Algeti",
+       "category": "widok",
+       "lat": 41.621,
+       "lng": 44.248,
+       "desc": "Zbiornik w dolinie rzeki Algeti, krótki przystanek widokowy po drodze do kanionu."
+      },
+      {
+       "id": "p-1g",
+       "time": "ok. 12:30",
+       "title": "Kanion Daszbaszi i Diamentowy Most",
+       "category": "widok",
+       "lat": 41.592,
+       "lng": 44.128,
+       "desc": "Głęboki kanion z wodospadami i szklanym mostem, nad którym zawieszono konstrukcję w kształcie diamentu. Współrzędne orientacyjne."
+      },
+      {
+       "id": "p-1h",
+       "time": "ok. 18:00",
+       "title": "Powrót do Tbilisi",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [
+      {
+       "id": "t-1i",
+       "title": "Kanion Daszbaszi, jezioro Algeti i Diamentowy Most",
+       "time": "09:00–18:00",
+       "desc": "Przyroda, panoramy kanionu i spektakularny szklany most.",
+       "lat": 41.592,
+       "lng": 44.128,
+       "link": "https://www.getyourguide.com/pl-pl/aspindza-l207791/z-tbilisi-kanion-daszbaszi-jezioro-algeti-most-diamentowy-t1009146/",
+       "status": "wykupiona",
+       "provider": "GetYourGuide"
+      }
+     ]
+    },
+    {
+     "id": "d-1u",
+     "date": "2027-09-23",
+     "city": "Tbilisi → Kutaisi",
+     "title": "Ostatnie zwiedzanie Tbilisi i przejazd do Kutaisi",
+     "intro": "Spokojne zwiedzanie mniej oczywistych miejsc w centrum. Trasa kończy się obiadem o 13:00, potem jest czas na bagaż i dojazd do autobusu.",
+     "tips": [
+      "Transfer: odjazd ok. 16:00, 4–5 godzin jazdy, przyjazd ok. 20:00–21:00.",
+      "Sprawdź na bilecie godzinę, dokładny przystanek i czy autobus jedzie do centrum Kutaisi, czy na lotnisko."
+     ],
+     "points": [
+      {
+       "id": "p-1l",
+       "time": "10:00–10:30",
+       "title": "Bazylika Anczischati",
+       "category": "zabytek",
+       "lat": 41.6953,
+       "lng": 44.8067,
+       "desc": "Najstarszy zachowany kościół Tbilisi, z VI wieku. Skromne, kamienne wnętrze z freskami."
+      },
+      {
+       "id": "p-1m",
+       "time": "10:30–11:00",
+       "title": "Wieża zegarowa teatru Rezo Gabriadze",
+       "category": "zabytek",
+       "lat": 41.695,
+       "lng": 44.8064,
+       "desc": "Krzywa, baśniowa wieża przy teatrze lalek. Co godzinę w okienku pojawia się anioł."
+      },
+      {
+       "id": "p-1n",
+       "time": "11:00–11:35",
+       "title": "Plac Orbeliani",
+       "category": "zabytek",
+       "lat": 41.6981,
+       "lng": 44.8023,
+       "desc": "Odnowiona zabudowa centrum z kamienicami z XIX wieku."
+      },
+      {
+       "id": "p-1o",
+       "time": "11:35–12:20",
+       "title": "Targ przy Suchym Moście",
+       "category": "zabytek",
+       "lat": 41.7012,
+       "lng": 44.802,
+       "desc": "Pchli targ z antykami, obrazami, rękodziełem i pamiątkami z czasów radzieckich. Warto się targować."
+      },
+      {
+       "id": "p-1p",
+       "time": "12:20–12:55",
+       "title": "Spacer w stronę placu Wolności, kawa",
+       "category": "inne"
+      },
+      {
+       "id": "p-1k",
+       "time": "13:00–14:00",
+       "title": "Obiad: Badagoni",
+       "category": "jedzenie",
+       "lat": 41.6934,
+       "lng": 44.8015,
+       "desc": "Restauracja na placu Wolności, wygodna jako ostatni punkt zwiedzania przed odjazdem."
+      },
+      {
+       "id": "p-1q",
+       "time": "14:00–15:15",
+       "title": "Odbiór bagażu i dojazd na autobus",
+       "category": "transport"
+      },
+      {
+       "id": "p-1r",
+       "time": "ok. 16:00",
+       "title": "Autobus Tbilisi → Kutaisi",
+       "category": "transport",
+       "desc": "Wykupiony transfer GetYourGuide. Przyjazd ok. 20:00–21:00.",
+       "link": "https://www.getyourguide.com/pl-pl/tbilisi-l1379/kutaisi-transfer-autobusem-doz-tbilisi-t469218",
+       "linkLabel": "Bilet GetYourGuide"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-1s",
+       "meal": "Obiad",
+       "time": "13:00",
+       "name": "Badagoni – Georgian Wines & Kitchen",
+       "address": "4 Freedom Square, Tbilisi 0105",
+       "desc": "Restauracja na placu Wolności, wygodna jako ostatni punkt zwiedzania.",
+       "dishes": [
+        "chinkali",
+        "chaczapuri",
+        "pchali",
+        "gruzińskie sery"
+       ],
+       "lat": 41.6934,
+       "lng": 44.8015,
+       "pointId": "p-1k"
+      }
+     ],
+     "tours": [
+      {
+       "id": "t-1t",
+       "title": "Transfer autobusem Tbilisi → Kutaisi",
+       "time": "ok. 16:00 → 20:00–21:00",
+       "desc": "Czas przejazdu 4–5 godzin, zależnie od trasy, przystanków i ruchu.",
+       "lat": null,
+       "lng": null,
+       "link": "https://www.getyourguide.com/pl-pl/tbilisi-l1379/kutaisi-transfer-autobusem-doz-tbilisi-t469218",
+       "status": "wykupiona",
+       "provider": "GetYourGuide",
+       "kind": "transfer"
+      }
+     ]
+    },
+    {
+     "id": "d-29",
+     "date": "2027-09-24",
+     "city": "Kutaisi",
+     "title": "Kutaisi, zabytki i kuchnia Imeretii",
+     "intro": "Kutaisi to jedno z najstarszych miast Gruzji. Centrum zwiedzisz pieszo, a do Gelati i Mocamety najlepiej dojechać taksówką.",
+     "tips": [
+      "W Gelati mogą być ograniczenia z powodu prac konserwatorskich. Jeśli klasztory zajmą więcej czasu, skróć spacer po centrum."
+     ],
+     "points": [
+      {
+       "id": "p-1x",
+       "time": "10:00–10:30",
+       "title": "Fontanna Kolchidy",
+       "category": "zabytek",
+       "lat": 42.271,
+       "lng": 42.7055,
+       "desc": "Centralny punkt miasta ze złotymi figurami inspirowanymi skarbami starożytnej Kolchidy."
+      },
+      {
+       "id": "p-1y",
+       "time": "10:30–11:00",
+       "title": "Zielony Bazar",
+       "category": "jedzenie",
+       "lat": 42.2704,
+       "lng": 42.7021,
+       "desc": "Lokalny targ z serami, przyprawami, owocami i czurczchelą, czyli orzechami w zastygłym soku winogronowym."
+      },
+      {
+       "id": "p-1z",
+       "time": "11:00–11:45",
+       "title": "Katedra Bagrati",
+       "category": "zabytek",
+       "lat": 42.2773,
+       "lng": 42.7045,
+       "desc": "Symbol Kutaisi, katedra z XI wieku na wzgórzu Ukimerioni. Z placu przed nią dobry widok na miasto."
+      },
+      {
+       "id": "p-20",
+       "time": "11:45–12:15",
+       "title": "Przejazd taksówką do Gelati",
+       "category": "transport"
+      },
+      {
+       "id": "p-21",
+       "time": "12:15–13:00",
+       "title": "Klasztor Gelati (UNESCO)",
+       "category": "zabytek",
+       "lat": 42.2946,
+       "lng": 42.7685,
+       "desc": "Kompleks klasztorny ufundowany w XII wieku przez Dawida IV Budowniczego, przez wieki ośrodek nauki. Słynie z mozaik i fresków."
+      },
+      {
+       "id": "p-22",
+       "time": "13:00–13:30",
+       "title": "Klasztor Mocameta",
+       "category": "zabytek",
+       "lat": 42.2827,
+       "lng": 42.7596,
+       "desc": "Mały klasztor malowniczo położony na skale nad wąwozem rzeki Ckalcitela."
+      },
+      {
+       "id": "p-23",
+       "time": "13:30–14:00",
+       "title": "Powrót do centrum",
+       "category": "transport"
+      },
+      {
+       "id": "p-1v",
+       "time": "14:00–15:00",
+       "title": "Obiad: Palaty",
+       "category": "jedzenie",
+       "lat": 42.2681,
+       "lng": 42.7011,
+       "desc": "Przytulna restauracja z kuchnią gruzińską i imeretyńską."
+      },
+      {
+       "id": "p-24",
+       "time": "15:00–15:45",
+       "title": "Biały Most nad Rioni",
+       "category": "widok",
+       "lat": 42.2679,
+       "lng": 42.7005,
+       "desc": "Zabytkowy, metalowy most pieszy nad rzeką Rioni z fragmentem szklanej podłogi."
+      },
+      {
+       "id": "p-25",
+       "time": "15:45–16:30",
+       "title": "Park Centralny i Teatr im. Meskhishvilego",
+       "category": "zabytek",
+       "lat": 42.2712,
+       "lng": 42.7052,
+       "desc": "Zielone serce miasta tuż przy fontannie."
+      },
+      {
+       "id": "p-26",
+       "time": "16:30–17:30",
+       "title": "Czas wolny: kawa, zakupy, spacer",
+       "category": "inne"
+      },
+      {
+       "id": "p-1w",
+       "time": "18:00–19:00",
+       "title": "Kolacja: Sisters",
+       "category": "jedzenie",
+       "lat": 42.2708,
+       "lng": 42.704,
+       "desc": "Restauracja z przyjemną atmosferą, często z muzyką na żywo."
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-27",
+       "meal": "Obiad",
+       "time": "14:00",
+       "name": "Palaty",
+       "address": "2 Alexander Pushkin Street, Kutaisi 4600",
+       "desc": "Przytulna restauracja z kuchnią gruzińską i imeretyńską.",
+       "dishes": [
+        "imeruli chaczapuri",
+        "lobio",
+        "sezonowe dania regionalne"
+       ],
+       "lat": 42.2681,
+       "lng": 42.7011,
+       "pointId": "p-1v"
+      },
+      {
+       "id": "r-28",
+       "meal": "Kolacja",
+       "time": "18:00",
+       "name": "Sisters",
+       "address": "35 Zakharia Paliashvili St, Kutaisi",
+       "desc": "Przyjemna atmosfera, często muzyka na żywo.",
+       "dishes": [
+        "czwisztari (chleb kukurydziany z serem)",
+        "pchali",
+        "dania z kurczaka"
+       ],
+       "lat": 42.2708,
+       "lng": 42.704,
+       "pointId": "p-1w"
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-2h",
+     "date": "2027-09-25",
+     "city": "Okolice Kutaisi",
+     "title": "Kaniony Martwili i Okatse oraz Jaskinia Prometeusza",
+     "intro": "Wykupiona wycieczka z Kutaisi. Godziny są propozycją do potwierdzenia na voucherze, a kolejność może być inna.",
+     "tips": [
+      "W Okatse dużo chodzenia i schodów.",
+      "W Jaskini Prometeusza jest chłodno, weź lekką bluzę."
+     ],
+     "points": [
+      {
+       "id": "p-2a",
+       "time": "08:30–09:00",
+       "title": "Zbiórka w Kutaisi",
+       "category": "transport"
+      },
+      {
+       "id": "p-2b",
+       "time": "09:00–11:30",
+       "title": "Kanion Okatse",
+       "category": "widok",
+       "lat": 42.4557,
+       "lng": 42.5275,
+       "desc": "Wąski kanion z wiszącą metalową kładką przyczepioną do ściany skalnej nad przepaścią."
+      },
+      {
+       "id": "p-2c",
+       "time": "11:30–13:30",
+       "title": "Kanion Martwili",
+       "category": "widok",
+       "lat": 42.4578,
+       "lng": 42.3776,
+       "desc": "Turkusowa woda, wodospady i ścieżki wzdłuż kanionu. Można popłynąć krótko pontonem."
+      },
+      {
+       "id": "p-2d",
+       "time": "13:30–14:30",
+       "title": "Przerwa na obiad",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-2e",
+       "time": "14:30–17:30",
+       "title": "Jaskinia Prometeusza",
+       "category": "zabytek",
+       "lat": 42.3767,
+       "lng": 42.6008,
+       "desc": "Jedna z największych jaskiń Gruzji: stalaktyty, stalagmity i podziemne rzeki, oświetlone kolorowym światłem."
+      },
+      {
+       "id": "p-2f",
+       "time": "17:30–19:00",
+       "title": "Powrót do Kutaisi",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [
+      {
+       "id": "t-2g",
+       "title": "Martwili, kanion Okatse i Jaskinia Prometeusza",
+       "time": "08:30–19:00",
+       "desc": "Dwa kaniony zachodniej Gruzji i Jaskinia Prometeusza.",
+       "lat": 42.4578,
+       "lng": 42.3776,
+       "link": "https://www.getyourguide.com/pl-pl/kutaisi-l90033/martvili-i-kanion-okatse-z-jaskinia-prometeusza-z-kutaisi-t462171/",
+       "status": "wykupiona",
+       "provider": "GetYourGuide"
+      }
+     ]
+    },
+    {
+     "id": "d-2u",
+     "date": "2027-09-26",
+     "city": "Kutaisi → Batumi",
+     "title": "Przejazd do Batumi i spokojne zwiedzanie",
+     "intro": "Poranna marszrutka z głównego dworca w Kutaisi, potem bez pośpiechu po Batumi.",
+     "tips": [
+      "Dworzec w Kutaisi: rejon alei Chavchavadzego, przy McDonald’s. Bądź tam ok. 07:30.",
+      "Jazda 2,5–3 godziny, ok. 15–25 GEL od osoby. Kurs na 26.09.2027 niepotwierdzony.",
+      "Autobusy City Bus Georgia jadą ok. 2–2,5 godziny i są wygodniejsze z walizką, ale nie każdy poranny kurs pasuje.",
+      "Po przyjeździe licz 20–40 minut transportem miejskim do noclegu."
+     ],
+     "points": [
+      {
+       "id": "p-2k",
+       "time": "08:00",
+       "title": "Marszrutka Kutaisi → Batumi",
+       "category": "transport",
+       "lat": 42.254,
+       "lng": 42.688,
+       "desc": "Odjazd z głównego dworca autobusowego. Współrzędne orientacyjne."
+      },
+      {
+       "id": "p-2l",
+       "time": "11:00–12:00",
+       "title": "Vera Mare Batumi: bagaż i odpoczynek",
+       "category": "nocleg",
+       "lat": 41.638,
+       "lng": 41.611,
+       "desc": "5 Sherif Khimshiashvili St. Nadmorska część miasta, blisko bulwaru i plaży. Współrzędne orientacyjne."
+      },
+      {
+       "id": "p-2i",
+       "time": "12:00–13:00",
+       "title": "Obiad: Laguna",
+       "category": "jedzenie",
+       "lat": 41.6489,
+       "lng": 41.6325,
+       "desc": "Szczególnie polecane adżarskie chaczapuri."
+      },
+      {
+       "id": "p-2m",
+       "time": "13:00–13:45",
+       "title": "Plac Europy i pomnik Medei",
+       "category": "zabytek",
+       "lat": 41.6507,
+       "lng": 41.6367,
+       "desc": "Plac z pomnikiem Medei trzymającej złote runo, nawiązaniem do mitu o Argonautach."
+      },
+      {
+       "id": "p-2n",
+       "time": "13:45–14:15",
+       "title": "Plac Piazza",
+       "category": "zabytek",
+       "lat": 41.6495,
+       "lng": 41.6411,
+       "desc": "Plac w stylu włoskim z mozaikami, wieżą zegarową i kawiarniami."
+      },
+      {
+       "id": "p-2o",
+       "time": "14:15–15:00",
+       "title": "Wieża Alfabetu Gruzińskiego",
+       "category": "widok",
+       "lat": 41.6554,
+       "lng": 41.6414,
+       "desc": "Wysoka wieża z literami gruzińskiego alfabetu, jeden z symboli miasta."
+      },
+      {
+       "id": "p-2p",
+       "time": "15:00–15:45",
+       "title": "Rzeźba Ali i Nino",
+       "category": "zabytek",
+       "lat": 41.6558,
+       "lng": 41.6431,
+       "desc": "Ruchoma instalacja: dwie postaci z metalu codziennie zbliżają się, przenikają i oddalają."
+      },
+      {
+       "id": "p-2q",
+       "time": "15:45–16:30",
+       "title": "Port i promenada",
+       "category": "widok",
+       "lat": 41.6517,
+       "lng": 41.647,
+       "desc": "Port Batumi i początek nadmorskiego bulwaru."
+      },
+      {
+       "id": "p-2r",
+       "time": "16:30–18:00",
+       "title": "Spacer bulwarem, kawa nad morzem",
+       "category": "plaza"
+      },
+      {
+       "id": "p-2j",
+       "time": "18:00–19:00",
+       "title": "Kolacja: Gourmand",
+       "category": "jedzenie",
+       "lat": 41.6317,
+       "lng": 41.6086,
+       "desc": "Restauracja poza historycznym centrum, wróć transportem miejskim."
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-2s",
+       "meal": "Obiad",
+       "time": "12:00",
+       "name": "Laguna",
+       "address": "18 Zurab Gorgiladze St, Batumi",
+       "desc": "Polecane adżarskie chaczapuri: placek w kształcie łódki z serem, jajkiem i masłem.",
+       "dishes": [
+        "adżarskie chaczapuri"
+       ],
+       "lat": 41.6489,
+       "lng": 41.6325,
+       "pointId": "p-2i"
+      },
+      {
+       "id": "r-2t",
+       "meal": "Kolacja",
+       "time": "18:00",
+       "name": "Gourmand",
+       "address": "8ა Kobaladze St, Batumi",
+       "desc": "Dania gruzińskie, w tym adżarskie chaczapuri. Poza historycznym centrum.",
+       "dishes": [
+        "adżarskie chaczapuri",
+        "grillowane mięsa",
+        "lokalne przystawki"
+       ],
+       "lat": 41.6317,
+       "lng": 41.6086,
+       "pointId": "p-2j"
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Vera Mare Batumi",
+      "address": "5 Sherif Khimshiashvili St, Batumi 6000",
+      "lat": 41.638,
+      "lng": 41.611
+     },
+     "links": [
+      {
+       "label": "Bilety Kutaisi → Batumi (12Go)",
+       "url": "https://12go.asia/pl/bus/kutaisi/batumi"
+      }
+     ]
+    },
+    {
+     "id": "d-31",
+     "date": "2027-09-27",
+     "city": "Batumi",
+     "title": "Wypoczynek na plaży",
+     "intro": "Dzień wyłącznie na odpoczynek, bez wycieczek i długich spacerów.",
+     "tips": [
+      "Plaża jest kamienista, weź buty do wody.",
+      "Pod koniec września zwykle da się kąpać, ale pogoda i morze bywają zmienne."
+     ],
+     "points": [
+      {
+       "id": "p-2v",
+       "time": "09:00–10:00",
+       "title": "Spokojne śniadanie",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-2w",
+       "time": "10:00–13:00",
+       "title": "Plażowanie przy bulwarze",
+       "category": "plaza",
+       "lat": 41.638,
+       "lng": 41.611,
+       "desc": "Batumi Beach w rejonie noclegu. Współrzędne orientacyjne."
+      },
+      {
+       "id": "p-2x",
+       "time": "13:00–14:30",
+       "title": "Obiad przy promenadzie",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-2y",
+       "time": "14:30–17:30",
+       "title": "Plaża, kąpiele i relaks",
+       "category": "plaza"
+      },
+      {
+       "id": "p-2z",
+       "time": "17:30–19:00",
+       "title": "Spacer wzdłuż morza",
+       "category": "widok"
+      },
+      {
+       "id": "p-30",
+       "time": "19:00",
+       "title": "Kolacja według uznania",
+       "category": "jedzenie"
+      }
+     ],
+     "restaurants": [],
+     "tours": [],
+     "stay": {
+      "name": "Vera Mare Batumi",
+      "address": "5 Sherif Khimshiashvili St, Batumi 6000",
+      "lat": 41.638,
+      "lng": 41.611
+     }
+    },
+    {
+     "id": "d-38",
+     "date": "2027-09-28",
+     "city": "Batumi → Kutaisi",
+     "title": "Ostatnie plażowanie i powrót do Kutaisi",
+     "intro": "Rano jeszcze plaża, po południu powrót do Kutaisi.",
+     "tips": [
+      "Rekomendacja: autobus City Bus Georgia ok. 18:00, przyjazd ok. 20:40, z rezerwacją miejsca. Rozkład na wrzesień 2027 do sprawdzenia.",
+      "Alternatywa: marszrutka ze Starego Dworca (Old Bus Station), zwykle co godzinę, 2,5–3 godziny, ok. 20 GEL."
+     ],
+     "points": [
+      {
+       "id": "p-32",
+       "time": "09:00–10:00",
+       "title": "Śniadanie i pakowanie",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-33",
+       "time": "10:00–12:30",
+       "title": "Ostatnie plażowanie przy Vera Mare",
+       "category": "plaza",
+       "lat": 41.638,
+       "lng": 41.611
+      },
+      {
+       "id": "p-34",
+       "time": "12:30–13:30",
+       "title": "Obiad w pobliżu apartamentu",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-35",
+       "time": "13:30–15:00",
+       "title": "Odpoczynek, odbiór bagażu",
+       "category": "nocleg"
+      },
+      {
+       "id": "p-36",
+       "time": "15:00–16:15",
+       "title": "Dojazd na dworzec w Batumi",
+       "category": "transport"
+      },
+      {
+       "id": "p-37",
+       "time": "po 16:00 / 18:00",
+       "title": "Autobus lub marszrutka Batumi → Kutaisi",
+       "category": "transport",
+       "desc": "Przyjazd ok. 19:00–20:40, zależnie od kursu.",
+       "link": "https://12go.asia/pl/bus/batumi/kutaisi",
+       "linkLabel": "Bilety 12Go"
+      }
+     ],
+     "restaurants": [],
+     "tours": [],
+     "stay": {
+      "name": "Vera Mare Batumi",
+      "address": "5 Sherif Khimshiashvili St, Batumi 6000",
+      "lat": 41.638,
+      "lng": 41.611
+     },
+     "links": [
+      {
+       "label": "Bilety Batumi → Kutaisi (12Go)",
+       "url": "https://12go.asia/pl/bus/batumi/kutaisi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wlochy-2025",
+   "sample": true,
+   "title": "Włochy – Toskania i Rzym",
+   "subtitle": "Przykładowa podróż archiwalna",
+   "status": "archive",
+   "country": "Włochy",
+   "category": "objazdówka",
+   "start": "2025-05-10",
+   "end": "2025-05-14",
+   "cities": [
+    "Rzym",
+    "Florencja",
+    "Siena",
+    "San Gimignano",
+    "Val d’Orcia"
+   ],
+   "description": "Pięć dni: dwa w Rzymie, potem pociągiem do Florencji i autem przez wzgórza Toskanii. Dane przykładowe, żeby pokazać działanie archiwum — możesz je usunąć.",
+   "cover": {
+    "theme": "hills"
+   },
+   "stages": [
+    {
+     "id": "s-39",
+     "kind": "pobyt",
+     "label": "Rzym",
+     "from": "2025-05-10",
+     "to": "2025-05-11",
+     "base": "Rzym"
+    },
+    {
+     "id": "s-3a",
+     "kind": "przejazd",
+     "label": "Pociąg Rzym → Florencja",
+     "from": "2025-05-12",
+     "to": "2025-05-12"
+    },
+    {
+     "id": "s-3b",
+     "kind": "pobyt",
+     "label": "Toskania autem",
+     "from": "2025-05-12",
+     "to": "2025-05-14",
+     "base": "Florencja"
+    }
+   ],
+   "memories": {
+    "summary": "Najlepsze okazały się poranki: Koloseum zaraz po otwarciu i pusta Piazza del Campo o 7:30. Toskania autem to był dobry wybór, a jedzenie w małych trattoriach biło na głowę miejsca przy głównych atrakcjach.",
+    "journal": [
+     {
+      "id": "j-3c",
+      "date": "2025-05-10",
+      "text": "Koloseum z rezerwacją na 9:00 — bez kolejki. Wieczorem Zatybrze i najlepsze cacio e pepe wyjazdu."
+     },
+     {
+      "id": "j-3d",
+      "date": "2025-05-13",
+      "text": "Mgła nad Val d’Orcia o świcie. Zdjęcia z cyprysami wyszły lepiej niż na pocztówkach."
+     }
+    ],
+    "gallery": [
+     {
+      "id": "g-3e",
+      "src": "postcard:hills",
+      "caption": "Val d’Orcia o świcie"
+     },
+     {
+      "id": "g-3f",
+      "src": "postcard:city",
+      "caption": "Rzym z Gianicolo"
+     },
+     {
+      "id": "g-3g",
+      "src": "postcard:food",
+      "caption": "Kolacja w trattorii"
+     }
+    ]
+   },
+   "days": [
+    {
+     "id": "d-3n",
+     "date": "2025-05-10",
+     "city": "Rzym",
+     "title": "Rzym starożytny",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-3h",
+       "time": "09:00–11:30",
+       "title": "Koloseum i Forum Romanum",
+       "category": "zabytek",
+       "lat": 41.8902,
+       "lng": 12.4922,
+       "desc": "Amfiteatr Flawiuszów i serce antycznego Rzymu.",
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-3i",
+       "time": "12:30–13:30",
+       "title": "Obiad przy Monti",
+       "category": "jedzenie",
+       "lat": 41.8955,
+       "lng": 12.4926,
+       "done": true
+      },
+      {
+       "id": "p-3j",
+       "time": "15:00–16:00",
+       "title": "Panteon",
+       "category": "zabytek",
+       "lat": 41.8986,
+       "lng": 12.4769,
+       "desc": "Najlepiej zachowana budowla antycznego Rzymu z kopułą i otworem okulusu.",
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-3k",
+       "time": "16:30–17:00",
+       "title": "Fontanna di Trevi",
+       "category": "zabytek",
+       "lat": 41.9009,
+       "lng": 12.4833,
+       "done": true,
+       "rating": 3
+      },
+      {
+       "id": "p-3l",
+       "time": "19:30",
+       "title": "Kolacja na Zatybrzu",
+       "category": "jedzenie",
+       "lat": 41.8883,
+       "lng": 12.4699,
+       "done": true
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-3m",
+       "meal": "Kolacja",
+       "time": "19:30",
+       "name": "Trattoria na Zatybrzu (przykład)",
+       "address": "Trastevere, Rzym",
+       "desc": "Mała, głośna i pełna miejscowych.",
+       "dishes": [
+        "cacio e pepe",
+        "carciofi alla romana",
+        "tiramisù"
+       ],
+       "lat": 41.8883,
+       "lng": 12.4699,
+       "rating": 5
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-3r",
+     "date": "2025-05-11",
+     "city": "Rzym",
+     "title": "Watykan i Gianicolo",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-3o",
+       "time": "08:00–11:00",
+       "title": "Muzea Watykańskie i Kaplica Sykstyńska",
+       "category": "zabytek",
+       "lat": 41.9065,
+       "lng": 12.4536,
+       "done": true,
+       "rating": 4
+      },
+      {
+       "id": "p-3p",
+       "time": "11:30–12:30",
+       "title": "Bazylika św. Piotra",
+       "category": "zabytek",
+       "lat": 41.9022,
+       "lng": 12.4539,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-3q",
+       "time": "18:30",
+       "title": "Zachód słońca na Gianicolo",
+       "category": "widok",
+       "lat": 41.8919,
+       "lng": 12.461,
+       "done": false
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    },
+    {
+     "id": "d-3x",
+     "date": "2025-05-12",
+     "city": "Florencja",
+     "title": "Florencja",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-3s",
+       "time": "09:00",
+       "title": "Pociąg Rzym Termini → Firenze SMN",
+       "category": "transport",
+       "lat": 43.7764,
+       "lng": 11.248,
+       "done": true
+      },
+      {
+       "id": "p-3t",
+       "time": "12:00–13:30",
+       "title": "Katedra Santa Maria del Fiore",
+       "category": "zabytek",
+       "lat": 43.7731,
+       "lng": 11.256,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-3u",
+       "time": "14:00",
+       "title": "Mercato Centrale",
+       "category": "jedzenie",
+       "lat": 43.7764,
+       "lng": 11.2535,
+       "done": true,
+       "rating": 4
+      },
+      {
+       "id": "p-3v",
+       "time": "18:30",
+       "title": "Piazzale Michelangelo",
+       "category": "widok",
+       "lat": 43.7629,
+       "lng": 11.265,
+       "done": true,
+       "rating": 5
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-3w",
+       "meal": "Obiad",
+       "time": "14:00",
+       "name": "Mercato Centrale",
+       "address": "Piazza del Mercato Centrale, Florencja",
+       "desc": "Hala z jedzeniem na piętrze.",
+       "dishes": [
+        "lampredotto",
+        "schiacciata"
+       ],
+       "lat": 43.7764,
+       "lng": 11.2535,
+       "rating": 4
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-41",
+     "date": "2025-05-13",
+     "city": "Siena",
+     "title": "Siena i San Gimignano",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-3y",
+       "time": "07:30–10:00",
+       "title": "Piazza del Campo",
+       "category": "zabytek",
+       "lat": 43.3183,
+       "lng": 11.3316,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-3z",
+       "time": "14:00–17:00",
+       "title": "San Gimignano",
+       "category": "zabytek",
+       "lat": 43.4677,
+       "lng": 11.0432,
+       "desc": "Średniowieczne miasteczko wież.",
+       "done": true,
+       "rating": 4
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-40",
+       "meal": "Obiad",
+       "time": "12:30",
+       "name": "Osteria w Sienie (przykład)",
+       "address": "Siena",
+       "desc": "Domowe pici i lokalne wino.",
+       "dishes": [
+        "pici cacio e pepe",
+        "ribollita"
+       ],
+       "lat": 43.319,
+       "lng": 11.33,
+       "rating": 4
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-44",
+     "date": "2025-05-14",
+     "city": "Val d’Orcia",
+     "title": "Val d’Orcia",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-42",
+       "time": "06:30",
+       "title": "Świt nad Val d’Orcia",
+       "category": "widok",
+       "lat": 43.0766,
+       "lng": 11.679,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-43",
+       "time": "10:00",
+       "title": "Montepulciano",
+       "category": "zabytek",
+       "lat": 43.092,
+       "lng": 11.78,
+       "done": false
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    }
+   ]
+  },
+  {
+   "id": "grecja-2024",
+   "sample": true,
+   "title": "Grecja – Peloponez",
+   "subtitle": "Przykładowa podróż archiwalna",
+   "status": "archive",
+   "country": "Grecja",
+   "category": "wypoczynek",
+   "start": "2024-09-02",
+   "end": "2024-09-05",
+   "cities": [
+    "Nafplio",
+    "Mykeny",
+    "Epidauros",
+    "Monemwazja"
+   ],
+   "description": "Spokojny wrzesień na Peloponezie z bazą w Nafplio: antyczne stanowiska rano, plaża po południu. Dane przykładowe.",
+   "cover": {
+    "theme": "sea"
+   },
+   "stages": [
+    {
+     "id": "s-45",
+     "kind": "wypoczynek",
+     "label": "Baza w Nafplio",
+     "from": "2024-09-02",
+     "to": "2024-09-04",
+     "base": "Nafplio"
+    },
+    {
+     "id": "s-46",
+     "kind": "przejazd",
+     "label": "Wycieczka do Monemwazji",
+     "from": "2024-09-05",
+     "to": "2024-09-05"
+    }
+   ],
+   "memories": {
+    "summary": "Nafplio jako baza sprawdziło się idealnie. Mykeny i Epidauros warto zwiedzać od samego otwarcia, zanim zrobi się upał.",
+    "journal": [
+     {
+      "id": "j-47",
+      "date": "2024-09-03",
+      "text": "W teatrze w Epidauros moneta upuszczona na środku sceny słychać było z ostatniego rzędu."
+     }
+    ],
+    "gallery": [
+     {
+      "id": "g-48",
+      "src": "postcard:sea",
+      "caption": "Zatoka Argolidzka"
+     },
+     {
+      "id": "g-49",
+      "src": "postcard:ruins",
+      "caption": "Teatr w Epidauros"
+     }
+    ]
+   },
+   "days": [
+    {
+     "id": "d-4d",
+     "date": "2024-09-02",
+     "city": "Nafplio",
+     "title": "Nafplio",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-4a",
+       "time": "09:00–11:00",
+       "title": "Twierdza Palamidi",
+       "category": "widok",
+       "lat": 37.5615,
+       "lng": 22.809,
+       "desc": "999 stopni (podobno) i widok na zatokę.",
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-4b",
+       "time": "17:00",
+       "title": "Bourtzi z nabrzeża",
+       "category": "widok",
+       "lat": 37.5686,
+       "lng": 22.7955,
+       "done": true,
+       "rating": 4
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-4c",
+       "meal": "Kolacja",
+       "time": "20:00",
+       "name": "Tawerna na starówce (przykład)",
+       "address": "Nafplio",
+       "desc": "Stoliki na schodkach.",
+       "dishes": [
+        "grillowana ośmiornica",
+        "horiatiki",
+        "gemista"
+       ],
+       "lat": 37.5665,
+       "lng": 22.8,
+       "rating": 5
+      }
+     ],
+     "tours": []
+    },
+    {
+     "id": "d-4g",
+     "date": "2024-09-03",
+     "city": "Mykeny i Epidauros",
+     "title": "Mykeny i Epidauros",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-4e",
+       "time": "08:00–10:30",
+       "title": "Mykeny, Lwia Brama",
+       "category": "zabytek",
+       "lat": 37.7308,
+       "lng": 22.7564,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-4f",
+       "time": "12:00–14:00",
+       "title": "Teatr w Epidauros",
+       "category": "zabytek",
+       "lat": 37.596,
+       "lng": 23.0794,
+       "done": true,
+       "rating": 5
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    },
+    {
+     "id": "d-4i",
+     "date": "2024-09-04",
+     "city": "Nafplio",
+     "title": "Plaża",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-4h",
+       "time": "10:00–16:00",
+       "title": "Plaża Karathona",
+       "category": "plaza",
+       "lat": 37.549,
+       "lng": 22.816,
+       "done": true,
+       "rating": 4
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    },
+    {
+     "id": "d-4l",
+     "date": "2024-09-05",
+     "city": "Monemwazja",
+     "title": "Monemwazja",
+     "intro": "",
+     "tips": [],
+     "points": [
+      {
+       "id": "p-4j",
+       "time": "11:00–15:00",
+       "title": "Monemwazja, miasto na skale",
+       "category": "zabytek",
+       "lat": 36.6875,
+       "lng": 23.0567,
+       "done": true,
+       "rating": 5
+      },
+      {
+       "id": "p-4k",
+       "time": "16:00",
+       "title": "Mani i Areopoli",
+       "category": "zabytek",
+       "lat": 36.6667,
+       "lng": 22.3833,
+       "done": false
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    }
+   ]
+  }
+ ]
+}
