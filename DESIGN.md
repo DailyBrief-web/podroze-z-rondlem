@@ -1,78 +1,73 @@
-# DESIGN.md — Podróże z Rondlem
+# DESIGN.md: Podróże z Rondlem
 
-Kierunek: **magazyn podróżniczo-kulinarny**. Ciepłe, papierowe tło, czytelne w pełnym słońcu; nagłówki jak w czasopiśmie (szeryf), treść i godziny w spokojnym bezszeryfowym kroju. Kolor niesie znaczenie: terakota = trasa i działanie, szafran = jedzenie, szałwia = potwierdzone, granat = tekst i transport.
+Kierunek: **emaliowany rondel i tablica odjazdów.** Biała emalia z kobaltowym rantem (jak garnki i kubki z polskich kuchni) spotyka wąskie, gęste liternictwo dworcowych tablic. Aplikacja jest czytana na telefonie w pełnym słońcu, więc tło jest czysto białe, kontrasty wysokie, a treść składana krojem projektowanym pod czytelność.
 
-Kierunek nie jest oparty na analizie konkretnych stron (UXKIN nie był podłączony), tylko na palecie z briefu i zasadach poniżej.
+Czego świadomie unikamy: kremowego tła, szeryfowych nagłówków, terakoty, etykiet WERSALIKAMI nad nagłówkami, wyróżniania jednego słowa kursywą, kafelków z ikonką w kółku, łączenia meta kropkami „·”, strzałek „→” w przyciskach.
 
-Tryb ciemny: **brak, świadomie**. Aplikacja ma być czytana na telefonie w słońcu; jasny papier ma tu przewagę. Wszystkie kolory są tokenami, więc tryb ciemny da się dodać później.
+Tryb ciemny: brak, świadomie (czytelność w słońcu). Wszystkie kolory są tokenami.
 
 ## Kolor
 
 | Token | Wartość | Rola |
 |---|---|---|
-| `paper` | `#FAF7F2` | tło aplikacji |
-| `paper-2` | `#F3EDE4` | wypełnienia pomocnicze, hover wierszy, tło chipów |
-| `surface` | `#FFFFFF` | karty, panele, tabele |
-| `line` | `#E8E0D5` | obramowania kart i podziały |
-| `ink` | `#1C2A39` | nagłówki i tekst (13,6:1 na `paper`) |
-| `ink-soft` | `#5B6673` | tekst drugorzędny, opisy, etykiety (5,5:1) |
-| `copper` | `#C85A32` | marka: aktywny dzień, linia trasy, pinezki atrakcji, akcenty, ikony |
-| `copper-btn` | `#B8501F` | tło przycisku głównego z białym tekstem (5,0:1 — `#C85A32` daje tylko 4,2:1) |
-| `copper-deep` | `#A94622` | hover przycisku, linki w tekście (5,5:1) |
-| `saffron` | `#D98A2B` | wypełnienia i pinezki gastronomiczne, tylko z tekstem `ink` (5,3:1) |
-| `saffron-ink` | `#9A5A14` | tekst w sekcjach kulinarnych na białym (5,5:1) |
-| `saffron-soft` | `#FBF0E1` | tło kart restauracji, chipy potraw |
-| `sage` | `#2E6F56` | statusy: „Wycieczka wykupiona”, „Zrealizowano”, rezerwacja potwierdzona |
-| `sage-soft` | `#E6F0EB` | tło odznak statusu |
+| `paper` / `surface` | `#FFFFFF` | biała emalia: tło i powierzchnie |
+| `paper-2` | `#EEF2F8` | emalia w cieniu: wypełnienia, porady, nieaktywne dni |
+| `line` | `#D9E0EA` | podziały list, obramowania pól |
+| `ink` | `#14213D` | tekst i nagłówki (granat) |
+| `ink-soft` | `#4B5872` | tekst drugorzędny (7:1 na białym) |
+| `brand` | `#2245B5` | kobaltowy rant: pasek nagłówka, numery dni, trasa, przyciski, atrakcje na mapie (biały tekst 8:1) |
+| `brand-deep` | `#193690` | hover, linki w tekście |
+| `brand-soft` | `#E6ECFA` | tło hover |
+| `food` | `#D4321F` | pomidor: jedzenie (pinezki), „dzisiaj”, baner „jesteś w trasie” |
+| `food-ink` / `food-soft` | `#B3261A` / `#FCEBE8` | tekst i tło bloków restauracji |
+| `ok` / `ok-soft` | `#3F7A2A` / `#E8F2E2` | groszek: wykupione wycieczki, zrealizowane punkty |
 | `danger` | `#B42318` | usuwanie, błędy |
 
-Zasada: nigdy biały tekst na `saffron` ani na `copper` w małym rozmiarze. Brak gradientów w UI; jedyne gradienty są w ilustracjach okładek.
+Gwiazdki ocen: musztarda `#E0A526`. Brak gradientów w UI (jedynie niebo w ilustracjach okładek).
 
 ## Typografia
 
-- Nagłówki: **Fraunces** (variable, szeryf z charakterem), waga 600, lekko zawężony tracking na dużych rozmiarach.
-- Treść, godziny, UI: **Plus Jakarta Sans** (variable), 400 / 500 / 600 / 700.
-- Godziny i GPS: cyfry tabelaryczne (`tabular-nums`).
+- **Big Shoulders** (variable, 800): nagłówki, numery dni, godziny w planie, liczby w statystykach. Wąski krój z tablic informacyjnych; numer dnia i godzina mają być widoczne z wyciągniętej ręki.
+- **Atkinson Hyperlegible Next** (variable): treść i UI. Rozróżnialne znaki (0/O, 1/l/I), dobre w słońcu.
+- Wszystkie liczby: `tabular-nums`.
 
-| Rozmiar | px / line-height | Użycie |
+| Token | px / interlinia | Użycie |
 |---|---|---|
-| `xs` | 12 / 16 | etykiety, meta, legenda mapy |
-| `sm` | 14 / 20 | opisy, chipy, przyciski drugorzędne |
-| `base` | 16 / 24 | treść |
-| `lg` | 18 / 28 | wyróżniona treść, nazwy punktów |
-| `xl` | 22 / 28 | nagłówki kart (Fraunces) |
-| `2xl` | 28 / 34 | nagłówek dnia (Fraunces) |
-| `3xl` | 36 / 42 | tytuł podróży (Fraunces) |
-| `4xl` | 48 / 52 | hero (Fraunces) |
+| `xs` | 13 / 18 | meta, podpisy |
+| `sm` | 15 / 22 | opisy, przyciski |
+| `base` | 17 / 26 | treść |
+| `lg` | 19 / 28 | wyróżniona treść |
+| `xl` | 26 / 28 | nagłówki małych sekcji |
+| `2xl` | 34 / 36 | nagłówki sekcji |
+| `3xl` | 46 / 46 | tytuł dnia i podróży w liście |
+| `4xl` | 72 / 68 | tytuł strony (na telefonie 56) |
 
-Treść ciągła maks. ~68 znaków w linii.
+Treść ciągła maks. ~68 znaków w linii. Bez wersalików i rozstrzelonych etykiet.
 
-## Odstępy i układ
+## Układ
 
-Skala 4 px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. Odstęp między sekcjami strony 48–64 px, wewnątrz kart 16–24 px. Szerokość treści maks. 1200 px; w kokpicie podróży widok dzielony: plan 7/12, mapa 5/12 (mapa przyklejona). Na telefonie margines 16 px i przełącznik Lista ↔ Mapa.
+- Szerokość maks. 1200 px, margines 16 px na telefonie.
+- Listy zamiast siatek kafelków: podróże, dni i etapy to wiersze rozdzielone linią `line`.
+- Miasta podróży to **linia trasy** (`RouteLine`): nazwy połączone krótką kreską, bo to faktyczna sekwencja.
+- Dzień: wielka cyfra dnia w kobalcie obok daty i tytułu. Oś czasu: godziny w Big Shoulders po lewej, pinezka z numerem, treść.
+- Kokpit podróży: plan 7/12, mapa 5/12 (przyklejona); na telefonie przełącznik Lista/Mapa.
 
-## Kształt i głębia
+## Kształt
 
-- Promienie: 8 px (pola, małe przyciski), 12 px (chipy kart, miniatury), 16 px (`rounded-2xl` — karty, panele, mapa), pełne zaokrąglenie dla pigułek i odznak.
-- Cienie: `card` = `0 1px 2px rgba(28,42,57,.06)`; `float` = `0 12px 32px -12px rgba(28,42,57,.25)` dla dymków mapy, menu i dolnego paska. Nic więcej.
+- Promienie: 4 px (odznaki, chipy GPS), 6 px (przyciski, pola), 8 px (bloki), 12 px (okładki, mapa). Pełne koło tylko dla pinezek i znacznika „zrobione”.
+- Cieni nie ma poza elementami pływającymi (menu, toast, przełącznik Lista/Mapa).
+- Rant: pełny pasek `brand` w nagłówku, 4 px kobaltowa ramka wokół okładki podróży, 4 px linia pod aktywną zakładką, 4 px górna krawędź dolnej nawigacji.
 
 ## Komponenty
 
-- **Przycisk główny**: tło `copper-btn`, biały tekst 600, hover `copper-deep`, focus: pierścień 2 px `copper` z odstępem 2 px, disabled: 45% krycia.
-- **Przycisk drugorzędny**: biały, obramowanie `line`, tekst `ink`; hover tło `paper-2`.
-- **Przycisk cichy**: bez tła i ramki, tekst `ink-soft`, hover `ink`.
-- **Link**: `copper-deep`, podkreślenie przy hover.
-- **Pole**: białe, ramka `line`, promień 8 px, focus ramka `copper`.
-- **Karta**: `surface`, ramka `line`, `rounded-2xl`, cień `card`.
-- **Odznaka statusu**: pigułka `sage-soft` + tekst `sage`, ikona 14 px.
-- **Chip dnia**: pigułka; aktywny = tło `copper`, tekst biały 600 (≥ 14 px bold w dużym kontekście — jedyny wyjątek, bo chip zawiera też datę 600); nieaktywny = `surface` + ramka.
-- **Pinezka**: koło 28 px z numerem kolejności, biała obwódka 2 px; kolor wg kategorii (terakota atrakcje, szafran jedzenie, granat transport/nocleg, szałwia wycieczka).
-- **Linia trasy**: `copper`, 3 px, przerywana `6 8`.
-- **Nawigacja**: górny pasek biały z ramką dolną; na telefonie dolny pasek z 4 ikonami.
+- **Przycisk główny**: `brand`, biały tekst 700, hover `brand-deep`. Drugorzędny: biały z ramką `line`.
+- **Wycieczka wykupiona**: blok z ramką 2 px `ok` i pełnym paskiem `ok` z godziną.
+- **Restauracja**: tło `food-soft`, posiłek i godzina w `food-ink`, dania jako białe etykiety.
+- **Dzień w pasku**: numer w Big Shoulders + miasto + data; aktywny pełny `brand`.
+- **Pinezka**: koło 30 px, numer w Big Shoulders; kobalt atrakcje, pomidor jedzenie, groszek wycieczki, granat transport i nocleg.
+- **Linia trasy na mapie**: `brand`, 3 px, przerywana.
+- **Fokus**: obrys 3 px `brand` z odstępem 2 px.
 
-## Ikony i obrazy
+## Logo
 
-- Ikony: **Lucide**, 18 px w UI, 16 px w chipach, obrys 2. Żadnych emoji jako ikon.
-- Logo: autorski znak — rondel (garnek z rączką) z pinezką mapy w środku, kreska `ink`, pinezka `copper`.
-- Okładki: zdjęcie użytkownika albo generowana ilustracja (warstwy gór/morza w kolorach palety), zawsze z napisem na stałym tle, nie na zdjęciu bez przyciemnienia.
-- Mapa: kafelki OpenStreetMap (bez klucza API), przygaszone filtrem CSS, żeby nie kłóciły się z paletą.
+Biały emaliowany rondel z granatowym rantem i pomidorową pinezką w środku, para nad garnkiem. Ikona aplikacji: ten sam znak na kobaltowym tle.

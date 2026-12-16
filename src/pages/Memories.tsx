@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BookOpen, Camera, Check, ImagePlus, Link2, Plus, Trash2, X } from 'lucide-react';
+import { Check, ImagePlus, Link2, Plus, Trash2, X } from 'lucide-react';
 import type { Memories as Mem, Trip } from '../types';
 import { useStore } from '../lib/store';
 import { compressImage } from '../lib/media';
@@ -29,8 +29,8 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
 
   const pd = pointsDone(trip);
   const rated = trip.days.flatMap((d, di) => [
-    ...d.points.filter((p) => p.category !== 'transport' && p.category !== 'jedzenie').map((p) => ({ id: p.id, di, kind: 'p' as const, name: p.title, sub: `Dzień ${di + 1} · ${d.city}`, rating: p.rating || 0, done: !!p.done })),
-    ...d.restaurants.map((r) => ({ id: r.id, di, kind: 'r' as const, name: r.name, sub: `${r.meal} · Dzień ${di + 1}`, rating: r.rating || 0, done: true })),
+    ...d.points.filter((p) => p.category !== 'transport' && p.category !== 'jedzenie').map((p) => ({ id: p.id, di, kind: 'p' as const, name: p.title, sub: `Dzień ${di + 1}, ${d.city}`, rating: p.rating || 0, done: !!p.done })),
+    ...d.restaurants.map((r) => ({ id: r.id, di, kind: 'r' as const, name: r.name, sub: `${r.meal}, dzień ${di + 1}`, rating: r.rating || 0, done: true })),
   ]);
   const setRating = (it: (typeof rated)[number], v: number) =>
     store.update(trip.id, (t) => {
@@ -48,7 +48,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
         {/* PODSUMOWANIE */}
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-2xl font-semibold">Podsumowanie po powrocie</h2>
+            <h2 className="text-2xl">Podsumowanie po powrocie</h2>
             {!readOnly && !editing && <Button size="sm" variant="quiet" onClick={() => setEditing(true)}>Edytuj</Button>}
           </div>
           {editing ? (
@@ -60,7 +60,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
               </div>
             </div>
           ) : mem.summary ? (
-            <blockquote className="border-l-4 border-copper pl-4 font-display text-xl leading-8 text-ink">{mem.summary}</blockquote>
+            <blockquote className="max-w-[60ch] border-l-4 border-brand pl-4 text-lg leading-8 text-ink">{mem.summary}</blockquote>
           ) : (
             <p className="text-ink-soft">Jeszcze bez podsumowania.</p>
           )}
@@ -69,7 +69,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
         {/* GALERIA */}
         <section>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-2xl font-semibold"><Camera size={22} className="text-copper" aria-hidden /> Galeria</h2>
+            <h2 className="text-2xl">Galeria</h2>
             {!readOnly && (
               <div className="flex gap-2">
                 <Button size="sm" onClick={() => file.current?.click()}><ImagePlus size={15} aria-hidden /> Dodaj zdjęcia</Button>
@@ -92,7 +92,7 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
           {mem.gallery.length ? (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {mem.gallery.map((g, i) => (
-                <figure key={g.id} className="group relative overflow-hidden rounded-xl border border-line bg-paper-2">
+                <figure key={g.id} className="group relative overflow-hidden rounded-lg bg-paper-2">
                   <button type="button" className="block aspect-[4/3] w-full" onClick={() => setLightbox(i)} aria-label={`Powiększ: ${g.caption || 'zdjęcie'}`}>
                     <PhotoImg src={g.src} alt={g.caption || 'Zdjęcie z podróży'} className="h-full w-full" />
                   </button>
@@ -118,12 +118,12 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
 
         {/* DZIENNIK */}
         <section>
-          <h2 className="mb-3 flex items-center gap-2 text-2xl font-semibold"><BookOpen size={22} className="text-copper" aria-hidden /> Dziennik wspomnień</h2>
+          <h2 className="mb-3 text-2xl">Dziennik wspomnień</h2>
           <div className="space-y-3">
             {[...mem.journal].sort((a, b) => a.date.localeCompare(b.date)).map((j) => (
               <Card key={j.id} className="group p-4">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-bold uppercase tracking-[0.1em] text-copper-deep">{fmtDay(j.date)}</div>
+                  <div className="text-sm font-bold text-brand-deep">{fmtDay(j.date)}</div>
                   {!readOnly && <button onClick={() => editMem((m) => { m.journal = m.journal.filter((x) => x.id !== j.id); })} className="text-ink-soft opacity-0 hover:text-danger group-hover:opacity-100 focus:opacity-100" aria-label="Usuń wpis"><X size={16} /></button>}
                 </div>
                 <p className="mt-1">{j.text}</p>
@@ -147,17 +147,17 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
         <Card className="p-5">
           <div className="text-sm font-semibold text-ink-soft">Zrealizowany plan</div>
           <div className="mt-1 flex items-end gap-2">
-            <span className="font-display text-4xl font-semibold text-sage tnum">{pd.done}</span>
+            <span className="font-display text-4xl font-extrabold text-ok tnum">{pd.done}</span>
             <span className="pb-1 text-ink-soft tnum">/ {pd.total} punktów</span>
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper-2">
-            <div className="h-full rounded-full bg-sage transition-[width]" style={{ width: `${pd.total ? (pd.done / pd.total) * 100 : 0}%` }} />
+          <div className="mt-3 h-3 overflow-hidden rounded bg-paper-2">
+            <div className="h-full bg-ok transition-[width]" style={{ width: `${pd.total ? (pd.done / pd.total) * 100 : 0}%` }} />
           </div>
           <p className="mt-2 text-xs text-ink-soft">Punkty odhaczasz kółkiem przy każdej pozycji w planie dnia.</p>
         </Card>
 
         <Card className="p-5">
-          <h3 className="mb-3 text-xl font-semibold">Oceny restauracji</h3>
+          <h3 className="mb-3 text-xl">Oceny restauracji</h3>
           {restaurants.length ? (
             <ul className="space-y-3">
               {restaurants.map((r) => (
@@ -171,12 +171,12 @@ export default function Memories({ trip, readOnly }: { trip: Trip; readOnly: boo
         </Card>
 
         <Card className="p-5">
-          <h3 className="mb-3 text-xl font-semibold">Odwiedzone miejsca</h3>
+          <h3 className="mb-3 text-xl">Odwiedzone miejsca</h3>
           <ul className="space-y-2.5">
             {places.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full', r.done ? 'bg-sage text-white' : 'border border-line')}>{r.done && <Check size={12} strokeWidth={3} />}</span>
+                  <span className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full', r.done ? 'bg-ok text-white' : 'border border-line')}>{r.done && <Check size={12} strokeWidth={3} />}</span>
                   <span className="min-w-0"><span className={cx('block truncate text-sm font-semibold', !r.done && 'text-ink-soft')}>{r.name}</span><span className="text-xs text-ink-soft">{r.sub}</span></span>
                 </span>
                 <Stars value={r.rating} size={14} onChange={readOnly ? undefined : (v) => setRating(r, v)} />

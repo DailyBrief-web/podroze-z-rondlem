@@ -49,14 +49,14 @@ export const plural = (n: number, one: string, few: string, many: string) => {
 };
 
 export const CATEGORY: Record<Category, { label: string; color: string; pin: string }> = {
-  zabytek: { label: 'Zabytek', color: 'text-copper', pin: '#C85A32' },
-  widok: { label: 'Punkt widokowy', color: 'text-copper', pin: '#C85A32' },
-  wycieczka: { label: 'Wycieczka', color: 'text-sage', pin: '#2E6F56' },
-  jedzenie: { label: 'Jedzenie', color: 'text-saffron-ink', pin: '#D98A2B' },
-  transport: { label: 'Transport', color: 'text-ink', pin: '#1C2A39' },
-  nocleg: { label: 'Nocleg', color: 'text-ink', pin: '#1C2A39' },
-  plaza: { label: 'Plaża', color: 'text-copper', pin: '#C85A32' },
-  inne: { label: 'Inne', color: 'text-ink-soft', pin: '#5B6673' },
+  zabytek: { label: 'Zabytek', color: 'text-brand', pin: '#2245B5' },
+  widok: { label: 'Punkt widokowy', color: 'text-brand', pin: '#2245B5' },
+  wycieczka: { label: 'Wycieczka', color: 'text-ok', pin: '#3F7A2A' },
+  jedzenie: { label: 'Jedzenie', color: 'text-food-ink', pin: '#D4321F' },
+  transport: { label: 'Transport', color: 'text-ink', pin: '#14213D' },
+  nocleg: { label: 'Nocleg', color: 'text-ink', pin: '#14213D' },
+  plaza: { label: 'Plaża', color: 'text-brand', pin: '#2245B5' },
+  inne: { label: 'Inne', color: 'text-ink-soft', pin: '#4B5872' },
 };
 export const CATEGORIES = Object.keys(CATEGORY) as Category[];
 

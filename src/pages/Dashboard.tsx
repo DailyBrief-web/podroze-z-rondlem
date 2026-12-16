@@ -1,15 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowRight, CalendarDays, Download, Globe2, MapPin, Search, Upload, UtensilsCrossed, Flag, X } from 'lucide-react';
+import { Download, MapPin, Plus, Search, Upload, X } from 'lucide-react';
 import type { Trip } from '../types';
 import { useStore } from '../lib/store';
 import { daysBetween, download, fmtRange, nextTrip, plural, pointsDone, todayISO, tripStats, yearOf } from '../lib/utils';
 import { Cover } from '../components/Art';
-import { Badge, Button, Card, LinkButton, SectionTitle, Stars, cx, useToast } from '../components/ui';
-
-const greeting = () => {
-  const h = new Date().getHours();
-  return h < 5 ? 'Dobranoc' : h < 18 ? 'Dzień dobry' : 'Dobry wieczór';
-};
+import { Badge, Button, LinkButton, RouteLine, Stars, cx, useToast } from '../components/ui';
 
 function avgRating(t: Trip) {
   const r = t.days.flatMap((d) => [...d.points.map((p) => p.rating), ...d.restaurants.map((x) => x.rating)]).filter((x): x is number => !!x);
@@ -22,38 +17,32 @@ function TripTile({ trip }: { trip: Trip }) {
   const pd = pointsDone(trip);
   const rating = avgRating(trip);
   const until = daysBetween(todayISO(), trip.start);
+  const ongoing = !isArchive && until <= 0 && daysBetween(todayISO(), trip.end) >= 0;
   return (
-    <Card className="group flex flex-col overflow-hidden transition-shadow hover:shadow-float">
-      <a href={`#/trip/${trip.id}`} className="relative block aspect-[16/9] overflow-hidden bg-paper-2" tabIndex={-1} aria-hidden>
-        <Cover trip={trip} className="transition-transform duration-500 group-hover:scale-[1.03]" />
-        <div className="absolute left-3 top-3 flex gap-1.5">
-          {!isArchive && until > 0 && <Badge className="bg-surface/95 text-ink">za {until} {plural(until, 'dzień', 'dni', 'dni')}</Badge>}
-          {!isArchive && until <= 0 && daysBetween(todayISO(), trip.end) >= 0 && <Badge tone="copper" className="bg-copper-btn text-white">W trasie</Badge>}
-          {trip.sample && <Badge className="bg-surface/95">Przykład</Badge>}
-        </div>
-      </a>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-ink-soft tnum">
-          <CalendarDays size={14} aria-hidden /> {fmtRange(trip.start, trip.end)} · {days} {plural(days, 'dzień', 'dni', 'dni')}
-        </div>
-        <h3 className="text-xl font-semibold">
-          <a href={`#/trip/${trip.id}`} className="hover:text-copper-deep">{trip.title}</a>
+    <li className="group relative grid gap-4 border-t border-line py-6 first:border-t-0 sm:grid-cols-[220px_1fr] sm:gap-6">
+      <div className="relative aspect-[16/8] overflow-hidden rounded-xl bg-paper-2 sm:aspect-[4/3]">
+        <Cover trip={trip} />
+        {trip.sample && <Badge className="absolute left-2 top-2 bg-surface text-ink">Przykład</Badge>}
+      </div>
+      <div className="flex min-w-0 flex-col">
+        <p className="text-sm text-ink-soft tnum">
+          {fmtRange(trip.start, trip.end)}, {days} {plural(days, 'dzień', 'dni', 'dni')}
+          {!isArchive && until > 0 && <span className="ml-2 font-bold text-brand-deep">za {until} {plural(until, 'dzień', 'dni', 'dni')}</span>}
+          {ongoing && <span className="ml-2 font-bold text-brand-deep">trwa teraz</span>}
+        </p>
+        <h3 className="mt-1 text-3xl">
+          <a href={`#/trip/${trip.id}`} className="after:absolute after:inset-0 group-hover:text-brand-deep">{trip.title}</a>
         </h3>
-        <p className="mt-1.5 text-sm text-ink-soft">{trip.cities.join(' • ')}</p>
+        <RouteLine cities={trip.cities} className="mt-2 text-sm text-ink-soft" />
         {isArchive && (
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
             {rating > 0 && <span className="flex items-center gap-1.5"><Stars value={Math.round(rating)} size={14} /> <span className="text-ink-soft tnum">{rating.toFixed(1)}</span></span>}
-            {pd.total > 0 && <Badge tone="sage">Zrealizowano {pd.done}/{pd.total}</Badge>}
+            {pd.total > 0 && <span className="text-ink-soft">zrealizowano <b className="text-ok tnum">{pd.done} z {pd.total}</b> punktów</span>}
             <Badge>{trip.category}</Badge>
           </div>
         )}
-        <div className="mt-auto pt-5">
-          <LinkButton href={`#/trip/${trip.id}`} variant={isArchive ? 'secondary' : 'primary'} className="w-full sm:w-auto">
-            {isArchive ? 'Otwórz wspomnienia' : 'Otwórz plan i mapę'} <ArrowRight size={16} aria-hidden />
-          </LinkButton>
-        </div>
       </div>
-    </Card>
+    </li>
   );
 }
 
@@ -65,10 +54,10 @@ function SearchBox({ trips }: { trips: Trip[] }) {
     const out: { href: string; title: string; sub: string }[] = [];
     for (const t of trips) {
       if (`${t.title} ${t.country} ${t.cities.join(' ')}`.toLowerCase().includes(s))
-        out.push({ href: `#/trip/${t.id}`, title: t.title, sub: `Podróż · ${fmtRange(t.start, t.end)}` });
+        out.push({ href: `#/trip/${t.id}`, title: t.title, sub: `Podróż, ${fmtRange(t.start, t.end)}` });
       t.days.forEach((d, i) => {
         [...d.points.map((p) => p.title), ...d.restaurants.map((r) => r.name)].forEach((name) => {
-          if (name.toLowerCase().includes(s)) out.push({ href: `#/trip/${t.id}?day=${i}`, title: name, sub: `${t.title} · Dzień ${i + 1}, ${d.city}` });
+          if (name.toLowerCase().includes(s)) out.push({ href: `#/trip/${t.id}?day=${i}`, title: name, sub: `${t.title}, dzień ${i + 1}, ${d.city}` });
         });
       });
     }
@@ -82,7 +71,7 @@ function SearchBox({ trips }: { trips: Trip[] }) {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Szukaj miejsc, restauracji, podróży…"
         aria-label="Szukaj"
-        className="h-12 w-full rounded-xl border border-line bg-surface pl-11 pr-10 text-base shadow-card focus:border-copper focus:outline-none"
+        className="h-12 w-full rounded-md border-2 border-line bg-surface pl-11 pr-10 text-base focus:border-brand focus:outline-none"
       />
       {q && (
         <button onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-ink-soft hover:text-ink" aria-label="Wyczyść">
@@ -90,10 +79,10 @@ function SearchBox({ trips }: { trips: Trip[] }) {
         </button>
       )}
       {q.trim().length >= 2 && (
-        <div className="anim-rise absolute inset-x-0 top-14 z-[1000] overflow-hidden rounded-xl border border-line bg-surface shadow-float">
+        <div className="anim-rise absolute inset-x-0 top-14 z-[1000] overflow-hidden rounded-md border border-line bg-surface shadow-float">
           {results.length ? results.map((r, i) => (
             <a key={i} href={r.href} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 hover:bg-paper-2">
-              <MapPin size={16} className="shrink-0 text-copper" aria-hidden />
+              <MapPin size={16} className="shrink-0 text-brand" aria-hidden />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">{r.title}</span>
                 <span className="block truncate text-xs text-ink-soft">{r.sub}</span>
@@ -111,15 +100,15 @@ function DataTools() {
   const toast = useToast();
   const file = useRef<HTMLInputElement>(null);
   return (
-    <Card className="p-5 md:p-6">
-      <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
+    <section className="border-t-4 border-ink pt-5">
+      <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
         <div>
-          <h3 className="text-xl font-semibold">Twoje dane i GitHub</h3>
-          <p className="mt-1 max-w-2xl text-sm text-ink-soft">
-            Zmiany zapisują się w tej przeglądarce. Żeby zobaczyli je znajomi, pobierz <code className="rounded bg-paper-2 px-1">trips.json</code> i podmień go w repozytorium na GitHubie (strona odświeży się sama).
+          <h2 className="text-2xl">Twoje dane i GitHub</h2>
+          <p className="mt-1 max-w-[64ch] text-sm text-ink-soft">
+            Zmiany zapisują się w tej przeglądarce. Żeby zobaczyli je znajomi, pobierz <code className="rounded bg-paper-2 px-1 text-ink">trips.json</code> i podmień go w repozytorium na GitHubie (strona odświeży się sama).
             Ten sam plik służy jako kopia zapasowa.
           </p>
-          {store.hasLocalChanges && <p className="mt-2 text-sm font-semibold text-copper-deep">Masz zmiany, których nie ma jeszcze na GitHubie.</p>}
+          {store.hasLocalChanges && <p className="mt-2 text-sm font-semibold text-brand-deep">Masz zmiany, których nie ma jeszcze na GitHubie.</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" onClick={() => download('trips.json', JSON.stringify(store.exportFile(), null, 1))}>
@@ -149,7 +138,7 @@ function DataTools() {
           />
         </div>
       </div>
-    </Card>
+    </section>
   );
 }
 
@@ -170,108 +159,104 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-16 md:px-6">
-      {/* HERO */}
-      <section className="grid gap-8 pb-10 pt-8 md:grid-cols-[1.15fr_1fr] md:items-end md:pt-14">
-        <div>
-          <p className="mb-3 text-sm font-semibold text-copper-deep">{greeting()}!</p>
-          <h1 className="text-[34px] font-semibold leading-[1.08] md:text-4xl">
-            Plany wypraw dzień po dniu, z mapą i <em className="font-medium text-copper">dobrym jedzeniem</em>.
-          </h1>
-          <p className="mb-6 mt-4 max-w-lg text-ink-soft">Wszystko po kolei: godziny, miejsca, restauracje, wycieczki i linki. Po powrocie — wspomnienia, zdjęcia i oceny.</p>
-          <SearchBox trips={trips} />
-        </div>
+      {/* HERO: najbliższa wyprawa jak tablica odjazdów */}
+      <section className="pb-10 pt-8 md:pt-12">
         {next ? (
-          <a href={`#/trip/${next.id}`} className="group block">
-            <Card className="overflow-hidden transition-shadow group-hover:shadow-float">
-              <div className="relative aspect-[16/8] overflow-hidden">
-                <Cover trip={next} />
-                <div className="absolute inset-x-0 bottom-0 bg-ink/85 px-5 py-3 text-white">
-                  <div className="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Najbliższa wyprawa</div>
-                  <div className="font-display text-2xl font-semibold">{next.title}</div>
-                </div>
+          <div className="grid gap-6 md:grid-cols-[1fr_380px] md:items-end">
+            <div>
+              <p className="text-lg text-ink-soft">{until > 0 ? 'Najbliższa wyprawa' : 'Jesteś w trasie'}</p>
+              <h1 className="mt-1 text-[56px] leading-[0.95] md:text-4xl">
+                <a href={`#/trip/${next.id}`} className="hover:text-brand-deep">{next.title}</a>
+              </h1>
+              <RouteLine cities={next.cities} max={6} className="mt-4 text-lg font-semibold" />
+              <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
+                {until > 0 && (
+                  <p className="leading-none">
+                    <span className="font-display text-[64px] font-extrabold text-brand tnum">{until}</span>
+                    <span className="ml-2 text-lg font-semibold">{plural(until, 'dzień', 'dni', 'dni')} do wyjazdu</span>
+                  </p>
+                )}
+                <p className="pb-2 text-ink-soft tnum">{fmtRange(next.start, next.end)}</p>
               </div>
-              <div className="flex items-center justify-between gap-4 p-5">
-                <div>
-                  <div className="text-sm text-ink-soft tnum">{fmtRange(next.start, next.end)}</div>
-                  <div className="text-sm text-ink-soft">{next.cities.slice(0, 4).join(' • ')}{next.cities.length > 4 ? ' …' : ''}</div>
-                </div>
-                <div className="text-right">
-                  {until > 0 ? (
-                    <>
-                      <div className="font-display text-4xl font-semibold leading-none text-copper tnum">{until}</div>
-                      <div className="text-xs font-semibold text-ink-soft">{plural(until, 'dzień', 'dni', 'dni')} do wyjazdu</div>
-                    </>
-                  ) : (
-                    <Badge tone="copper">Trwa teraz</Badge>
-                  )}
-                </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <LinkButton href={`#/trip/${next.id}`} variant="primary">Otwórz plan i mapę</LinkButton>
+                <LinkButton href="#/new"><Plus size={16} aria-hidden /> Dodaj podróż</LinkButton>
               </div>
-            </Card>
-          </a>
+            </div>
+            <a href={`#/trip/${next.id}`} tabIndex={-1} aria-hidden className="hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-brand md:block"><Cover trip={next} /></a>
+          </div>
         ) : (
-          <Card className="p-6">
-            <p className="text-ink-soft">Brak zaplanowanych wypraw.</p>
-            <LinkButton href="#/new" variant="primary" className="mt-4">Dodaj nową podróż</LinkButton>
-          </Card>
+          <div className="grid gap-6 md:grid-cols-[1fr_380px] md:items-center">
+          <div className="max-w-3xl">
+            <h1 className="text-[56px] leading-[0.95] md:text-4xl">Dokąd teraz?</h1>
+            <p className="mt-4 max-w-[56ch] text-lg text-ink-soft">
+              Nie masz zaplanowanej wyprawy. Wklej plan z ChatGPT albo rozpisz go dzień po dniu: godziny, miejsca na mapie, restauracje i wycieczki.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <LinkButton href="#/new" variant="primary"><Plus size={16} aria-hidden /> Zaplanuj podróż</LinkButton>
+            </div>
+          </div>
+          {archive[0] && (
+            <a href={`#/trip/${archive[0].id}`} className="group hidden md:block">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl border-4 border-ink transition-colors group-hover:border-brand"><Cover trip={archive[0]} /></div>
+              <p className="mt-2 text-sm text-ink-soft">Ostatnio: <b className="text-ink group-hover:text-brand-deep">{archive[0].title}</b>, {fmtRange(archive[0].start, archive[0].end)}</p>
+            </a>
+          )}
+          </div>
         )}
+        <div className="mt-10"><SearchBox trips={trips} /></div>
       </section>
 
-      {/* STATS */}
-      <section aria-label="Statystyki" className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* LICZBY */}
+      <section aria-label="Statystyki" className="mb-12 flex flex-wrap gap-x-10 gap-y-3 border-y border-line py-5">
         {[
-          { n: stats.countries, l: plural(stats.countries, 'odwiedzony kraj', 'odwiedzone kraje', 'odwiedzonych krajów'), I: Globe2 },
-          { n: stats.done, l: plural(stats.done, 'zrealizowana podróż', 'zrealizowane podróże', 'zrealizowanych podróży'), I: Flag },
-          { n: stats.points, l: plural(stats.points, 'punkt na mapie', 'punkty na mapie', 'punktów na mapie'), I: MapPin },
-          { n: stats.restaurants, l: plural(stats.restaurants, 'polecona restauracja', 'polecone restauracje', 'poleconych restauracji'), I: UtensilsCrossed },
-        ].map(({ n, l, I }) => (
-          <Card key={l} className="flex items-center gap-3 p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper-2 text-copper"><I size={18} aria-hidden /></span>
-            <span>
-              <span className="block font-display text-2xl font-semibold leading-none tnum">{n}</span>
-              <span className="text-xs text-ink-soft">{l}</span>
-            </span>
-          </Card>
+          { n: stats.countries, l: plural(stats.countries, 'kraj', 'kraje', 'krajów') },
+          { n: stats.done, l: plural(stats.done, 'podróż za nami', 'podróże za nami', 'podróży za nami') },
+          { n: stats.points, l: plural(stats.points, 'punkt na mapie', 'punkty na mapie', 'punktów na mapie') },
+          { n: stats.restaurants, l: plural(stats.restaurants, 'restauracja', 'restauracje', 'restauracji') },
+        ].map(({ n, l }) => (
+          <p key={l} className="flex items-baseline gap-2">
+            <span className="font-display text-[40px] font-extrabold leading-none tnum">{n}</span>
+            <span className="text-sm text-ink-soft">{l}</span>
+          </p>
         ))}
       </section>
 
-      {/* TABS */}
-      <div className="mb-6 flex gap-1 border-b border-line" role="tablist">
+      {/* ZAKŁADKI */}
+      <div className="mb-2 flex gap-5 border-b border-line" role="tablist">
         {[
-          ['upcoming', '#/', `Planowane i aktywne (${planned.length})`],
-          ['archive', '#/?tab=archive', `Historia podróży (${archive.length})`],
-        ].map(([k, href, label]) => (
+          ['upcoming', '#/', 'Planowane', planned.length],
+          ['archive', '#/?tab=archive', 'Historia podróży', archive.length],
+        ].map(([k, href, label, n]) => (
           <a
             key={k}
-            href={href}
+            href={href as string}
             role="tab"
             aria-selected={tab === k}
-            className={cx('-mb-px border-b-2 px-3 pb-3 text-sm font-semibold transition-colors', tab === k ? 'border-copper text-ink' : 'border-transparent text-ink-soft hover:text-ink')}
+            className={cx('-mb-px whitespace-nowrap border-b-4 pb-2 font-display text-[24px] font-extrabold transition-colors sm:text-2xl', tab === k ? 'border-brand text-ink' : 'border-transparent text-ink-soft hover:text-ink')}
           >
-            {label}
+            {label} <span className="tnum font-semibold text-ink-soft">{n}</span>
           </a>
         ))}
       </div>
 
       {tab === 'upcoming' ? (
         <section>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {planned.map((t) => <TripTile key={t.id} trip={t} />)}
-            <a href="#/new" className="flex min-h-[260px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line p-6 text-center text-ink-soft transition-colors hover:border-copper hover:text-copper-deep">
-              <span className="font-display text-xl font-semibold">+ Dodaj nową podróż</span>
-              <span className="max-w-[240px] text-sm">Wklej plan z ChatGPT albo wypełnij formularz dzień po dniu.</span>
-            </a>
-          </div>
+          {planned.length ? (
+            <ul className="border-b border-line">{planned.map((t) => <TripTile key={t.id} trip={t} />)}</ul>
+          ) : (
+            <p className="pt-6 text-ink-soft">Brak planowanych wypraw. <a href="#/new" className="font-bold text-brand-deep underline underline-offset-4">Dodaj nową podróż</a>, a pojawi się tutaj.</p>
+          )}
         </section>
       ) : (
         <section>
-          <SectionTitle eyebrow="Archiwum wspomnień">Gdzie już byliśmy</SectionTitle>
           {!archive.length ? (
-            <Card className="p-8 text-center">
-              <p className="font-display text-xl font-semibold">Archiwum jest jeszcze puste</p>
-              <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">Po powrocie z wyprawy otwórz ją i wybierz <b>Więcej → Przenieś do historii</b>. Pojawią się tu wspomnienia, galeria, oceny i to, co udało się zrealizować.</p>
-            </Card>
+            <div className="pt-6">
+              <p className="font-semibold">Archiwum jest jeszcze puste</p>
+              <p className="mt-1 max-w-[60ch] text-sm text-ink-soft">Po powrocie z wyprawy otwórz ją i wybierz <b>Więcej</b>, potem <b>Przenieś do historii</b>. Pojawią się tu wspomnienia, galeria, oceny i to, co udało się zrealizować.</p>
+            </div>
           ) : (<>
-          <div className="mb-6 flex flex-wrap gap-2">
+          <div className="mb-4 mt-4 flex flex-wrap gap-2">
             {[
               ['year', 'Rok', years],
               ['country', 'Kraj', countries],
@@ -282,7 +267,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
                 aria-label={label as string}
                 value={f[k as keyof typeof f]}
                 onChange={(e) => setF({ ...f, [k as string]: e.target.value })}
-                className="h-10 min-w-[150px] rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-copper focus:outline-none"
+                className="h-10 min-w-[150px] rounded-md border border-line bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               >
                 <option value="">{label as string}: wszystkie</option>
                 {(opts as string[]).map((o) => <option key={o} value={o}>{o}</option>)}
@@ -291,7 +276,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
             {(f.year || f.country || f.category) && <Button variant="quiet" onClick={() => setF({ year: '', country: '', category: '' })}>Wyczyść filtry</Button>}
           </div>
           {shown.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{shown.map((t) => <TripTile key={t.id} trip={t} />)}</div>
+            <ul className="border-b border-line">{shown.map((t) => <TripTile key={t.id} trip={t} />)}</ul>
           ) : (
             <p className="text-ink-soft">Brak podróży dla tych filtrów.</p>
           )}
@@ -299,7 +284,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
         </section>
       )}
 
-      <div className="mt-14"><DataTools /></div>
+      <div className="mt-16"><DataTools /></div>
     </div>
   );
 }

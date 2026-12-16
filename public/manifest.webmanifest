@@ -3,8 +3,8 @@
   "short_name": "Rondel",
   "start_url": "./#/",
   "display": "standalone",
-  "background_color": "#FAF7F2",
-  "theme_color": "#FAF7F2",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2245B5",
   "lang": "pl",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
