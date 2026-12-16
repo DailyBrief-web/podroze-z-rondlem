@@ -164,8 +164,9 @@ function DayPanel({ day, idx, ctx, total }: { day: Day; idx: number; ctx: Ctx; t
   return (
     <div className="anim-rise" key={day.id}>
       <header className="flex items-start gap-4 sm:gap-5">
-        <div className="shrink-0 text-center leading-none" aria-hidden>
-          <div className="font-display text-[88px] font-extrabold leading-[0.8] text-brand tnum sm:text-[112px]">{idx + 1}</div>
+        <div className="min-w-[64px] shrink-0 text-center leading-none sm:min-w-[80px]" aria-hidden>
+          <div className="text-sm font-bold text-brand">dzień</div>
+          <div className="mt-1 font-display text-[80px] font-extrabold leading-[0.8] text-brand tnum sm:text-[100px]">{idx + 1}</div>
         </div>
         <div className="min-w-0 pt-1">
           <p className="text-sm font-semibold text-ink-soft"><span className="sr-only">Dzień {idx + 1}, </span><span className="first-letter:uppercase inline-block">{fmtWeekday(day.date)}</span>, {fmtDay(day.date)}, {day.city}</p>

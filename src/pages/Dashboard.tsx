@@ -186,6 +186,7 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
             <a href={`#/trip/${next.id}`} tabIndex={-1} aria-hidden className="hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-brand md:block"><Cover trip={next} /></a>
           </div>
         ) : (
+          <div className="grid gap-6 md:grid-cols-[1fr_380px] md:items-center">
           <div className="max-w-3xl">
             <h1 className="text-[56px] leading-[0.95] md:text-4xl">Dokąd teraz?</h1>
             <p className="mt-4 max-w-[56ch] text-lg text-ink-soft">
@@ -193,8 +194,14 @@ export default function Dashboard({ tab }: { tab: 'upcoming' | 'archive' }) {
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <LinkButton href="#/new" variant="primary"><Plus size={16} aria-hidden /> Zaplanuj podróż</LinkButton>
-              {archive[0] && <LinkButton href={`#/trip/${archive[0].id}`}>Wróć do: {archive[0].title}</LinkButton>}
             </div>
+          </div>
+          {archive[0] && (
+            <a href={`#/trip/${archive[0].id}`} className="group hidden md:block">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl border-4 border-ink transition-colors group-hover:border-brand"><Cover trip={archive[0]} /></div>
+              <p className="mt-2 text-sm text-ink-soft">Ostatnio: <b className="text-ink group-hover:text-brand-deep">{archive[0].title}</b>, {fmtRange(archive[0].start, archive[0].end)}</p>
+            </a>
+          )}
           </div>
         )}
         <div className="mt-10"><SearchBox trips={trips} /></div>

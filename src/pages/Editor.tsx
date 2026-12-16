@@ -46,13 +46,13 @@ const emptyTrip = (): Trip => {
 
 function Box({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <Card className="p-5 md:p-6">
+    <section className="border-t-4 border-ink pt-4">
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-xl">{title}</h2>
+        <h2 className="text-2xl">{title}</h2>
         {action}
       </div>
       {children}
-    </Card>
+    </section>
   );
 }
 
@@ -95,8 +95,8 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
     setBusy(key);
     try {
       const r = await geocode(q);
-      if (r) { apply(r.lat, r.lng); toast('Znaleziono współrzędne — sprawdź na mapie'); }
-      else toast('Nie znaleziono — wpisz GPS ręcznie albo wskaż na mapie');
+      if (r) { apply(r.lat, r.lng); toast('Znaleziono współrzędne. Sprawdź je na mapie.'); }
+      else toast('Nie znaleziono. Wpisz GPS ręcznie albo wskaż miejsce na mapie.');
     } catch { toast('Brak połączenia z wyszukiwarką'); }
     setBusy(null);
   };
@@ -138,7 +138,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
   );
 
   return (
-    <div className="space-y-6 pb-28">
+    <div className="space-y-12 pb-28">
       {banner}
 
       <Box title="Podstawowe informacje">
@@ -193,7 +193,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
         {t.stages.length ? (
           <div className="space-y-3">
             {t.stages.map((s, i) => (
-              <div key={s.id} className="grid gap-2 rounded-xl border border-line p-3 md:grid-cols-[1fr_130px_140px_140px_auto] md:items-end">
+              <div key={s.id} className="grid gap-2 rounded-lg bg-paper-2 p-3 md:grid-cols-[1fr_130px_140px_140px_auto] md:items-end">
                 <Field label="Opis etapu"><input className={inputCls} value={s.label} onChange={(e) => set((x) => { x.stages[i].label = e.target.value; })} placeholder="Tbilisi + 4 wycieczki" /></Field>
                 <Field label="Rodzaj">
                   <select className={inputCls} value={s.kind} onChange={(e) => set((x) => { x.stages[i].kind = e.target.value as Stage['kind']; })}>
@@ -210,9 +210,9 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
       </Box>
 
       {/* DNI */}
-      <Card className="p-5 md:p-6">
+      <section className="border-t-4 border-ink pt-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl">Dni podróży</h2>
+          <h2 className="text-2xl">Dni podróży</h2>
           <Button size="sm" onClick={() => { set((x) => { const last = x.days[x.days.length - 1]; x.days.push(emptyDay(last ? addDays(last.date, 1) : x.start)); }); setDi(t.days.length); }}>
             <Plus size={14} /> Dodaj dzień
           </Button>
@@ -250,7 +250,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
                   {day.points.map((p, i) => {
                     const up = (fn: (x: Point) => void) => setDay((d) => fn(d.points[i]));
                     return (
-                      <div key={p.id} className={cx('rounded-xl border p-3', pick?.id === p.id ? 'border-brand' : 'border-line')}>
+                      <div key={p.id} className={cx('rounded-lg border-2 bg-paper-2 p-3', pick?.id === p.id ? 'border-brand' : 'border-transparent')}>
                         <div className="grid gap-2 sm:grid-cols-[130px_1fr_150px_auto] sm:items-end">
                           <Field label="Godzina"><input className={cx(inputCls, 'tnum')} value={p.time} onChange={(e) => up((x) => { x.time = e.target.value; })} placeholder="11:00–12:00" /></Field>
                           <Field label="Nazwa"><input className={inputCls} value={p.title} onChange={(e) => up((x) => { x.title = e.target.value; })} /></Field>
@@ -268,7 +268,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
                         <textarea rows={2} className={cx(inputCls, 'mt-2')} placeholder="Opis miejsca (pokazuje się też w dymku na mapie)" value={p.desc || ''} onChange={(e) => up((x) => { x.desc = e.target.value; })} />
                         <div className="mt-2 grid gap-2 sm:grid-cols-[200px_1fr]">
                           <GpsInput lat={p.lat} lng={p.lng} onChange={(a, b) => up((x) => { x.lat = a; x.lng = b; })} />
-                          <input className={inputCls} placeholder="Link (np. bilet, strona) — opcjonalnie" value={p.link || ''} onChange={(e) => up((x) => { x.link = e.target.value || undefined; })} />
+                          <input className={inputCls} placeholder="Link, np. bilet albo strona (opcjonalnie)" value={p.link || ''} onChange={(e) => up((x) => { x.link = e.target.value || undefined; })} />
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {findBtn(`${p.title} ${day.city}`, p.id, (a, b) => up((x) => { x.lat = a; x.lng = b; }))}
@@ -278,7 +278,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
                       </div>
                     );
                   })}
-                  {!day.points.length && <p className="text-sm text-ink-soft">Brak punktów. Dodaj pierwszy — godzinę, nazwę i GPS.</p>}
+                  {!day.points.length && <p className="text-sm text-ink-soft">Brak punktów. Dodaj pierwszy: godzinę, nazwę i GPS.</p>}
                 </div>
               </div>
 
@@ -292,7 +292,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
                   {day.tours.map((tr, i) => {
                     const up = (fn: (x: Tour) => void) => setDay((d) => fn(d.tours[i]));
                     return (
-                      <div key={tr.id} className="rounded-xl border border-line p-3">
+                      <div key={tr.id} className="rounded-lg bg-ok-soft p-3">
                         <div className="grid gap-2 sm:grid-cols-[1fr_150px_auto] sm:items-end">
                           <Field label="Nazwa"><input className={inputCls} value={tr.title} onChange={(e) => up((x) => { x.title = e.target.value; })} /></Field>
                           <Field label="Godziny"><input className={cx(inputCls, 'tnum')} value={tr.time || ''} onChange={(e) => up((x) => { x.time = e.target.value; })} placeholder="08:00–20:00" /></Field>
@@ -355,9 +355,9 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
               </div>
 
               {/* Nocleg i linki */}
-              <div className="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-2">
-                <Field label="Nocleg — nazwa"><input className={inputCls} value={day.stay?.name || ''} onChange={(e) => setDay((d) => { d.stay = e.target.value ? { ...d.stay, name: e.target.value } : undefined; })} /></Field>
-                <Field label="Nocleg — adres"><input className={inputCls} value={day.stay?.address || ''} disabled={!day.stay} onChange={(e) => setDay((d) => { if (d.stay) d.stay.address = e.target.value; })} /></Field>
+              <div className="grid gap-3 rounded-lg bg-paper-2 p-3 sm:grid-cols-2">
+                <Field label="Nocleg: nazwa"><input className={inputCls} value={day.stay?.name || ''} onChange={(e) => setDay((d) => { d.stay = e.target.value ? { ...d.stay, name: e.target.value } : undefined; })} /></Field>
+                <Field label="Nocleg: adres"><input className={inputCls} value={day.stay?.address || ''} disabled={!day.stay} onChange={(e) => setDay((d) => { if (d.stay) d.stay.address = e.target.value; })} /></Field>
                 {day.stay && (
                   <div className="flex flex-wrap items-center gap-1 sm:col-span-2">
                     <div className="w-[200px]"><GpsInput lat={day.stay.lat} lng={day.stay.lng} onChange={(a, b) => setDay((d) => { if (d.stay) { d.stay.lat = a; d.stay.lng = b; } })} /></div>
@@ -379,13 +379,13 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
 
             <div>
               <div className="lg:sticky lg:top-24">
-                <div className="mb-2 text-sm font-semibold">Podgląd mapy dnia {pick && <span className="text-brand-deep">— kliknij miejsce, żeby ustawić GPS</span>}</div>
+                <div className="mb-2 text-sm font-semibold">Podgląd mapy dnia {pick && <span className="text-brand-deep">: kliknij miejsce, żeby ustawić GPS</span>}</div>
                 <TripMap stops={stops} fitKey={`${di}-${stops.length}`} onMapClick={onMapClick} className={cx('h-[360px] lg:h-[520px]', pick && 'ring-2 ring-brand [&_.leaflet-container]:cursor-crosshair')} />
               </div>
             </div>
           </div>
         ) : <p className="text-ink-soft">Dodaj pierwszy dzień.</p>}
-      </Card>
+      </section>
 
       <Box title="Do potwierdzenia przed wyjazdem">
         <textarea rows={4} className={inputCls} placeholder="Jedna rzecz w linii" value={(t.checklist || []).map((c) => c.text).join('\n')}
@@ -424,7 +424,7 @@ export default function NewTrip() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-8 md:px-6">
-      <div className="mb-6">
+      <div className="mb-8">
         <h1 className="text-[56px] leading-[0.95] md:text-4xl">Nowa podróż</h1>
       </div>
 
@@ -448,8 +448,8 @@ export default function NewTrip() {
       {mode === 'paste' && (
         <div className="grid gap-6 pb-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Card className="p-5 md:p-6">
-            <h2 className="mb-1 text-xl">Wklej plan</h2>
-            <p className="mb-3 text-sm text-ink-soft">Cały tekst odpowiedzi z ChatGPT. Najlepiej przyciskiem „Kopiuj” pod odpowiedzią — wtedy zostają też linki.</p>
+            <h2 className="mb-1 text-2xl">Wklej plan</h2>
+            <p className="mb-3 text-sm text-ink-soft">Cały tekst odpowiedzi z ChatGPT. Najlepiej przyciskiem „Kopiuj” pod odpowiedzią, wtedy zostają też linki.</p>
             <textarea value={text} onChange={(e) => setText(e.target.value)} rows={16} className={cx(inputCls, 'font-mono text-[13px] leading-5')}
               placeholder={'Gruzja 2027 – szczegółowy plan podróży\nTbilisi • Kazbegi • Kutaisi\n\n18 września 2027 (sobota) – Tbilisi: Stare Miasto\nGodzina | Atrakcja\n11:00–12:00 | Pomnik Kroniki Gruzji – … GPS: 41.7708, 44.8105\n…'} aria-label="Tekst planu" />
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -459,9 +459,9 @@ export default function NewTrip() {
             </div>
           </Card>
           <Card className="p-5 md:p-6">
-            <h2 className="mb-1 text-xl">…albo wgraj plik</h2>
+            <h2 className="mb-1 text-2xl">Albo wgraj plik</h2>
             <p className="mb-4 text-sm text-ink-soft">
-              Otwórz rozmowę (lub link udostępniania) w przeglądarce, przewiń do końca i zapisz stronę: <b>Ctrl+S → „Strona internetowa, kompletna”</b> (lub „tylko HTML”). Wgraj tutaj plik <code>.html</code> — linki do wycieczek i biletów zostaną odczytane.
+              Otwórz rozmowę (lub link udostępniania) w przeglądarce, przewiń do końca i zapisz stronę: <b>Ctrl+S</b>, potem <b>„Strona internetowa, kompletna”</b> (lub „tylko HTML”). Wgraj tutaj plik <code>.html</code>, a linki do wycieczek i biletów zostaną odczytane.
             </p>
             <button onClick={() => file.current?.click()} className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line px-4 py-10 text-ink-soft transition-colors hover:border-brand hover:text-brand-deep">
               <FileUp size={28} aria-hidden />
@@ -489,7 +489,7 @@ export default function NewTrip() {
           initial={res?.trip || emptyTrip()}
           banner={res && (
             <Card className="overflow-hidden">
-              <div className="flex flex-wrap items-center gap-3 border-b border-line bg-ok-soft/60 px-5 py-3">
+              <div className="flex flex-wrap items-center gap-3 bg-ok-soft px-5 py-3">
                 <CheckCircle2 size={18} className="text-ok" aria-hidden />
                 <b className="text-ok">Plan rozpoznany</b>
                 <span className="text-sm text-ink-soft">Sprawdź i popraw poniżej, potem „Zapisz podróż”.</span>
