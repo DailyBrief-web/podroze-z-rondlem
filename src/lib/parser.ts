@@ -9,6 +9,8 @@ import { addDays, toISO, uid } from './utils';
 interface Line {
   text: string;
   links: LinkItem[];
+  /** zdjęcia z rozmowy (markdown ![opis](adres) albo <img> z zapisanego HTML) */
+  images: string[];
 }
 
 export interface ParseResult {
@@ -71,6 +73,8 @@ const cleanUrl = (u: string) => {
 /* ---------------- Przygotowanie linii ---------------- */
 function toLines(raw: string): Line[] {
   const out: Line[] = [];
+  // zdjęcie w osobnej linii trafia do następnej linii z tekstem (zwykle to nagłówek miejsca albo jego opis)
+  let carry: string[] = [];
   for (let s of raw.replace(/\r/g, '').split('\n')) {
     s = s.trim();
     if (!s) continue;
@@ -81,6 +85,11 @@ function toLines(raw: string): Line[] {
       cells.forEach((c) => out.push(...toLines(c)));
       continue;
     }
+    const images: string[] = [];
+    s = s.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, (_, _alt: string, url: string) => {
+      if (isPhotoUrl(url)) images.push(url);
+      return '';
+    });
     const links: LinkItem[] = [];
     s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, label: string, url: string) => {
       links.push({ label: label.replace(/[*_`]/g, '').trim(), url: cleanUrl(url) });
@@ -97,15 +106,26 @@ function toLines(raw: string): Line[] {
       .replace(/\*\*|__|`/g, '')
       .replace(/(^|\s)\*(\S[^*]*\S)\*(?=\s|$)/g, '$1$2')
       .trim();
-    const filtered = links.filter((l) => !isChatUrl(l.url));
-    if (!s && !filtered.length) continue;
-    if (!s && filtered.length && out.length) {
-      out[out.length - 1].links.push(...filtered);
+    const filtered = links.filter((l) => !isChatUrl(l.url) && !images.includes(l.url));
+    if (!s && !filtered.length) {
+      carry.push(...images);
       continue;
     }
-    out.push({ text: s, links: filtered });
+    if (!s && filtered.length && out.length) {
+      out[out.length - 1].links.push(...filtered);
+      carry.push(...images);
+      continue;
+    }
+    out.push({ text: s, links: filtered, images: [...carry, ...images] });
+    carry = [];
   }
+  if (carry.length && out.length) out[out.length - 1].images.push(...carry);
   return out;
+}
+
+/** Prawdziwe zdjęcie, a nie ikonka strony, awatar czy grafika interfejsu czatu. */
+function isPhotoUrl(url: string) {
+  return /^https?:/.test(url) && !/favicon|gravatar|avatar|\.svg(\?|$)|oaistatic\.com|\/static\/|logo|sprite|emoji/i.test(url);
 }
 
 const looksEnglish = (s: string) =>
@@ -205,6 +225,8 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
   let tourDescWanted = false;
   let lastPoint: Point | null = null;
   let firstContent = true;
+  const allImages: string[] = [];
+  let pendingImages: string[] = [];
 
   const isoFor = (d: number, m: number, y?: number) => toISO(new Date(y || year, m - 1, d));
 
@@ -290,8 +312,20 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
     restaurant = null;
   };
 
+  // zdjęcie z rozmowy dostaje miejsce, przy którym stało w tekście (albo pierwsze następne)
+  const givePhoto = () => {
+    const p = lastPoint as Point | null;
+    if (!pendingImages.length || !p) return;
+    // kolejne zdjęcia z tej samej karuzeli pokazują to samo miejsce, więc nie przechodzą dalej
+    if (!p.photo && p.category !== 'transport') p.photo = pendingImages[0];
+    pendingImages = [];
+  };
+
   for (let i = 0; i < lines.length; i++) {
-    const { text, links } = lines[i];
+    if (i > 0) givePhoto();
+    const { text, links, images } = lines[i];
+    allImages.push(...images.filter((x) => !allImages.includes(x)));
+    pendingImages.push(...images);
     if (i === 0) continue;
 
     if (mode === 'pre') {
@@ -524,6 +558,7 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
     attachLinks(links);
   }
   closeRestaurant();
+  givePhoto();
 
   // nocleg obowiązuje do kolejnej zmiany
   let stay: Day['stay'];
@@ -553,7 +588,7 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
     title, subtitle, status: 'planned', country: countryGuess, category: 'objazdówka',
     start, end, cities: cities.length ? cities : [...new Set(days.map((d) => d.city))],
     description, note: tripNotes.slice(0, 3).join(' '),
-    cover: { theme: 'mountains' },
+    cover: allImages.length ? { theme: 'mountains', src: (days.flatMap((d) => d.points).find((p) => p.photo && p.category !== 'jedzenie')?.photo) || allImages[0] } : { theme: 'mountains' },
     stages, days: sorted,
     checklist: checklist.map((t) => ({ id: uid('c'), text: t, done: false })),
   };
@@ -574,7 +609,18 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
 
 /* ---------------- Zapisany plik HTML rozmowy → tekst z linkami ---------------- */
 const BLOCK = new Set(['P', 'DIV', 'LI', 'TR', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'ARTICLE', 'BLOCKQUOTE', 'TABLE', 'UL', 'OL', 'BR', 'PRE']);
-const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'NAV', 'ASIDE', 'IMG', 'NOSCRIPT', 'HEADER', 'FOOTER', 'FORM', 'TEXTAREA', 'PICTURE', 'VIDEO', 'IFRAME', 'TEMPLATE']);
+const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'NAV', 'ASIDE', 'NOSCRIPT', 'HEADER', 'FOOTER', 'FORM', 'TEXTAREA', 'VIDEO', 'IFRAME', 'TEMPLATE']);
+
+/** Adres zdjęcia z <img>: src, leniwe data-src albo największa pozycja z srcset. */
+function imgUrl(el: Element): string {
+  const set = el.getAttribute('srcset') || el.getAttribute('data-srcset') || '';
+  const best = set.split(',').map((x) => x.trim().split(/\s+/)).filter((x) => x[0]).sort((a, b) => parseFloat(b[1] || '0') - parseFloat(a[1] || '0'))[0]?.[0];
+  const src = el.getAttribute('src') || '';
+  const url = (/^https?:/.test(src) ? src : '') || el.getAttribute('data-src') || best || '';
+  const w = Number(el.getAttribute('width') || 999);
+  const h = Number(el.getAttribute('height') || 999);
+  return /^https?:/.test(url) && w >= 80 && h >= 60 && !/avatar|profile|ikona|icon/i.test(el.getAttribute('alt') || '') ? url : '';
+}
 
 export function htmlToPlanText(html: string): string {
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -595,6 +641,11 @@ export function htmlToPlanText(html: string): string {
     if (n.nodeType !== 1) return;
     const el = n as HTMLElement;
     if (SKIP.has(el.tagName) || el.getAttribute('aria-hidden') === 'true' || el.getAttribute('role') === 'dialog') return;
+    if (el.tagName === 'IMG') {
+      const url = imgUrl(el);
+      if (url) out += `\n![${(el.getAttribute('alt') || '').replace(/[[\]\n]/g, ' ')}](${url.replace(/\)/g, '%29').replace(/\s/g, '%20')})\n`;
+      return;
+    }
     if (el.tagName === 'A') {
       const href = el.getAttribute('href') || '';
       const label = (el.textContent || '').replace(/\s+/g, ' ').trim();

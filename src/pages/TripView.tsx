@@ -61,6 +61,16 @@ function PointRow({ p, n, ctx, dayIdx, isArchive }: { p: Point; n: number; ctx: 
         </div>
         <div className="mt-0.5 text-xs font-semibold" style={{ color: CATEGORY[p.category].pin }}>{CATEGORY[p.category].label}</div>
         {p.desc && <p className="mt-1.5 text-sm text-ink-soft">{p.desc}</p>}
+        {p.photo && (
+          <img
+            src={p.photo}
+            alt={p.title}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            className="mt-3 aspect-[16/9] w-full max-w-[420px] rounded-lg border border-line bg-paper-2 object-cover"
+          />
+        )}
         {(geo || p.link || isArchive || p.rating) && (
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             {geo && <GpsChip lat={p.lat!} lng={p.lng!} />}

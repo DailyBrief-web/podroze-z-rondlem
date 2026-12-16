@@ -270,6 +270,7 @@ export function TripForm({ initial, banner, isNew }: { initial: Trip; banner?: R
                           <GpsInput lat={p.lat} lng={p.lng} onChange={(a, b) => up((x) => { x.lat = a; x.lng = b; })} />
                           <input className={inputCls} placeholder="Link, np. bilet albo strona (opcjonalnie)" value={p.link || ''} onChange={(e) => up((x) => { x.link = e.target.value || undefined; })} />
                         </div>
+                        <input className={cx(inputCls, 'mt-2')} placeholder="Link do zdjęcia miejsca (https://…, opcjonalnie)" aria-label="Link do zdjęcia miejsca" value={p.photo || ''} onChange={(e) => up((x) => { x.photo = e.target.value.trim() || undefined; })} />
                         <div className="mt-1 flex flex-wrap gap-1">
                           {findBtn(`${p.title} ${day.city}`, p.id, (a, b) => up((x) => { x.lat = a; x.lng = b; }))}
                           {pickBtn('p', p.id)}
