@@ -21,7 +21,8 @@
    ],
    "description": "11 dni po Gruzji bez samochodu: Tbilisi z czterema wykupionymi wycieczkami jednodniowymi, Kutaisi z kanionami i Jaskinią Prometeusza, na koniec wypoczynek nad Morzem Czarnym w Batumi. Lokalna kuchnia, transport publiczny i krótkie przejazdy taksówką tam, gdzie oszczędzają czas.",
    "cover": {
-    "theme": "mountains"
+    "theme": "mountains",
+    "src": "./img/gruzja/tbilisi-panorama.jpg"
    },
    "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2026. Współrzędne są orientacyjne.",
    "stages": [
@@ -144,7 +145,8 @@
        "category": "zabytek",
        "lat": 41.6975,
        "lng": 44.8167,
-       "desc": "Największa i jedna z najważniejszych świątyń Gruzji, katedra prawosławnego patriarchatu. Konsekrowana w 2004 roku, góruje nad dzielnicą Awlabari. Wejście w stroju zakrywającym ramiona i kolana; kobiety zwykle z nakryciem głowy."
+       "desc": "Największa i jedna z najważniejszych świątyń Gruzji, katedra prawosławnego patriarchatu. Konsekrowana w 2004 roku, góruje nad dzielnicą Awlabari. Wejście w stroju zakrywającym ramiona i kolana; kobiety zwykle z nakryciem głowy.",
+       "photo": "./img/gruzja/sameba.jpg"
       },
       {
        "id": "p-j",
@@ -168,7 +170,8 @@
        "category": "zabytek",
        "lat": 41.6934,
        "lng": 44.8015,
-       "desc": "Reprezentacyjne centrum miasta. Na placu stoi kolumna ze świętym Jerzym, a aleja Rustawelego prowadzi obok parlamentu, opery i teatrów."
+       "desc": "Reprezentacyjne centrum miasta. Na placu stoi kolumna ze świętym Jerzym, a aleja Rustawelego prowadzi obok parlamentu, opery i teatrów.",
+       "photo": "./img/gruzja/plac-wolnosci.jpg"
       },
       {
        "id": "p-l",
@@ -177,7 +180,8 @@
        "category": "widok",
        "lat": 41.693,
        "lng": 44.8084,
-       "desc": "Nowoczesna, przeszklona kładka nad rzeką Kurą, wieczorem podświetlana. Po drugiej stronie park Rike i dolna stacja kolejki linowej."
+       "desc": "Nowoczesna, przeszklona kładka nad rzeką Kurą, wieczorem podświetlana. Po drugiej stronie park Rike i dolna stacja kolejki linowej.",
+       "photo": "./img/gruzja/most-pokoju.jpg"
       },
       {
        "id": "p-m",
@@ -186,7 +190,8 @@
        "category": "widok",
        "lat": 41.6881,
        "lng": 44.8087,
-       "desc": "Kolejka z parku Rike wjeżdża pod twierdzę Narikala z IV wieku. Z murów najlepsza panorama Starego Miasta, a obok stoi aluminiowy pomnik Kartlis Deda, czyli Matki Gruzji, z mieczem i czarą wina."
+       "desc": "Kolejka z parku Rike wjeżdża pod twierdzę Narikala z IV wieku. Z murów najlepsza panorama Starego Miasta, a obok stoi aluminiowy pomnik Kartlis Deda, czyli Matki Gruzji, z mieczem i czarą wina.",
+       "photo": "./img/gruzja/tbilisi-panorama.jpg"
       },
       {
        "id": "p-n",
@@ -195,7 +200,8 @@
        "category": "zabytek",
        "lat": 41.6873,
        "lng": 44.8111,
-       "desc": "Zabytkowa dzielnica łaźni siarkowych z charakterystycznymi kopułami. Wąwozem za łaźniami dochodzi się do małego wodospadu w środku miasta."
+       "desc": "Zabytkowa dzielnica łaźni siarkowych z charakterystycznymi kopułami. Wąwozem za łaźniami dochodzi się do małego wodospadu w środku miasta.",
+       "photo": "./img/gruzja/abanotubani.jpg"
       },
       {
        "id": "p-o",
@@ -204,7 +210,8 @@
        "category": "zabytek",
        "lat": 41.6911,
        "lng": 44.8075,
-       "desc": "Kręte uliczki z drewnianymi balkonami. Katedra Sioni przechowuje tradycyjnie czczony krzyż świętej Nino, chrzcicielki Gruzji."
+       "desc": "Kręte uliczki z drewnianymi balkonami. Katedra Sioni przechowuje tradycyjnie czczony krzyż świętej Nino, chrzcicielki Gruzji.",
+       "photo": "./img/gruzja/metechi-meidan.jpg"
       },
       {
        "id": "p-3",
@@ -213,7 +220,8 @@
        "category": "jedzenie",
        "lat": 41.6875,
        "lng": 44.8114,
-       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych. Na piątkowy wieczór warto zarezerwować stolik."
+       "desc": "Klimatyczna restauracja w dzielnicy łaźni siarkowych. Na piątkowy wieczór warto zarezerwować stolik.",
+       "photo": "./img/gruzja/usakhelouri.jpg"
       }
      ],
      "restaurants": [
@@ -277,7 +285,8 @@
        "category": "zabytek",
        "lat": 42.164,
        "lng": 44.7031,
-       "desc": "Twierdza z XVII wieku nad turkusowym zbiornikiem Żinwali. W obrębie murów stoją dwa kościoły z kamiennymi zdobieniami."
+       "desc": "Twierdza z XVII wieku nad turkusowym zbiornikiem Żinwali. W obrębie murów stoją dwa kościoły z kamiennymi zdobieniami.",
+       "photo": "./img/gruzja/ananuri.jpg"
       },
       {
        "id": "p-u",
@@ -286,7 +295,8 @@
        "category": "widok",
        "lat": 42.4917,
        "lng": 44.4553,
-       "desc": "Okolica pomnika Przyjaźni Narodów, półkolistej platformy z mozaiką nad doliną. Rozległe widoki na Kaukaz."
+       "desc": "Okolica pomnika Przyjaźni Narodów, półkolistej platformy z mozaiką nad doliną. Rozległe widoki na Kaukaz.",
+       "photo": "./img/gruzja/gudauri.jpg"
       },
       {
        "id": "p-v",
@@ -295,7 +305,8 @@
        "category": "zabytek",
        "lat": 42.6622,
        "lng": 44.6208,
-       "desc": "Kościół z XIV wieku na wysokości ok. 2170 m n.p.m., na tle Kazbeku. Jeden z najbardziej rozpoznawalnych widoków Gruzji."
+       "desc": "Kościół z XIV wieku na wysokości ok. 2170 m n.p.m., na tle Kazbeku. Jeden z najbardziej rozpoznawalnych widoków Gruzji.",
+       "photo": "./img/gruzja/gergeti.jpg"
       },
       {
        "id": "p-w",
@@ -342,7 +353,8 @@
        "category": "zabytek",
        "lat": 41.8381,
        "lng": 44.7334,
-       "desc": "Klasztor z VI wieku na wzgórzu nad zbiegiem rzek Aragwi i Kury. Wpisany na listę UNESCO razem z zabytkami Mcchety."
+       "desc": "Klasztor z VI wieku na wzgórzu nad zbiegiem rzek Aragwi i Kury. Wpisany na listę UNESCO razem z zabytkami Mcchety.",
+       "photo": "./img/gruzja/dzwari.jpg"
       },
       {
        "id": "p-11",
@@ -351,7 +363,8 @@
        "category": "zabytek",
        "lat": 41.8421,
        "lng": 44.7208,
-       "desc": "Jedna z najważniejszych świątyń Gruzji, miejsce koronacji i pochówków królów. Według tradycji spoczywa tu szata Chrystusa."
+       "desc": "Jedna z najważniejszych świątyń Gruzji, miejsce koronacji i pochówków królów. Według tradycji spoczywa tu szata Chrystusa.",
+       "photo": "./img/gruzja/sweti-cchoweli.jpg"
       },
       {
        "id": "p-12",
@@ -360,7 +373,8 @@
        "category": "zabytek",
        "lat": 41.9842,
        "lng": 44.1158,
-       "desc": "Miasto w Kartlii z twierdzą na wzgórzu i muzeum Stalina, który się tu urodził."
+       "desc": "Miasto w Kartlii z twierdzą na wzgórzu i muzeum Stalina, który się tu urodził.",
+       "photo": "./img/gruzja/gori.jpg"
       },
       {
        "id": "p-13",
@@ -369,7 +383,8 @@
        "category": "zabytek",
        "lat": 41.9677,
        "lng": 44.2075,
-       "desc": "Wykute w skale miasto sprzed naszej ery, przez wieki ważny ośrodek na szlaku handlowym. Sale, ulice i dawna świątynia w piaskowcu nad Kurą."
+       "desc": "Wykute w skale miasto sprzed naszej ery, przez wieki ważny ośrodek na szlaku handlowym. Sale, ulice i dawna świątynia w piaskowcu nad Kurą.",
+       "photo": "./img/gruzja/uplisciche.jpg"
       },
       {
        "id": "p-14",
@@ -417,7 +432,8 @@
        "category": "widok",
        "lat": 41.8396,
        "lng": 43.3787,
-       "desc": "Uzdrowisko znane z wody mineralnej Borjomi. W parku można spróbować wody prosto ze źródła."
+       "desc": "Uzdrowisko znane z wody mineralnej Borjomi. W parku można spróbować wody prosto ze źródła.",
+       "photo": "./img/gruzja/bordzomi.jpg"
       },
       {
        "id": "p-19",
@@ -426,7 +442,8 @@
        "category": "zabytek",
        "lat": 41.6437,
        "lng": 42.9765,
-       "desc": "Odnowiony kompleks obronny z meczetem, kościołem i synagogą w jednych murach, ślad wielu kultur regionu."
+       "desc": "Odnowiony kompleks obronny z meczetem, kościołem i synagogą w jednych murach, ślad wielu kultur regionu.",
+       "photo": "./img/gruzja/rabati.jpg"
       },
       {
        "id": "p-1a",
@@ -435,7 +452,8 @@
        "category": "zabytek",
        "lat": 41.3814,
        "lng": 43.2842,
-       "desc": "Wykuty w zboczu kompleks klasztorny z XII wieku, związany z królową Tamarą. Setki pomieszczeń na kilku poziomach i kościół z freskami."
+       "desc": "Wykuty w zboczu kompleks klasztorny z XII wieku, związany z królową Tamarą. Setki pomieszczeń na kilku poziomach i kościół z freskami.",
+       "photo": "./img/gruzja/wardzia.jpg"
       },
       {
        "id": "p-1b",
@@ -482,7 +500,8 @@
        "category": "widok",
        "lat": 41.621,
        "lng": 44.248,
-       "desc": "Zbiornik w dolinie rzeki Algeti, krótki przystanek widokowy po drodze do kanionu."
+       "desc": "Zbiornik w dolinie rzeki Algeti, krótki przystanek widokowy po drodze do kanionu.",
+       "photo": "./img/gruzja/algeti.jpg"
       },
       {
        "id": "p-1g",
@@ -533,7 +552,8 @@
        "category": "zabytek",
        "lat": 41.6953,
        "lng": 44.8067,
-       "desc": "Najstarszy zachowany kościół Tbilisi, z VI wieku. Skromne, kamienne wnętrze z freskami."
+       "desc": "Najstarszy zachowany kościół Tbilisi, z VI wieku. Skromne, kamienne wnętrze z freskami.",
+       "photo": "./img/gruzja/anczischati.jpg"
       },
       {
        "id": "p-1m",
@@ -575,7 +595,8 @@
        "category": "jedzenie",
        "lat": 41.6934,
        "lng": 44.8015,
-       "desc": "Restauracja na placu Wolności, wygodna jako ostatni punkt zwiedzania przed odjazdem."
+       "desc": "Restauracja na placu Wolności, wygodna jako ostatni punkt zwiedzania przed odjazdem.",
+       "photo": "./img/gruzja/badagoni.jpg"
       },
       {
        "id": "p-1q",
@@ -644,7 +665,8 @@
        "category": "zabytek",
        "lat": 42.271,
        "lng": 42.7055,
-       "desc": "Centralny punkt miasta ze złotymi figurami inspirowanymi skarbami starożytnej Kolchidy."
+       "desc": "Centralny punkt miasta ze złotymi figurami inspirowanymi skarbami starożytnej Kolchidy.",
+       "photo": "./img/gruzja/fontanna-kolchidy.jpg"
       },
       {
        "id": "p-1y",
@@ -662,7 +684,8 @@
        "category": "zabytek",
        "lat": 42.2773,
        "lng": 42.7045,
-       "desc": "Symbol Kutaisi, katedra z XI wieku na wzgórzu Ukimerioni. Z placu przed nią dobry widok na miasto."
+       "desc": "Symbol Kutaisi, katedra z XI wieku na wzgórzu Ukimerioni. Z placu przed nią dobry widok na miasto.",
+       "photo": "./img/gruzja/bagrati.jpg"
       },
       {
        "id": "p-20",
@@ -677,7 +700,8 @@
        "category": "zabytek",
        "lat": 42.2946,
        "lng": 42.7685,
-       "desc": "Kompleks klasztorny ufundowany w XII wieku przez Dawida IV Budowniczego, przez wieki ośrodek nauki. Słynie z mozaik i fresków."
+       "desc": "Kompleks klasztorny ufundowany w XII wieku przez Dawida IV Budowniczego, przez wieki ośrodek nauki. Słynie z mozaik i fresków.",
+       "photo": "./img/gruzja/gelati.jpg"
       },
       {
        "id": "p-22",
@@ -686,7 +710,8 @@
        "category": "zabytek",
        "lat": 42.2827,
        "lng": 42.7596,
-       "desc": "Mały klasztor malowniczo położony na skale nad wąwozem rzeki Ckalcitela."
+       "desc": "Mały klasztor malowniczo położony na skale nad wąwozem rzeki Ckalcitela.",
+       "photo": "./img/gruzja/mocameta.jpg"
       },
       {
        "id": "p-23",
@@ -710,7 +735,8 @@
        "category": "widok",
        "lat": 42.2679,
        "lng": 42.7005,
-       "desc": "Zabytkowy, metalowy most pieszy nad rzeką Rioni z fragmentem szklanej podłogi."
+       "desc": "Zabytkowy, metalowy most pieszy nad rzeką Rioni z fragmentem szklanej podłogi.",
+       "photo": "./img/gruzja/bialy-most.jpg"
       },
       {
        "id": "p-25",
@@ -821,7 +847,8 @@
        "category": "zabytek",
        "lat": 42.3767,
        "lng": 42.6008,
-       "desc": "Jedna z największych jaskiń Gruzji: stalaktyty, stalagmity i podziemne rzeki, oświetlone kolorowym światłem."
+       "desc": "Jedna z największych jaskiń Gruzji: stalaktyty, stalagmity i podziemne rzeki, oświetlone kolorowym światłem.",
+       "photo": "./img/gruzja/jaskinia-prometeusza.jpg"
       },
       {
        "id": "p-2f",
@@ -901,7 +928,8 @@
        "category": "zabytek",
        "lat": 41.6495,
        "lng": 41.6411,
-       "desc": "Plac w stylu włoskim z mozaikami, wieżą zegarową i kawiarniami."
+       "desc": "Plac w stylu włoskim z mozaikami, wieżą zegarową i kawiarniami.",
+       "photo": "./img/gruzja/piazza.jpg"
       },
       {
        "id": "p-2o",
@@ -910,7 +938,8 @@
        "category": "widok",
        "lat": 41.6554,
        "lng": 41.6414,
-       "desc": "Wysoka wieża z literami gruzińskiego alfabetu, jeden z symboli miasta."
+       "desc": "Wysoka wieża z literami gruzińskiego alfabetu, jeden z symboli miasta.",
+       "photo": "./img/gruzja/wieza-alfabetu.jpg"
       },
       {
        "id": "p-2p",
@@ -919,7 +948,8 @@
        "category": "zabytek",
        "lat": 41.6558,
        "lng": 41.6431,
-       "desc": "Ruchoma instalacja: dwie postaci z metalu codziennie zbliżają się, przenikają i oddalają."
+       "desc": "Ruchoma instalacja: dwie postaci z metalu codziennie zbliżają się, przenikają i oddalają.",
+       "photo": "./img/gruzja/ali-i-nino.jpg"
       },
       {
        "id": "p-2q",
@@ -928,7 +958,8 @@
        "category": "widok",
        "lat": 41.6517,
        "lng": 41.647,
-       "desc": "Port Batumi i początek nadmorskiego bulwaru."
+       "desc": "Port Batumi i początek nadmorskiego bulwaru.",
+       "photo": "./img/gruzja/batumi-promenada.jpg"
       },
       {
        "id": "p-2r",

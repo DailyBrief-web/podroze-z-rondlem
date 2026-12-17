@@ -10,8 +10,9 @@ interface Line {
   text: string;
   links: LinkItem[];
   /** zdjęcia z rozmowy (markdown ![opis](adres) albo <img> z zapisanego HTML) */
-  images: string[];
+  images: Img[];
 }
+interface Img { url: string; alt: string }
 
 export interface ParseResult {
   trip: Trip;
@@ -74,7 +75,7 @@ const cleanUrl = (u: string) => {
 function toLines(raw: string): Line[] {
   const out: Line[] = [];
   // zdjęcie w osobnej linii trafia do następnej linii z tekstem (zwykle to nagłówek miejsca albo jego opis)
-  let carry: string[] = [];
+  let carry: Img[] = [];
   for (let s of raw.replace(/\r/g, '').split('\n')) {
     s = s.trim();
     if (!s) continue;
@@ -85,9 +86,9 @@ function toLines(raw: string): Line[] {
       cells.forEach((c) => out.push(...toLines(c)));
       continue;
     }
-    const images: string[] = [];
-    s = s.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, (_, _alt: string, url: string) => {
-      if (isPhotoUrl(url)) images.push(url);
+    const images: Img[] = [];
+    s = s.replace(/!\[([^\]]*)\]\(((?:https?|local):[^)\s]+)\)/g, (_, _alt: string, url: string) => {
+      if (isPhotoUrl(url)) images.push({ url, alt: _alt });
       return '';
     });
     const links: LinkItem[] = [];
@@ -106,7 +107,7 @@ function toLines(raw: string): Line[] {
       .replace(/\*\*|__|`/g, '')
       .replace(/(^|\s)\*(\S[^*]*\S)\*(?=\s|$)/g, '$1$2')
       .trim();
-    const filtered = links.filter((l) => !isChatUrl(l.url) && !images.includes(l.url));
+    const filtered = links.filter((l) => !isChatUrl(l.url) && !images.some((im) => im.url === l.url));
     if (!s && !filtered.length) {
       carry.push(...images);
       continue;
@@ -125,7 +126,7 @@ function toLines(raw: string): Line[] {
 
 /** Prawdziwe zdjęcie, a nie ikonka strony, awatar czy grafika interfejsu czatu. */
 function isPhotoUrl(url: string) {
-  return /^https?:/.test(url) && !/favicon|gravatar|avatar|\.svg(\?|$)|oaistatic\.com|\/static\/|logo|sprite|emoji/i.test(url);
+  return /^(https?|local):/.test(url) && !/favicon|gravatar|avatar|\.svg(\?|$)|oaistatic\.com|\/static\/|logo|sprite|emoji/i.test(url);
 }
 
 const looksEnglish = (s: string) =>
@@ -226,7 +227,8 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
   let lastPoint: Point | null = null;
   let firstContent = true;
   const allImages: string[] = [];
-  let pendingImages: string[] = [];
+  // zdjęcia z rozmowy zebrane dla każdego dnia; do miejsc trafiają na końcu, po podpisach
+  const dayImages = new Map<Day, { url: string; hint: string }[]>();
 
   const isoFor = (d: number, m: number, y?: number) => toISO(new Date(y || year, m - 1, d));
 
@@ -312,20 +314,20 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
     restaurant = null;
   };
 
-  // zdjęcie z rozmowy dostaje miejsce, przy którym stało w tekście (albo pierwsze następne)
-  const givePhoto = () => {
-    const p = lastPoint as Point | null;
-    if (!pendingImages.length || !p) return;
-    // kolejne zdjęcia z tej samej karuzeli pokazują to samo miejsce, więc nie przechodzą dalej
-    if (!p.photo && p.category !== 'transport') p.photo = pendingImages[0];
-    pendingImages = [];
+  // zdjęcia linii trafiają do dnia, który obowiązuje po jej przeczytaniu (grupa zdjęć tuż przed nagłówkiem należy już do nowego dnia)
+  const collectImages = (l: Line) => {
+    for (const im of l.images) {
+      if (!allImages.includes(im.url)) allImages.push(im.url);
+      const d = day as Day | null;
+      if (!d) continue;
+      if (!dayImages.has(d)) dayImages.set(d, []);
+      dayImages.get(d)!.push({ url: im.url, hint: `${im.alt} ${/^(obiad|kolacja|śniadanie|lunch|restauracja)\b/i.test(l.text) && l.text.length < 90 ? l.text : ''}` });
+    }
   };
 
   for (let i = 0; i < lines.length; i++) {
-    if (i > 0) givePhoto();
-    const { text, links, images } = lines[i];
-    allImages.push(...images.filter((x) => !allImages.includes(x)));
-    pendingImages.push(...images);
+    if (i > 0) collectImages(lines[i - 1]);
+    const { text, links } = lines[i];
     if (i === 0) continue;
 
     if (mode === 'pre') {
@@ -558,7 +560,8 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
     attachLinks(links);
   }
   closeRestaurant();
-  givePhoto();
+  if (lines.length) collectImages(lines[lines.length - 1]);
+  matchPhotos(days, dayImages);
 
   // nocleg obowiązuje do kolejnej zmiany
   let stay: Day['stay'];
@@ -607,6 +610,36 @@ export function parsePlan(raw: string, opts: { fallbackStart?: string } = {}): P
   };
 }
 
+/* ---------------- Zdjęcia z rozmowy → miejsca ---------------- */
+// Polskie i angielskie zapisy gruzińskich nazw sprowadzone do jednej postaci: Anczischati = Anchiskhati, Kolchidy = Colchis
+const phonetic = (s: string) =>
+  s.toLowerCase().replace(/dż|dz/g, 'j').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/cz/g, 'ch').replace(/sz/g, 'sh').replace(/kh/g, 'h').replace(/ch/g, 'h').replace(/w/g, 'v').replace(/c/g, 'k').replace(/y/g, 'i').replace(/q/g, 'k');
+const PHOTO_STOP = new Set(['view', 'panoramik', 'georgia', 'gruzja', 'gruzji', 'gruzii', 'tour', 'tours', 'guide', 'review', 'restaurant', 'restauraja', 'kolaja', 'obiad', 'kitchen', 'vines', 'near', 'from', 'with', 'tikets', 'prises', 'opening', 'hours', 'promos', 'region', 'historikal', 'explore', 'trails', 'natural', 'vonder', 'ancient', 'experiensing', 'arhitektural', 'statue', 'pomnik', 'plak', 'kladka', 'spaer', 'przejazd', 'dojazd', 'downtovn', 'ikonik', 'iconic', 'monastery', 'klasztor', 'katedra', 'kathedral', 'old', 'part', 'metal', 'pedestrian', 'bridge']);
+const photoWords = (s: string, skip: Set<string>) =>
+  phonetic(s).split(/[^a-z]+/).filter((w) => w.length >= 4 && !PHOTO_STOP.has(w) && !skip.has(w)).map((w) => w.slice(0, 5));
+
+function matchPhotos(days: Day[], dayImages: Map<Day, { url: string; hint: string }[]>) {
+  for (const d of days) {
+    const imgs = dayImages.get(d);
+    if (!imgs) continue;
+    // nazwa miasta pasuje do wszystkiego, więc nie rozstrzyga
+    const skip = new Set(phonetic(`${d.city} tbilisi kutaisi batumi`).split(/[^a-z]+/).filter(Boolean));
+    for (const im of imgs) {
+      const want = new Set(photoWords(im.hint, skip));
+      if (!want.size) continue;
+      let best: Point | null = null;
+      let score = 0;
+      for (const p of d.points) {
+        if (p.photo || p.category === 'transport') continue;
+        const sc = photoWords(p.title, skip).filter((w) => want.has(w)).length * 2 + photoWords(p.desc || '', skip).filter((w) => want.has(w)).length;
+        if (sc > score) { score = sc; best = p; }
+      }
+      if (best && score >= 2) best.photo = im.url;
+    }
+  }
+}
+
 /* ---------------- Zapisany plik HTML rozmowy → tekst z linkami ---------------- */
 const BLOCK = new Set(['P', 'DIV', 'LI', 'TR', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'ARTICLE', 'BLOCKQUOTE', 'TABLE', 'UL', 'OL', 'BR', 'PRE']);
 const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'NAV', 'ASIDE', 'NOSCRIPT', 'HEADER', 'FOOTER', 'FORM', 'TEXTAREA', 'VIDEO', 'IFRAME', 'TEMPLATE']);
@@ -616,10 +649,38 @@ function imgUrl(el: Element): string {
   const set = el.getAttribute('srcset') || el.getAttribute('data-srcset') || '';
   const best = set.split(',').map((x) => x.trim().split(/\s+/)).filter((x) => x[0]).sort((a, b) => parseFloat(b[1] || '0') - parseFloat(a[1] || '0'))[0]?.[0];
   const src = el.getAttribute('src') || '';
-  const url = (/^https?:/.test(src) ? src : '') || el.getAttribute('data-src') || best || '';
   const w = Number(el.getAttribute('width') || 999);
   const h = Number(el.getAttribute('height') || 999);
-  return /^https?:/.test(url) && w >= 80 && h >= 60 && !/avatar|profile|ikona|icon/i.test(el.getAttribute('alt') || '') ? url : '';
+  const small = w < 80 || h < 60 || /rounded-full|\bsize-[1-9]\b/.test(el.getAttribute('class') || '') || /avatar|profile|ikona|icon/i.test(el.getAttribute('alt') || '');
+  if (small) return '';
+  const url = (/^https?:/.test(src) ? src : '') || el.getAttribute('data-src') || best || '';
+  if (/^https?:/.test(url)) return url;
+  // „Strona internetowa, kompletna” zapisuje zdjęcia do folderu obok pliku: zapamiętaj samą nazwę pliku
+  const file = src && !/^(data|blob):/.test(src) ? src.split(/[\\/]/).pop() || '' : '';
+  return file ? `local:${encodeURIComponent(safeDecode(file))}` : '';
+}
+const safeDecode = (x: string) => { try { return decodeURIComponent(x); } catch { return x; } };
+
+/** Nazwy plików zdjęć, które czekają na folder ze zdjęciami rozmowy. */
+export function localPhotoNames(trip: Trip): string[] {
+  const all = [trip.cover?.src, ...trip.days.flatMap((d) => d.points.map((p) => p.photo))];
+  return [...new Set(all.filter((x): x is string => !!x && x.startsWith('local:')).map((x) => safeDecode(x.slice(6))))];
+}
+
+/** Podmienia „local:nazwa” na zdjęcia z wybranego folderu; brakujące usuwa. */
+export async function attachLocalPhotos(trip: Trip, files: File[], load: (f: File) => Promise<string>): Promise<{ trip: Trip; found: number }> {
+  const byName = new Map(files.map((f) => [f.name, f]));
+  const done = new Map<string, string>();
+  for (const name of localPhotoNames(trip)) {
+    const f = byName.get(name);
+    if (f) { try { done.set(name, await load(f)); } catch { /* uszkodzony plik: pomiń */ } }
+  }
+  const swap = (x?: string) => (x && x.startsWith('local:') ? done.get(safeDecode(x.slice(6))) : x);
+  const next: Trip = structuredClone(trip);
+  for (const d of next.days) for (const p of d.points) { const v = swap(p.photo); if (v) p.photo = v; else delete p.photo; }
+  const c = swap(next.cover?.src);
+  next.cover = c ? { theme: 'mountains', src: c } : { theme: 'mountains' };
+  return { trip: next, found: done.size };
 }
 
 export function htmlToPlanText(html: string): string {

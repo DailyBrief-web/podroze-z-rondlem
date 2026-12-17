@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import type { Category, Day, Point, Restaurant, Stage, Tour, Trip } from '../types';
 import { go, useStore } from '../lib/store';
-import { htmlToPlanText, parsePlan } from '../lib/parser';
+import { attachLocalPhotos, htmlToPlanText, localPhotoNames, parsePlan } from '../lib/parser';
 import type { ParseResult } from '../lib/parser';
 import { compressImage, geocode } from '../lib/media';
 import { CATEGORIES, CATEGORY, addDays, dayStops, fmtDayShort, hasGeo, todayISO, uid } from '../lib/utils';
@@ -415,12 +415,29 @@ export default function NewTrip({ mode: initialMode }: { mode?: string | null })
   const [fileName, setFileName] = useState('');
   const toast = useToast();
   const file = useRef<HTMLInputElement>(null);
+  const folder = useRef<HTMLInputElement>(null);
+  // plan z pliku HTML, którego zdjęcia leżą w folderze obok: czeka, aż wskażesz ten folder
+  const [waiting, setWaiting] = useState<ParseResult | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const run = (src: string) => {
-    const r = parsePlan(src);
+  const show = (r: ParseResult) => {
     setRes(r);
+    setWaiting(null);
     setMode('form');
     window.scrollTo({ top: 0 });
+  };
+  const run = (src: string) => {
+    const r = parsePlan(src);
+    if (localPhotoNames(r.trip).length) setWaiting(r);
+    else show(r);
+  };
+  const withPhotos = async (files: File[]) => {
+    if (!waiting) return;
+    setBusy(true);
+    const { trip, found } = await attachLocalPhotos(waiting.trip, files, (f) => compressImage(f, 960, 0.72));
+    setBusy(false);
+    toast(found ? `Dołączono ${found} ${found === 1 ? 'zdjęcie' : found < 5 ? 'zdjęcia' : 'zdjęć'} z rozmowy` : 'W tym folderze nie ma zdjęć z tej rozmowy');
+    show({ ...waiting, trip });
   };
 
   return (
@@ -463,12 +480,28 @@ export default function NewTrip({ mode: initialMode }: { mode?: string | null })
           <Card className="p-5 md:p-6">
             <h2 className="mb-1 text-2xl">Albo wgraj plik</h2>
             <p className="mb-4 text-sm text-ink-soft">
-              Otwórz rozmowę (lub link udostępniania) w przeglądarce, przewiń do końca i zapisz stronę: <b>Ctrl+S</b>, potem <b>„Strona internetowa, kompletna”</b> (lub „tylko HTML”). Wgraj tutaj plik <code>.html</code>, a linki do wycieczek i biletów zostaną odczytane.
+              Otwórz rozmowę (lub link udostępniania) w przeglądarce, przewiń do końca i zapisz stronę: <b>Ctrl+S</b>, potem <b>„Strona internetowa, kompletna”</b>. Wgraj tutaj plik <code>.html</code>: linki do wycieczek i biletów zostaną odczytane, a potem wskażesz folder ze zdjęciami z rozmowy.
             </p>
             <button onClick={() => file.current?.click()} className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line px-4 py-10 text-ink-soft transition-colors hover:border-brand hover:text-brand-deep">
               <FileUp size={28} aria-hidden />
               <span className="font-semibold">{fileName || 'Wybierz plik .html, .txt lub .md'}</span>
             </button>
+            {waiting && (
+              <div className="mt-4 rounded-xl border-2 border-brand bg-brand-soft p-4" role="status">
+                <p className="font-bold">Plan ma {localPhotoNames(waiting.trip).length} zdjęć z rozmowy</p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  Przeglądarka zapisała je w folderze obok pliku, jego nazwa kończy się na <code>_files</code>. Wskaż ten folder, a zdjęcia trafią do miejsc i na okładkę.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button variant="primary" disabled={busy} onClick={() => folder.current?.click()}><FileUp size={16} aria-hidden /> {busy ? 'Dołączam zdjęcia…' : 'Wybierz folder ze zdjęciami'}</Button>
+                  <Button variant="quiet" disabled={busy} onClick={() => attachLocalPhotos(waiting.trip, [], async () => '').then(({ trip }) => show({ ...waiting, trip }))}>Pomiń zdjęcia</Button>
+                </div>
+                <input ref={folder} type="file" multiple hidden {...{ webkitdirectory: '', directory: '' }} onChange={(e) => {
+                  const fs = [...(e.target.files || [])]; e.target.value = '';
+                  if (fs.length) withPhotos(fs);
+                }} />
+              </div>
+            )}
             <input ref={file} type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" hidden onChange={async (e) => {
               const f = e.target.files?.[0]; e.target.value = '';
               if (!f) return;
