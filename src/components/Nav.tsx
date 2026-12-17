@@ -33,7 +33,8 @@ export function TopNav({ route, archived }: { route: Route; archived?: boolean }
           <Logo className="h-11 w-11" />
           <span className="font-display text-[15px] font-bold leading-[1.05]">Podróże<br />z Rondlem</span>
         </a>
-        <nav className="ml-auto hidden items-stretch gap-2 pr-6 md:flex" aria-label="Główna nawigacja">
+        {/* Na starcie te same dwa przyciski są pod napisem, więc pasek zostaje pusty */}
+        {k !== 'home' && <nav className="ml-auto hidden items-stretch gap-2 pr-6 md:flex" aria-label="Główna nawigacja">
           {TOP.map(({ key, href, label }) => (
             <a
               key={key}
@@ -47,7 +48,7 @@ export function TopNav({ route, archived }: { route: Route; archived?: boolean }
               {label}
             </a>
           ))}
-        </nav>
+        </nav>}
       </div>
     </header>
   );

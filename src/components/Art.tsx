@@ -95,7 +95,7 @@ export function Scene({ theme = 'mountains', className, label }: { theme?: strin
 
 export function Cover({ trip, className }: { trip: Trip; className?: string }) {
   if (trip.cover?.src)
-    return <img src={trip.cover.src} alt="" className={cx('h-full w-full object-cover', className)} loading="lazy" />;
+    return <img src={trip.cover.src} alt="" referrerPolicy="no-referrer" className={cx('h-full w-full object-cover', className)} loading="lazy" />;
   return <Scene theme={trip.cover?.theme} className={cx('h-full w-full', className)} />;
 }
 

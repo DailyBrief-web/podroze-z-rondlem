@@ -31,14 +31,14 @@ export default function Home() {
         ref={ref}
         onPointerMove={move}
         onPointerLeave={() => { ref.current?.style.setProperty('--px', '0'); ref.current?.style.setProperty('--py', '0'); }}
-        className="hero relative grid flex-1 overflow-hidden md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:pl-8"
+        className="hero relative grid flex-1 overflow-hidden md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:pl-8"
       >
         {/* Warstwa 1: avatar */}
         <div className="hero-photo relative h-[46vh] min-h-[300px] overflow-hidden md:h-auto md:min-h-[540px]">
           <img
             src="./img/avatar.jpg"
             srcSet="./img/avatar-560.jpg 560w, ./img/avatar.jpg 1100w"
-            sizes="(min-width: 768px) 55vw, 100vw"
+            sizes="(min-width: 768px) 60vw, 100vw"
             alt="Avatar autora: uśmiechnięty podróżnik w okularach przeciwsłonecznych, z rondlem na głowie i kciukiem w górę, w tle góry i kamienna wieża"
             className="absolute inset-[-24px] h-[calc(100%+48px)] w-[calc(100%+48px)] max-w-none object-cover object-[50%_18%]"
           />
@@ -46,17 +46,17 @@ export default function Home() {
         </div>
 
         {/* Warstwa 2: napis i akcje */}
-        <div className="hero-title relative z-10 -mt-24 flex flex-col justify-center px-4 pb-8 md:-ml-[36%] lg:-ml-[26%] md:mt-0 md:px-8 md:pb-0">
-          <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(40px,6vw,104px)] lg:text-[clamp(40px,6.9vw,104px)]">
+        <div className="hero-title relative z-10 -mt-24 flex flex-col px-4 pb-8 md:mt-0 md:px-8 md:pb-14 md:pt-14">
+          <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(40px,6vw,104px)] md:-ml-[100%] md:whitespace-nowrap md:text-right lg:text-[clamp(40px,6.9vw,104px)]">
             <span className="hero-line block">Podróże</span>
-            <span className="hero-line block text-right md:text-left">z&nbsp;Rondlem</span>
+            <span className="hero-line block text-right">z&nbsp;Rondlem</span>
           </h1>
-          <p className="hero-line mt-6 max-w-[42ch] text-lg text-ink-soft md:ml-auto md:mr-[6%]">
+          <p className="hero-line mt-6 max-w-[34ch] text-xl leading-relaxed text-ink-soft md:mt-auto md:text-[22px]">
             Plany wypraw dzień po dniu: godziny, miejsca na mapie, restauracje i wycieczki. Po powrocie wspomnienia, oceny i zdjęcia.
           </p>
-          <div className="hero-line mt-8 flex flex-wrap gap-3 md:ml-auto md:mr-[6%]">
-            <LinkButton href="#/planowane" variant="primary" className="h-12 px-6 text-base">Wycieczki planowane</LinkButton>
-            <LinkButton href="#/zakonczone" className="h-12 px-6 text-base">Wycieczki zakończone</LinkButton>
+          <div className="hero-line mt-8 flex flex-wrap gap-3">
+            <LinkButton href="#/planowane" variant="primary" size="lg">Wycieczki planowane</LinkButton>
+            <LinkButton href="#/zakonczone" size="lg">Wycieczki zakończone</LinkButton>
           </div>
         </div>
 
