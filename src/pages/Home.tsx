@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useStore } from '../lib/store';
-import { daysBetween, fmtRange, nextTrip, plural, todayISO, tripStats } from '../lib/utils';
+import { daysBetween, fmtRange, plural, todayISO, tripStats } from '../lib/utils';
+import type { Trip } from '../types';
 import { Cover } from '../components/Art';
 import { LinkButton } from '../components/ui';
 
@@ -11,9 +12,10 @@ import { LinkButton } from '../components/ui';
 export default function Home() {
   const { trips } = useStore();
   const today = todayISO();
-  const next = nextTrip(trips, today);
-  const last = trips.filter((t) => t.status === 'archive').sort((a, b) => b.start.localeCompare(a.start))[0];
-  const featured = next || last;
+  // Maks. 3 bilety: lewy dół = ostatnia odbyta, prawy dół = najbliższa, góra = kolejna.
+  const past = trips.filter((t) => t.end < today).sort((a, b) => b.end.localeCompare(a.end));
+  const upcoming = trips.filter((t) => t.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  const tickets = [past[0], ...upcoming].filter(Boolean).slice(0, 3) as Trip[];
   const stats = tripStats(trips);
   const planned = trips.filter((t) => t.status === 'planned').length;
   const ref = useRef<HTMLElement>(null);
@@ -46,34 +48,41 @@ export default function Home() {
         </div>
 
         {/* Warstwa 2: napis i akcje */}
-        <div className="hero-title relative z-10 -mt-24 flex flex-col px-4 pb-8 md:mt-0 md:px-8 md:pb-14 md:pt-14">
+        <div className="hero-title relative z-10 -mt-24 flex flex-col px-4 pb-8 md:mt-0 md:justify-center md:px-8 md:py-14">
           <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(40px,6vw,104px)] md:-ml-[100%] md:whitespace-nowrap md:text-right lg:text-[clamp(40px,6.9vw,104px)]">
             <span className="hero-line block">Podróże</span>
             <span className="hero-line block text-right">z&nbsp;Rondlem</span>
           </h1>
-          <p className="hero-line mt-6 max-w-[34ch] text-xl leading-relaxed text-ink-soft md:mt-auto md:text-[22px]">
+          <p className="hero-line mt-6 max-w-[34ch] text-xl leading-relaxed text-ink-soft md:mt-14 md:max-w-[30ch] md:text-[27px]">
             Plany wypraw dzień po dniu: godziny, miejsca na mapie, restauracje i wycieczki. Po powrocie wspomnienia, oceny i zdjęcia.
           </p>
-          <div className="hero-line mt-8 flex flex-wrap gap-3">
-            <LinkButton href="#/planowane" variant="primary" size="lg">Wycieczki planowane</LinkButton>
-            <LinkButton href="#/zakonczone" size="lg">Wycieczki zakończone</LinkButton>
+          <div className="hero-line mt-8 flex flex-wrap gap-4 md:mt-10">
+            <LinkButton href="#/planowane" variant="primary" size="xl">Wycieczki planowane</LinkButton>
+            <LinkButton href="#/zakonczone" size="xl">Wycieczki zakończone</LinkButton>
           </div>
         </div>
 
-        {/* Warstwa 3: bilet z najbliższą albo ostatnią wyprawą */}
-        {featured && (
-          <a
-            href={`#/trip/${featured.id}`}
-            className="hero-ticket absolute bottom-10 left-14 z-20 hidden w-[260px] overflow-hidden rounded-xl border border-line bg-surface/95 shadow-float backdrop-blur transition-colors hover:border-brand lg:block"
-          >
-            <div className="h-24 overflow-hidden"><Cover trip={featured} /></div>
-            <div className="p-4">
-              <p className="text-xs font-bold text-brand">{next ? (daysBetween(today, next.start) > 0 ? `Za ${daysBetween(today, next.start)} ${plural(daysBetween(today, next.start), 'dzień', 'dni', 'dni')}` : 'Trwa teraz') : 'Ostatnia wyprawa'}</p>
-              <p className="mt-1 font-display text-lg font-bold leading-tight">{featured.title}</p>
-              <p className="mt-1 text-sm text-ink-soft tnum">{fmtRange(featured.start, featured.end)}</p>
-            </div>
-          </a>
-        )}
+        {/* Warstwa 3: do trzech biletów (ostatnia, najbliższa, kolejna) */}
+        {tickets.map((t, i) => {
+          const d = daysBetween(today, t.start);
+          const label = t.end < today ? 'Ostatnia wyprawa' : d > 0 ? `Za ${d} ${plural(d, 'dzień', 'dni', 'dni')}` : 'Trwa teraz';
+          const pos = ['bottom-10 left-14', 'bottom-6 left-[300px]', 'bottom-[250px] left-24'][i];
+          return (
+            <a
+              key={t.id}
+              href={`#/trip/${t.id}`}
+              style={{ animationDelay: `${0.55 + i * 0.12}s`, rotate: `${[-3, 2, -6][i]}deg` }}
+              className={`hero-ticket absolute ${pos} z-20 hidden w-[230px] overflow-hidden rounded-xl border border-line bg-surface/95 shadow-float backdrop-blur transition-colors hover:z-30 hover:border-brand lg:block`}
+            >
+              <div className="h-20 overflow-hidden"><Cover trip={t} /></div>
+              <div className="p-3.5">
+                <p className="text-xs font-bold text-brand">{label}</p>
+                <p className="mt-1 font-display text-lg font-bold leading-tight">{t.title}</p>
+                <p className="mt-1 text-sm text-ink-soft tnum">{fmtRange(t.start, t.end)}</p>
+              </div>
+            </a>
+          );
+        })}
       </section>
 
       {/* Pas na dole jak w makiecie: zielony blok i czarny pas z liczbami */}

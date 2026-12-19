@@ -1676,6 +1676,679 @@
     "journal": [],
     "gallery": []
    }
+  },
+  {
+   "id": "wyspy-owcze-2027",
+   "title": "Wyspy Owcze 2027",
+   "subtitle": "7 dni samochodem, 23–29 maja",
+   "status": "planned",
+   "country": "Wyspy Owcze",
+   "category": "objazdówka",
+   "start": "2027-05-23",
+   "end": "2027-05-29",
+   "cities": [
+    "Tórshavn",
+    "Vágar",
+    "Streymoy",
+    "Eysturoy",
+    "Kalsoy",
+    "Sandoy",
+    "Nólsoy"
+   ],
+   "description": "Tydzień z bazą w Tórshavn i codziennymi pętlami samochodem: palec wiedźmy i Múlafossur na Vágar, Saksun i Tjørnuvík, wąwóz Gjógv, latarnia Kallur z pomnikiem Kópakonan, plaże Sandoy. Dni ułożone tak, żeby każdy płatny tunel przejechać tylko raz.",
+   "cover": {
+    "theme": "sea",
+    "src": "./img/wyspy-owcze/okladka.jpg"
+   },
+   "note": "Rozkłady promów i stawki za tunele na maj 2027 trzeba sprawdzić przed wyjazdem. Współrzędne parkingów są orientacyjne.",
+   "stages": [
+    {
+     "id": "s-f1",
+     "kind": "pobyt",
+     "label": "Baza w Tórshavn, codzienne pętle samochodem",
+     "from": "2027-05-23",
+     "to": "2027-05-29",
+     "base": "Tórshavn"
+    }
+   ],
+   "days": [
+    {
+     "id": "d-f1",
+     "date": "2027-05-23",
+     "city": "Tórshavn",
+     "title": "Tórshavn i Kirkjubøur",
+     "intro": "Stare miasto stolicy, fort Skansin i średniowieczna osada Kirkjubøur na południowym wybrzeżu Streymoy. Dzień bez płatnego tunelu.",
+     "tips": [
+      "Zrób większe zakupy spożywcze pierwszego dnia (Miklagarður w SMS albo Bónus).",
+      "Godziny lokali w niedzielę trzeba potwierdzić."
+     ],
+     "points": [
+      {
+       "id": "p-f1",
+       "time": "09:00",
+       "title": "Tinganes i port",
+       "category": "zabytek",
+       "desc": "Czerwone budynki historycznej dzielnicy rządowej, wąskie uliczki i nabrzeże, ok. 60–90 min. Parking przy Vágsbotnur.",
+       "lat": 62.0095,
+       "lng": -6.771,
+       "photo": "./img/wyspy-owcze/tinganes.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.0095,-6.771",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f2",
+       "time": "10:30",
+       "title": "Skansin – fort i latarnia",
+       "category": "widok",
+       "desc": "Widok na port, zatokę i góry.",
+       "lat": 62.0135,
+       "lng": -6.7665,
+       "photo": "./img/wyspy-owcze/skansin.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.0135,-6.7665",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f3",
+       "time": "12:00",
+       "title": "Kirkjubøur",
+       "category": "zabytek",
+       "desc": "Ruiny katedry św. Magnusa, kościół św. Olafa i gospodarstwo Kirkjubøargarður. Po drodze widoki na skaliste wybrzeże.",
+       "lat": 61.9568,
+       "lng": -6.7908,
+       "photo": "./img/wyspy-owcze/kirkjubour.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.9568,-6.7908",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f4",
+       "time": "15:00",
+       "title": "Spacer po centrum i zakupy",
+       "category": "inne",
+       "desc": "Miklagarður (SMS) na duże zakupy, Bónus przy Janusargøta 10 na prowiant.",
+       "lat": 62.01,
+       "lng": -6.79,
+       "photo": "./img/wyspy-owcze/sms.jpg"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-f5",
+       "meal": "Lunch",
+       "time": "13:00",
+       "name": "Bitin",
+       "address": "Tórshavn, centrum",
+       "desc": "Kanapki w skandynawskim stylu, dobre na lunch.",
+       "dishes": [
+        "smørrebrød",
+        "kanapki"
+       ],
+       "lat": 62.0108,
+       "lng": -6.77
+      },
+      {
+       "id": "r-f6",
+       "meal": "Kolacja",
+       "time": "19:00",
+       "name": "Áarstova",
+       "address": "Gongin 1, Tórshavn",
+       "desc": "Kuchnia farerska w historycznym domu przy Tinganes. Zarezerwuj stolik.",
+       "dishes": [
+        "jagnięcina",
+        "ryby",
+        "dania farerskie"
+       ],
+       "lat": 62.0103,
+       "lng": -6.7696
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    },
+    {
+     "id": "d-f2",
+     "date": "2027-05-24",
+     "city": "Vágar",
+     "title": "Vágar: palec wiedźmy, Trælanípa i Múlafossur",
+     "intro": "Wszystkie atrakcje Vágar jednego dnia, żeby tylko raz płacić za Vágatunnilin. Z wędrówką na Trælanípa to cały dzień, ok. 2,5–3,5 h jazdy.",
+     "tips": [
+      "Vágatunnilin jest płatny: nie wracaj na Vágar w inne dni.",
+      "Zabierz prowiant i termos; kawiarnię w Sørvágur (np. Pollastova) sprawdź wcześniej.",
+      "Do Trøllkonufingur nie wjeżdżaj prywatnymi drogami, idź pieszo z parkingu."
+     ],
+     "points": [
+      {
+       "id": "p-f7",
+       "time": "08:00",
+       "title": "Wyjazd z Tórshavn",
+       "category": "transport"
+      },
+      {
+       "id": "p-f8",
+       "time": "08:30",
+       "title": "Trøllkonufingur – palec wiedźmy",
+       "category": "widok",
+       "desc": "Smukła skała przy Sandavágur związana z legendą o wiedźmie, krótki spacer do punktu widokowego.",
+       "lat": 62.04664,
+       "lng": -7.0877,
+       "photo": "./img/wyspy-owcze/trollkonufingur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.04664,-7.0877",
+       "linkLabel": "Dojście w nawigacji"
+      },
+      {
+       "id": "p-f9",
+       "time": "10:00",
+       "title": "Sørvágsvatn i klif Trælanípa",
+       "category": "wycieczka",
+       "desc": "Jezioro „zawieszone” nad oceanem, spacer 2,5–3 h. Wejście na szlak może być płatne. Parking szlaku w Miðvágur.",
+       "lat": 62.0515,
+       "lng": -7.1455,
+       "photo": "./img/wyspy-owcze/traelanipa.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.0515,-7.1455",
+       "linkLabel": "Parking szlaku"
+      },
+      {
+       "id": "p-f10",
+       "time": "14:00",
+       "title": "Gásadalur i wodospad Múlafossur",
+       "category": "widok",
+       "desc": "Wodospad spadający z klifu prosto do oceanu, do tego sama wioska.",
+       "lat": 62.1081,
+       "lng": -7.4365,
+       "photo": "./img/wyspy-owcze/mulafossur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.1081,-7.4365",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f11",
+       "time": "15:45",
+       "title": "Bøur – widok na Tindhólmur",
+       "category": "widok",
+       "desc": "Krótki postój na panoramę skalistych wysepek. Parkuj tylko na miejscach dla gości.",
+       "lat": 62.0865,
+       "lng": -7.366,
+       "photo": "./img/wyspy-owcze/bour.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.0865,-7.366",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f12",
+       "time": "16:30",
+       "title": "Powrót do Tórshavn",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     },
+     "links": [
+      {
+       "label": "Opłaty za tunele (Tunnil.fo)",
+       "url": "https://www.tunnil.fo/"
+      },
+      {
+       "label": "Visit Faroe Islands – poruszanie się",
+       "url": "https://visitfaroeislands.com/en/plan-your-stay/getting-around"
+      }
+     ]
+    },
+    {
+     "id": "d-f3",
+     "date": "2027-05-25",
+     "city": "Streymoy",
+     "title": "Saksun, Tjørnuvík i północne Streymoy",
+     "intro": "Jedna pętla po północy wyspy, bez podmorskiego tunelu. Wodospad Fossá, czarna plaża Tjørnuvík, klify z widokiem na Risin og Kellingin i laguna w Saksun.",
+     "tips": [
+      "Nie jedź do Saksun ani Tjørnuvík po zmroku, drogi są wąskie.",
+      "Na północy lokali jest mało: zabierz kanapki, ciepły posiłek po powrocie."
+     ],
+     "points": [
+      {
+       "id": "p-f13",
+       "time": "08:30",
+       "title": "Wyjazd z Tórshavn",
+       "category": "transport"
+      },
+      {
+       "id": "p-f14",
+       "time": "09:15",
+       "title": "Wodospad Fossá",
+       "category": "widok",
+       "desc": "Jeden z najwyższych wodospadów na wyspach, kilka stopni kaskady.",
+       "lat": 62.184,
+       "lng": -7.056,
+       "photo": "./img/wyspy-owcze/fossa.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.184,-7.056",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f15",
+       "time": "10:00",
+       "title": "Tjørnuvík – plaża i Risin og Kellingin",
+       "category": "plaza",
+       "desc": "Wioska na końcu doliny, czarna plaża i widok na skały Olbrzym i Wiedźma.",
+       "lat": 62.289,
+       "lng": -7.148,
+       "photo": "./img/wyspy-owcze/tjornuvik.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.289,-7.148",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f16",
+       "time": "12:00",
+       "title": "Eiðiskollur – panorama klifów",
+       "category": "widok",
+       "desc": "Punkt nad oceanem z widokiem na Risin og Kellingin. Tylko przy bezpiecznym wietrze.",
+       "lat": 62.305,
+       "lng": -7.098,
+       "photo": "./img/wyspy-owcze/eidiskollur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.305,-7.098",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f17",
+       "time": "14:00",
+       "title": "Saksun – laguna Pollurin i kościół",
+       "category": "widok",
+       "desc": "Domy z trawą na dachach, góry i laguna; jeden z najważniejszych widoków tygodnia. Parking obok kościoła.",
+       "lat": 62.245,
+       "lng": -7.175,
+       "photo": "./img/wyspy-owcze/saksun.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.245,-7.175",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f18",
+       "time": "16:00",
+       "title": "Powrót do Tórshavn",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-f19",
+       "meal": "Kolacja",
+       "time": "19:00",
+       "name": "Áarstova",
+       "address": "Gongin 1, Tórshavn",
+       "desc": "Kuchnia farerska w historycznym domu przy Tinganes. Zarezerwuj stolik.",
+       "dishes": [
+        "jagnięcina",
+        "ryby",
+        "dania farerskie"
+       ],
+       "lat": 62.0103,
+       "lng": -6.7696
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    },
+    {
+     "id": "d-f4",
+     "date": "2027-05-26",
+     "city": "Eysturoy",
+     "title": "Eysturoy i wąwóz Gjógv",
+     "intro": "Funningur, morski wąwóz w Gjógv i klify koło Eiði. Ok. 3–4 h jazdy, cały dzień 7–9 h.",
+     "tips": [
+      "Eysturoyartunnilin (z podwodnym rondem) jest płatny w obie strony: rozważ powrót drogą lądową przez most.",
+      "Zatrzymuj się tylko w zatokach postojowych i na parkingach."
+     ],
+     "points": [
+      {
+       "id": "p-f20",
+       "time": "08:30",
+       "title": "Wyjazd z Tórshavn",
+       "category": "transport"
+      },
+      {
+       "id": "p-f21",
+       "time": "09:30",
+       "title": "Funningur – panorama fiordu",
+       "category": "widok",
+       "desc": "Wioska u stóp wysokich gór, widoki z drogi dojazdowej.",
+       "lat": 62.212,
+       "lng": -6.967,
+       "photo": "./img/wyspy-owcze/funningur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.212,-6.967",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f22",
+       "time": "10:30",
+       "title": "Gjógv – wąwóz morski",
+       "category": "widok",
+       "desc": "Naturalny wąwóz, kolorowe domy i punkt widokowy nad wioską.",
+       "lat": 62.325,
+       "lng": -6.938,
+       "photo": "./img/wyspy-owcze/gjogv.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.325,-6.938",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f23",
+       "time": "13:00",
+       "title": "Eiði i północne klify",
+       "category": "widok",
+       "desc": "Punkt widokowy i krótki spacer w stronę wybrzeża.",
+       "lat": 62.299,
+       "lng": -7.092,
+       "photo": "./img/wyspy-owcze/eidi.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.299,-7.092",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f24",
+       "time": "15:00",
+       "title": "Powrót do Tórshavn",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    },
+    {
+     "id": "d-f5",
+     "date": "2027-05-27",
+     "city": "Kalsoy",
+     "title": "Klaksvík, Kalsoy i Kópakonan",
+     "intro": "Dzień zależny od promu: Klaksvík, przeprawa na Kalsoy, pomnik kobiety-foki w Mikladalur i latarnia Kallur. Zarezerwuj 10–12 h.",
+     "tips": [
+      "Sprawdź rozkład i rezerwację promu na Kalsoy z samochodem. Bez miejsca zostaw auto w Klaksvík.",
+      "Norðoyatunnilin jest płatny; prom to osobny koszt.",
+      "Lunch weź ze sobą, na Kalsoy lokale mogą nie działać."
+     ],
+     "points": [
+      {
+       "id": "p-f25",
+       "time": "07:30",
+       "title": "Wyjazd z Tórshavn",
+       "category": "transport"
+      },
+      {
+       "id": "p-f26",
+       "time": "08:30",
+       "title": "Klaksvík – port i panorama",
+       "category": "widok",
+       "desc": "Drugie największe miasto wysp otoczone stromymi górami.",
+       "lat": 62.226,
+       "lng": -6.589,
+       "photo": "./img/wyspy-owcze/klaksvik.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.226,-6.589",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f27",
+       "time": "09:30",
+       "title": "Prom Klaksvík → Kalsoy (Syðradalur)",
+       "category": "transport"
+      },
+      {
+       "id": "p-f28",
+       "time": "ok. 10:30",
+       "title": "Kópakonan – pomnik kobiety-foki",
+       "category": "zabytek",
+       "desc": "Brązowa rzeźba z legendy o selkie na skalistym brzegu Mikladalur (Bakkavegur 16).",
+       "lat": 62.343,
+       "lng": -6.774,
+       "photo": "./img/wyspy-owcze/kopakonan.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.343,-6.774",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f29",
+       "time": "ok. 12:00",
+       "title": "Trøllanes i latarnia Kallur",
+       "category": "wycieczka",
+       "desc": "Ścieżka na północny kraniec Kalsoy: klify, latarnia i panoramy, 2–3 h. Do latarni nie da się dojechać.",
+       "lat": 62.365,
+       "lng": -6.783,
+       "photo": "./img/wyspy-owcze/kallur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.365,-6.783",
+       "linkLabel": "Parking w Trøllanes"
+      },
+      {
+       "id": "p-f30",
+       "time": "ok. 16:00",
+       "title": "Prom powrotny i powrót do Tórshavn",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    },
+    {
+     "id": "d-f6",
+     "date": "2027-05-28",
+     "city": "Sandoy",
+     "title": "Sandoy: plaże i południowe widoki",
+     "intro": "Wszystko na Sandoy jednego dnia (płatny Sandoyartunnilin): Skopun, plaża w Sandur, historyczny Húsavík, Dalur i Skarvanes. Cały dzień 9–11 h.",
+     "tips": [
+      "Zatankuj przed Dalur i Skarvanes.",
+      "Drogi na południu są wąskie i strome.",
+      "Wieczorem zdecyduj o dniu 7 na podstawie prognozy."
+     ],
+     "points": [
+      {
+       "id": "p-f31",
+       "time": "08:30",
+       "title": "Wyjazd z Tórshavn",
+       "category": "transport"
+      },
+      {
+       "id": "p-f32",
+       "time": "09:30",
+       "title": "Skopun – port i wielka niebieska skrzynka",
+       "category": "widok",
+       "desc": "Początek wycieczki po wyspie.",
+       "lat": 61.907,
+       "lng": -6.882,
+       "photo": "./img/wyspy-owcze/skopun.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.907,-6.882",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f33",
+       "time": "10:30",
+       "title": "Sandur – plaża, jezioro i wydmy",
+       "category": "plaza",
+       "desc": "Łagodniejszy krajobraz: plaża i okolice Sandsvatn.",
+       "lat": 61.842,
+       "lng": -6.813,
+       "photo": "./img/wyspy-owcze/sandur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.842,-6.813",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f34",
+       "time": "12:30",
+       "title": "Húsavík – historyczna osada",
+       "category": "zabytek",
+       "desc": "Stare zabudowania i kamienne mury. Auto zostaw przy białym budynku Sólarris.",
+       "lat": 61.809,
+       "lng": -6.676,
+       "photo": "./img/wyspy-owcze/husavik.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.809,-6.676",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-f35",
+       "time": "14:00",
+       "title": "Dalur i Skarvanes",
+       "category": "widok",
+       "desc": "Dalur na końcu drogi między górami a oceanem; dalej Skarvanes z widokiem na południowe wysepki. Parking w Skarvanes przy szkole: 61.7870, -6.7000.",
+       "lat": 61.768,
+       "lng": -6.675,
+       "photo": "./img/wyspy-owcze/dalur.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.768,-6.675",
+       "linkLabel": "Parking w Dalur"
+      },
+      {
+       "id": "p-f36",
+       "time": "16:30",
+       "title": "Powrót do Tórshavn",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-f37",
+       "meal": "Kolacja",
+       "time": "19:30",
+       "name": "Áarstova",
+       "address": "Gongin 1, Tórshavn",
+       "desc": "Kuchnia farerska w historycznym domu przy Tinganes. Zarezerwuj stolik.",
+       "dishes": [
+        "jagnięcina",
+        "ryby",
+        "dania farerskie"
+       ],
+       "lat": 62.0103,
+       "lng": -6.7696
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    },
+    {
+     "id": "d-f7",
+     "date": "2027-05-29",
+     "city": "Nólsoy",
+     "title": "Nólsoy albo dzień rezerwowy",
+     "intro": "Elastyczny dzień: wariant A to prom pieszo na Nólsoy, wariant B muzea i park Viðarlundin w Tórshavn, wariant C powtórka miejsc, które zasłoniła mgła.",
+     "tips": [
+      "Sprawdź godzinę powrotnego promu z Nólsoy, zanim ruszysz na spacer.",
+      "Jeśli na Kalsoy było za wietrznie, zamień dni 5 i 7."
+     ],
+     "points": [
+      {
+       "id": "p-f38",
+       "time": "08:30",
+       "title": "Wariant A: prom na Nólsoy",
+       "category": "wycieczka",
+       "desc": "Prom z Tórshavn bez samochodu, spacer po wiosce i porcie. Auto zostaw przy terminalu.",
+       "lat": 62.008,
+       "lng": -6.765,
+       "photo": "./img/wyspy-owcze/nolsoy.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=62.008,-6.765",
+       "linkLabel": "Terminal promowy"
+      },
+      {
+       "id": "p-f39",
+       "time": "09:30",
+       "title": "Wariant B: Muzeum Narodowe i park Viðarlundin",
+       "category": "inne",
+       "desc": "Muzeum Narodowe Wysp Owczych, spacer po jedynym lesie w stolicy i ostatni spacer po Tinganes.",
+       "lat": 61.999,
+       "lng": -6.785,
+       "photo": "./img/wyspy-owcze/vidarlundin.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=61.999,-6.785",
+       "linkLabel": "Parking przy muzeum"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-f40",
+       "meal": "Lunch",
+       "time": "13:00",
+       "name": "Bitin",
+       "address": "Tórshavn, centrum",
+       "desc": "Kanapki w skandynawskim stylu, dobre na lunch.",
+       "dishes": [
+        "smørrebrød",
+        "kanapki"
+       ],
+       "lat": 62.0108,
+       "lng": -6.77
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Tórshavn",
+      "address": "Tórshavn (6 nocy)",
+      "lat": 62.0107,
+      "lng": -6.7741
+     }
+    }
+   ],
+   "checklist": [
+    {
+     "id": "c-f0",
+     "text": "Samochód z jasnymi zasadami opłat za tunele",
+     "done": false
+    },
+    {
+     "id": "c-f1",
+     "text": "Nocleg w Tórshavn na 6 nocy",
+     "done": false
+    },
+    {
+     "id": "c-f2",
+     "text": "Prom na Kalsoy: przewóz samochodu",
+     "done": false
+    },
+    {
+     "id": "c-f3",
+     "text": "Prom na Nólsoy (wariant A)",
+     "done": false
+    },
+    {
+     "id": "c-f4",
+     "text": "Wejście na szlak Sørvágsvatn / Trælanípa",
+     "done": false
+    },
+    {
+     "id": "c-f5",
+     "text": "Stolik w Áarstova",
+     "done": false
+    },
+    {
+     "id": "c-f6",
+     "text": "Prognoza i stan dróg dzień wcześniej",
+     "done": false
+    },
+    {
+     "id": "c-f7",
+     "text": "Stawki tuneli na tunnil.fo",
+     "done": false
+    }
+   ],
+   "memories": {
+    "summary": "",
+    "journal": [],
+    "gallery": []
+   }
   }
  ]
 }
