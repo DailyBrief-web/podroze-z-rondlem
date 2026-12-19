@@ -1157,6 +1157,525 @@
     "journal": [],
     "gallery": []
    }
+  },
+  {
+   "id": "braszow-2027",
+   "title": "Braszów 2027",
+   "subtitle": "5 dni w Siedmiogrodzie, 29 czerwca – 3 lipca",
+   "status": "planned",
+   "country": "Rumunia",
+   "category": "objazdówka",
+   "start": "2027-06-29",
+   "end": "2027-07-03",
+   "cities": [
+    "Braszów",
+    "Zărnești",
+    "Bran",
+    "Râșnov",
+    "Sinaia",
+    "Slănic"
+   ],
+   "description": "Baza w Braszowie i trzy dni wycieczek samochodem: Zamek Bran z sanktuarium niedźwiedzi i Wąwozem Zărnești, Kanion Siedmiu Drabin z jaskinią i Râșnovem, a na koniec Pałac Peleș i kopalnia soli w Slănic. Wieczory na rynku z kuchnią rumuńską.",
+   "cover": {
+    "theme": "city",
+    "src": "./img/braszow/braszow-panorama.jpg"
+   },
+   "note": "Godziny otwarcia, zasady wejścia i bilety na lipiec 2027 trzeba potwierdzić przed wyjazdem. Współrzędne parkingów są orientacyjne.",
+   "stages": [
+    {
+     "id": "s-b1",
+     "kind": "pobyt",
+     "label": "Braszów, stare miasto",
+     "from": "2027-06-29",
+     "to": "2027-06-29",
+     "base": "Braszów"
+    },
+    {
+     "id": "s-b2",
+     "kind": "przejazd",
+     "label": "Wycieczki samochodem z Braszowa",
+     "from": "2027-06-30",
+     "to": "2027-07-02",
+     "base": "Braszów"
+    },
+    {
+     "id": "s-b3",
+     "kind": "pobyt",
+     "label": "Braszów do 12:00",
+     "from": "2027-07-03",
+     "to": "2027-07-03",
+     "base": "Braszów"
+    }
+   ],
+   "days": [
+    {
+     "id": "d-b1",
+     "date": "2027-06-29",
+     "city": "Braszów",
+     "title": "Braszów wieczorem",
+     "intro": "Przyjazd ok. 17:00 i spokojny wieczór na starym mieście: rynek, Czarny Kościół z zewnątrz, Strada Sforii i kolacja w tradycyjnej restauracji.",
+     "tips": [
+      "Samochód zostaw przy noclegu lub na parkingu poza ścisłym centrum, stare miasto zwiedza się pieszo."
+     ],
+     "points": [
+      {
+       "id": "p-b1",
+       "time": "17:00",
+       "title": "Przyjazd do Braszowa",
+       "category": "transport"
+      },
+      {
+       "id": "p-b2",
+       "time": "18:00",
+       "title": "Rynek Ratuszowy (Piața Sfatului)",
+       "category": "zabytek",
+       "desc": "Serce starego miasta z dawnym ratuszem i kolorowymi kamienicami.",
+       "lat": 45.6425,
+       "lng": 25.5887,
+       "photo": "./img/braszow/piata-sfatului.jpg"
+      },
+      {
+       "id": "p-b3",
+       "time": "18:30",
+       "title": "Czarny Kościół z zewnątrz",
+       "category": "zabytek",
+       "desc": "Największy gotycki kościół w regionie, nazwa pochodzi od murów osmalonych w pożarze z 1689 roku.",
+       "lat": 45.6409,
+       "lng": 25.5878,
+       "photo": "./img/braszow/czarny-kosciol.jpg"
+      },
+      {
+       "id": "p-b4",
+       "time": "19:00",
+       "title": "Strada Sforii",
+       "category": "widok",
+       "desc": "Jedna z najwęższych uliczek w Europie, ok. 1,3 m szerokości.",
+       "lat": 45.6386,
+       "lng": 25.5883
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-b5",
+       "meal": "Kolacja",
+       "time": "19:30",
+       "name": "La Ceaun – Piața Sfatului",
+       "address": "Piața Sfatului 11–12, Brașov",
+       "desc": "Popularne dania domowe: zupy, gulasze i papanași. Warto zarezerwować stolik.",
+       "dishes": [
+        "ciorbă",
+        "tocăniță",
+        "papanași"
+       ],
+       "lat": 45.6427,
+       "lng": 25.5893,
+       "link": "http://www.laceaun.com/"
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Braszowie",
+      "address": "Brașov (wszystkie noce)",
+      "lat": 45.6427,
+      "lng": 25.5887
+     }
+    },
+    {
+     "id": "d-b2",
+     "date": "2027-06-30",
+     "city": "Bran",
+     "title": "Libearty, Zamek Bran i Wąwóz Zărnești",
+     "intro": "Trasa Braszów → Zărnești → Bran → Braszów, łącznie ok. 2–2,5 h jazdy. Rano sanktuarium niedźwiedzi (tylko z rezerwacją), w południe Zamek Bran, po południu spacer wąwozem w Parku Narodowym Piatra Craiului.",
+     "tips": [
+      "Godzinę wejścia do Libearty ustal najpierw i do niej dopasuj resztę dnia.",
+      "Parking przy Zamku Bran: prywatne miejsca wzdłuż Strada General Traian Moșoiu, np. 45.5179, 25.3702.",
+      "Parking pod wąwozem (Fântâna lui Botorog) jest nieformalny, miejsc może być mało."
+     ],
+     "points": [
+      {
+       "id": "p-b6",
+       "time": "08:00",
+       "title": "Wyjazd z Braszowa do Zărnești",
+       "category": "transport"
+      },
+      {
+       "id": "p-b7",
+       "time": "09:00",
+       "title": "Rezerwat niedźwiedzi Libearty",
+       "category": "inne",
+       "desc": "Największe sanktuarium niedźwiedzi brunatnych w Europie, zwiedzanie z przewodnikiem ok. 2 h. Tylko z rezerwacją. Adres: Strada Plaiul Foii, Zărnești.",
+       "lat": 45.5745,
+       "lng": 25.3005,
+       "photo": "./img/braszow/libearty.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=Libearty+Bear+Sanctuary+Zarnesti",
+       "linkLabel": "Libearty na mapie"
+      },
+      {
+       "id": "p-b8",
+       "time": "11:30",
+       "title": "Zamek Bran",
+       "category": "zabytek",
+       "desc": "„Zamek Drakuli”: wnętrza, dziedzińce i wystawy, ok. 2 h. Strada General Traian Moșoiu 24, Bran.",
+       "lat": 45.5149,
+       "lng": 25.3672,
+       "photo": "./img/braszow/zamek-bran.jpg",
+       "link": "https://bran-castle.com/pages/tickets",
+       "linkLabel": "Bilety (oficjalna strona)"
+      },
+      {
+       "id": "p-b9",
+       "time": "15:00",
+       "title": "Wąwóz Zărnești (Cheile Zărneștilor)",
+       "category": "widok",
+       "desc": "Spacer szeroką drogą między wysokimi wapiennymi ścianami, ok. 1,5–2 h. Start przy Fântâna lui Botorog.",
+       "lat": 45.5385,
+       "lng": 25.2505,
+       "photo": "./img/braszow/wawoz-zarnesti.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=Fantana+lui+Botorog+Zarnesti",
+       "linkLabel": "Parking Fântâna lui Botorog"
+      },
+      {
+       "id": "p-b10",
+       "time": "17:30",
+       "title": "Powrót do Braszowa",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-b11",
+       "meal": "Kolacja",
+       "time": "19:00",
+       "name": "La Ceaun – Piața Sfatului",
+       "address": "Piața Sfatului 11–12, Brașov",
+       "desc": "Popularne dania domowe: zupy, gulasze i papanași. Warto zarezerwować stolik.",
+       "dishes": [
+        "ciorbă",
+        "tocăniță",
+        "papanași"
+       ],
+       "lat": 45.6427,
+       "lng": 25.5893,
+       "link": "http://www.laceaun.com/"
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Braszowie",
+      "address": "Brașov (wszystkie noce)",
+      "lat": 45.6427,
+      "lng": 25.5887
+     },
+     "links": [
+      {
+       "label": "Zamek Bran – zaplanuj wizytę",
+       "url": "https://bran-castle.com/pl/pages/plan-your-visit"
+      },
+      {
+       "label": "Park Narodowy Piatra Craiului",
+       "url": "https://romaniaatlas.com/zarnesti/piatra-craiului-national-park/"
+      }
+     ]
+    },
+    {
+     "id": "d-b3",
+     "date": "2027-07-01",
+     "city": "Râșnov",
+     "title": "Kanion Siedmiu Drabin, jaskinia i Râșnov",
+     "intro": "Aktywny dzień w naturze: rano przejście kanionem po metalowych drabinach, potem jaskinia Valea Cetății i Cytadela w Râșnovie.",
+     "tips": [
+      "Buty z dobrą przyczepnością: po deszczu drabiny są śliskie. Dzień wcześniej sprawdź, czy kanion jest otwarty.",
+      "Cytadela w Râșnovie była w remoncie (otwarty tylko ogród). Sprawdź status przed wyjazdem."
+     ],
+     "points": [
+      {
+       "id": "p-b12",
+       "time": "07:30",
+       "title": "Wyjazd z Braszowa",
+       "category": "transport"
+      },
+      {
+       "id": "p-b13",
+       "time": "08:00",
+       "title": "Kanion Siedmiu Drabin (Canionul 7 Scări)",
+       "category": "wycieczka",
+       "desc": "Dojście, przejście po metalowych drabinach wzdłuż wodospadów i powrót, ok. 4 h. Parking przy Dâmbu Morii, Timișu de Jos.",
+       "lat": 45.604,
+       "lng": 25.717,
+       "photo": "./img/braszow/siedem-drabin.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=Canionul+7+Scari+Dambu+Morii",
+       "linkLabel": "Dâmbu Morii na mapie"
+      },
+      {
+       "id": "p-b14",
+       "time": "12:30",
+       "title": "Lunch po drodze",
+       "category": "jedzenie"
+      },
+      {
+       "id": "p-b15",
+       "time": "13:00",
+       "title": "Jaskinia Valea Cetății",
+       "category": "inne",
+       "desc": "Jaskinia z efektownymi formacjami naciekowymi, wizyta ok. 45–60 min. Parking: 45.58569, 25.49402.",
+       "lat": 45.58569,
+       "lng": 25.49402,
+       "photo": "./img/braszow/valea-cetatii.jpg",
+       "link": "https://www.google.com/maps/search/?api=1&query=45.58569,25.49402",
+       "linkLabel": "Parking przy jaskini"
+      },
+      {
+       "id": "p-b16",
+       "time": "14:30",
+       "title": "Cytadela w Râșnovie",
+       "category": "zabytek",
+       "desc": "Średniowieczna twierdza chłopska na wzgórzu nad miastem. Parking przy Strada Cetății, ok. 45.5889, 25.4781.",
+       "lat": 45.5896,
+       "lng": 25.4637,
+       "photo": "./img/braszow/cytadela-rasnov.jpg",
+       "link": "https://cetatea-rasnov.ro/en/useful-informations/",
+       "linkLabel": "Informacje i godziny"
+      },
+      {
+       "id": "p-b17",
+       "time": "16:30",
+       "title": "Powrót do Braszowa",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-b18",
+       "meal": "Kolacja",
+       "time": "19:00",
+       "name": "Ograda",
+       "address": "Piața Sfatului 14, Brașov",
+       "desc": "Lokalna kuchnia w bardziej współczesnym wydaniu, dobrze oceniana.",
+       "dishes": [
+        "bulz",
+        "dania z polenty",
+        "papanași"
+       ],
+       "lat": 45.6423,
+       "lng": 25.5891,
+       "link": "https://visitromania.ro/en/attraction/brasov/ograda"
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Braszowie",
+      "address": "Brașov (wszystkie noce)",
+      "lat": 45.6427,
+      "lng": 25.5887
+     }
+    },
+    {
+     "id": "d-b4",
+     "date": "2027-07-02",
+     "city": "Sinaia",
+     "title": "Pałac Peleș i kopalnia soli Slănic Prahova",
+     "intro": "Najdłuższy dzień trasy. Rano pałac królewski w Sinai, potem podziemne komory solne w Slănic. Dojazdy: Braszów–Sinaia 1–1,5 h, Sinaia–Slănic 1,5–2 h, powrót 1,5–2 h.",
+     "tips": [
+      "Zarezerwuj poranne wejście do Peleș: to najważniejsza rezerwacja całego wyjazdu.",
+      "Od parkingów do pałacu idzie się 10–15 min pod górę.",
+      "Jeśli chcecie mniej pośpiechu, rozważcie nocleg w Sinai."
+     ],
+     "points": [
+      {
+       "id": "p-b19",
+       "time": "07:00",
+       "title": "Wyjazd z Braszowa do Sinai",
+       "category": "transport"
+      },
+      {
+       "id": "p-b20",
+       "time": "08:30",
+       "title": "Pałac Peleș",
+       "category": "zabytek",
+       "desc": "Neorenesansowa rezydencja królów Rumunii: reprezentacyjne sale i otoczenie, ok. 2 h. Aleea Peleșului 2, Sinaia.",
+       "lat": 45.3599,
+       "lng": 25.5426,
+       "photo": "./img/braszow/peles.jpg",
+       "link": "https://bilete.peles.ro/",
+       "linkLabel": "Bilety (oficjalny system)"
+      },
+      {
+       "id": "p-b21",
+       "time": "11:00",
+       "title": "Przejazd do Slănic Prahova, po drodze posiłek",
+       "category": "transport"
+      },
+      {
+       "id": "p-b22",
+       "time": "13:00",
+       "title": "Kopalnia soli Slănic Prahova",
+       "category": "zabytek",
+       "desc": "Ogromne podziemne komory solne. Uwzględnij transport do części podziemnej i kolejki. Strada Salinei 1, Slănic.",
+       "lat": 45.2381,
+       "lng": 25.9366,
+       "photo": "./img/braszow/salina-slanic.jpg",
+       "link": "https://salrom.ro/salina-slanic-prahova/",
+       "linkLabel": "SALROM – godziny i ceny"
+      },
+      {
+       "id": "p-b23",
+       "time": "17:00",
+       "title": "Powrót do Braszowa",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-b24",
+       "meal": "Kolacja",
+       "time": "19:30",
+       "name": "Sergiana",
+       "address": "Strada Mureșenilor 28, Brașov",
+       "desc": "Kuchnia rumuńska i siedmiogrodzka, dobra na kolację po długiej trasie.",
+       "dishes": [
+        "sarmale",
+        "dania wieprzowe",
+        "polenta"
+       ],
+       "lat": 45.6447,
+       "lng": 25.5873,
+       "link": "https://www.google.com/maps/search/?api=1&query=Sergiana+Brasov"
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Braszowie",
+      "address": "Brașov (wszystkie noce)",
+      "lat": 45.6427,
+      "lng": 25.5887
+     },
+     "links": [
+      {
+       "label": "Peleș – program zwiedzania i opłaty",
+       "url": "https://peles.ro/en/program-si-taxe/"
+      },
+      {
+       "label": "Bilety do kopalni soli (Eventim)",
+       "url": "https://www.eventim.ro/en/event/societatea-nationala-a-sarii-saline-salina-slanic-prahova-21127622/"
+      }
+     ]
+    },
+    {
+     "id": "d-b5",
+     "date": "2027-07-03",
+     "city": "Braszów",
+     "title": "Braszów do 12:00",
+     "intro": "Poranny spacer pieszo po starym mieście przed wyjazdem.",
+     "tips": [
+      "Jeśli macie bagaże i dalszą drogę, zamiast podejścia do Białej Wieży wybierzcie kawę na rynku."
+     ],
+     "points": [
+      {
+       "id": "p-b25",
+       "time": "08:00",
+       "title": "Śniadanie i spacer po Piața Sfatului",
+       "category": "zabytek",
+       "desc": "Rynek rano, zanim pojawią się tłumy.",
+       "lat": 45.6425,
+       "lng": 25.5887,
+       "photo": "./img/braszow/ratusz.jpg"
+      },
+      {
+       "id": "p-b26",
+       "time": "09:00",
+       "title": "Czarny Kościół",
+       "category": "zabytek",
+       "desc": "Z zewnątrz lub wnętrze, jeśli godziny otwarcia pozwolą.",
+       "lat": 45.6409,
+       "lng": 25.5878,
+       "photo": "./img/braszow/czarny-kosciol.jpg"
+      },
+      {
+       "id": "p-b27",
+       "time": "09:45",
+       "title": "Strada Sforii",
+       "category": "widok",
+       "desc": "Jedna z najwęższych uliczek miasta.",
+       "lat": 45.6386,
+       "lng": 25.5883
+      },
+      {
+       "id": "p-b28",
+       "time": "10:15",
+       "title": "Strada Republicii",
+       "category": "inne",
+       "desc": "Historyczna ulica handlowa z kawiarniami.",
+       "lat": 45.6447,
+       "lng": 25.5902
+      },
+      {
+       "id": "p-b29",
+       "time": "11:00",
+       "title": "Biała Wieża",
+       "category": "widok",
+       "desc": "Baszta dawnych fortyfikacji, z podejścia widok na stare miasto.",
+       "lat": 45.644,
+       "lng": 25.5838,
+       "photo": "./img/braszow/biala-wieza.jpg"
+      },
+      {
+       "id": "p-b30",
+       "time": "11:45",
+       "title": "Powrót po bagaże i wyjazd",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [],
+     "tours": []
+    }
+   ],
+   "checklist": [
+    {
+     "id": "c-b0",
+     "text": "Rezerwacja porannej wizyty w Libearty na 30.06",
+     "done": false
+    },
+    {
+     "id": "c-b1",
+     "text": "Bilety do Zamku Bran na 30.06",
+     "done": false
+    },
+    {
+     "id": "c-b2",
+     "text": "Poranne wejście do Pałacu Peleș na 2.07",
+     "done": false
+    },
+    {
+     "id": "c-b3",
+     "text": "Harmonogram kopalni soli Slănic na 2.07",
+     "done": false
+    },
+    {
+     "id": "c-b4",
+     "text": "Pogoda i komunikaty o zamknięciu Kanionu Siedmiu Drabin (dzień wcześniej)",
+     "done": false
+    },
+    {
+     "id": "c-b5",
+     "text": "Status Cytadeli w Râșnovie (remont)",
+     "done": false
+    },
+    {
+     "id": "c-b6",
+     "text": "Stoliki na 19:00–19:30: La Ceaun, Ograda, Sergiana",
+     "done": false
+    },
+    {
+     "id": "c-b7",
+     "text": "Zapisać pinezki parkingów offline",
+     "done": false
+    }
+   ],
+   "memories": {
+    "summary": "",
+    "journal": [],
+    "gallery": []
+   }
   }
  ]
 }
