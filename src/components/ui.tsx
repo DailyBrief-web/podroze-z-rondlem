@@ -32,14 +32,14 @@ export function Button({
 
 export function LinkButton({
   href, variant = 'secondary', size = 'md', className, children, external,
-}: { href: string; variant?: Variant; size?: 'sm' | 'md' | 'lg'; className?: string; children: ReactNode; external?: boolean }) {
+}: { href: string; variant?: Variant; size?: 'sm' | 'md' | 'lg' | 'xl'; className?: string; children: ReactNode; external?: boolean }) {
   return (
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={cx(
         'inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors whitespace-nowrap',
-        size === 'sm' ? 'h-9 px-3 text-sm' : size === 'lg' ? 'h-14 px-7 text-lg' : 'h-11 px-4 text-sm',
+        size === 'sm' ? 'h-9 px-3 text-sm' : size === 'lg' ? 'h-14 px-7 text-lg' : size === 'xl' ? 'h-16 px-9 text-xl' : 'h-11 px-4 text-sm',
         variant === 'primary' && 'bg-brand-btn text-black hover:bg-brand-deep',
         variant === 'secondary' && 'bg-surface border border-line text-ink hover:bg-paper-2',
         variant === 'quiet' && 'text-ink-soft hover:text-ink hover:bg-paper-2',
