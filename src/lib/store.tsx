@@ -71,12 +71,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /** Kopia lokalna zapisana przed dodaniem zdjęć na serwer: uzupełnij brakujące zdjęcia i okładkę. */
+  function withRemotePhotos(o: Trip, r: Trip): Trip {
+    const photos = new Map(r.days.flatMap((d) => d.points).filter((p) => p.photo).map((p) => [p.id, p.photo!]));
+    return {
+      ...o,
+      cover: o.cover?.src ? o.cover : r.cover?.src ? { ...o.cover, ...r.cover } : o.cover,
+      days: o.days.map((d) => ({ ...d, points: d.points.map((p) => (p.photo || !photos.has(p.id) ? p : { ...p, photo: photos.get(p.id) })) })),
+    };
+  }
+
   const trips = useMemo(() => {
     const ids = new Set<string>();
     const list: Trip[] = [];
     for (const t of remote) {
       if (local.deleted.includes(t.id)) continue;
-      list.push(local.overrides[t.id] || t);
+      const o = local.overrides[t.id];
+      list.push(o ? withRemotePhotos(o, t) : t);
       ids.add(t.id);
     }
     for (const t of Object.values(local.overrides)) if (!ids.has(t.id) && !local.deleted.includes(t.id)) list.push(t);
