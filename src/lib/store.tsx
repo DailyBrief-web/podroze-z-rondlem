@@ -87,7 +87,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     for (const t of remote) {
       if (local.deleted.includes(t.id)) continue;
       const o = local.overrides[t.id];
-      list.push(o ? withRemotePhotos(o, t) : t);
+      list.push(o && (o.rev ?? 0) >= (t.rev ?? 0) ? withRemotePhotos(o, t) : t);
       ids.add(t.id);
     }
     for (const t of Object.values(local.overrides)) if (!ids.has(t.id) && !local.deleted.includes(t.id)) list.push(t);

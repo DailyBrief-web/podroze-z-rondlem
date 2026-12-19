@@ -119,6 +119,8 @@ export interface Trip {
   checklist?: { id: string; text: string; done: boolean }[];
   memories?: Memories;
   sample?: boolean;
+  /** Wersja danych na serwerze: wyższa niż w kopii lokalnej unieważnia tę kopię. */
+  rev?: number;
 }
 
 export interface TripsFile {

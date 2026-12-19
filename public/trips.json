@@ -3,13 +3,13 @@
  "trips": [
   {
    "id": "gruzja-2026",
-   "title": "Gruzja 2026",
+   "title": "Gruzja 2027",
    "subtitle": "11 dni po Gruzji, 18–28 września",
-   "status": "archive",
+   "status": "planned",
    "country": "Gruzja",
    "category": "objazdówka",
-   "start": "2026-09-18",
-   "end": "2026-09-28",
+   "start": "2027-09-18",
+   "end": "2027-09-28",
    "cities": [
     "Tbilisi",
     "Kazbegi",
@@ -24,52 +24,52 @@
     "theme": "mountains",
     "src": "./img/gruzja/tbilisi-panorama.jpg"
    },
-   "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2026. Współrzędne są orientacyjne.",
+   "note": "Godziny zwiedzania są propozycją. Godziny zbiórek wycieczek i odjazdów autobusów trzeba potwierdzić na biletach na wrzesień 2027. Współrzędne są orientacyjne.",
    "stages": [
     {
      "id": "s-4",
      "kind": "pobyt",
      "label": "Tbilisi + 4 wycieczki GetYourGuide",
-     "from": "2026-09-18",
-     "to": "2026-09-23",
+     "from": "2027-09-18",
+     "to": "2027-09-23",
      "base": "Tbilisi"
     },
     {
      "id": "s-5",
      "kind": "przejazd",
      "label": "Autobus Tbilisi → Kutaisi, ok. 16:00",
-     "from": "2026-09-23",
-     "to": "2026-09-23"
+     "from": "2027-09-23",
+     "to": "2027-09-23"
     },
     {
      "id": "s-6",
      "kind": "pobyt",
      "label": "Kutaisi, kaniony i Jaskinia Prometeusza",
-     "from": "2026-09-24",
-     "to": "2026-09-25",
+     "from": "2027-09-24",
+     "to": "2027-09-25",
      "base": "Kutaisi"
     },
     {
      "id": "s-7",
      "kind": "przejazd",
      "label": "Marszrutka Kutaisi → Batumi, 08:00",
-     "from": "2026-09-26",
-     "to": "2026-09-26"
+     "from": "2027-09-26",
+     "to": "2027-09-26"
     },
     {
      "id": "s-8",
      "kind": "wypoczynek",
      "label": "Batumi i plaża przy Vera Mare",
-     "from": "2026-09-26",
-     "to": "2026-09-28",
+     "from": "2027-09-26",
+     "to": "2027-09-28",
      "base": "Vera Mare Batumi"
     },
     {
      "id": "s-9",
      "kind": "przejazd",
      "label": "Powrót Batumi → Kutaisi po 16:00",
-     "from": "2026-09-28",
-     "to": "2026-09-28"
+     "from": "2027-09-28",
+     "to": "2027-09-28"
     }
    ],
    "checklist": [
@@ -105,14 +105,14 @@
     },
     {
      "id": "c-g",
-     "text": "Godziny otwarcia restauracji i stolik na piątek 18.09",
+     "text": "Godziny otwarcia restauracji i stolik na sobotę 18.09",
      "done": false
     }
    ],
    "days": [
     {
      "id": "d-r",
-     "date": "2026-09-18",
+     "date": "2027-09-18",
      "city": "Tbilisi",
      "title": "Stare Miasto i Kroniki Gruzji",
      "intro": "Dzień w dwóch częściach: monumentalny Pomnik Kroniki Gruzji na północy miasta, a potem spacer po historycznym centrum Tbilisi. Zacznij od pomnika i przesuwaj się w stronę Starego Miasta.",
@@ -120,7 +120,7 @@
       "Dojazd do Kronik Gruzji i powrót do centrum najwygodniej taksówką Bolt.",
       "Najbardziej napięty dzień wyjazdu. Jeśli coś się przeciągnie, skróć spacer aleją Rustawelego, a nie Narikalę i Stare Miasto.",
       "Narikalę widać z punktów widokowych nawet wtedy, gdy część twierdzy jest zamknięta.",
-      "Kolację można przedłużyć po 19:00. Zarezerwuj stolik na piątek."
+      "Kolację można przedłużyć po 19:00. Zarezerwuj stolik na sobotę."
      ],
      "points": [
       {
@@ -257,14 +257,14 @@
        "lat": 41.6875,
        "lng": 44.8114,
        "pointId": "p-3",
-       "reservation": "Warto zarezerwować stolik na piątek."
+       "reservation": "Warto zarezerwować stolik na sobotę."
       }
      ],
      "tours": []
     },
     {
      "id": "d-y",
-     "date": "2026-09-19",
+     "date": "2027-09-19",
      "city": "Kazbegi",
      "title": "Kazbegi, Ananuri, Gudauri i Gergeti",
      "intro": "Cały dzień w Kaukazie z wykupioną wycieczką. Droga Wojenna prowadzi przez zbiornik Żinwali i twierdzę Ananuri, przez Gudauri do Stepancmindy pod Kazbekiem.",
@@ -332,7 +332,7 @@
     },
     {
      "id": "d-16",
-     "date": "2026-09-20",
+     "date": "2027-09-20",
      "city": "Mccheta i Gori",
      "title": "Mccheta, Dżwari, Gori i Uplisciche",
      "intro": "Wycieczka do dawnej stolicy Gruzji i do starożytnego skalnego miasta.",
@@ -410,7 +410,7 @@
     },
     {
      "id": "d-1d",
-     "date": "2026-09-21",
+     "date": "2027-09-21",
      "city": "Wardzia",
      "title": "Bordżomi, twierdza Rabati i Wardzia",
      "intro": "Najdłuższy dzień wyjazdu: uzdrowisko Bordżomi, twierdza Rabati w Achalciche i skalny kompleks klasztorny Wardzia.",
@@ -479,7 +479,7 @@
     },
     {
      "id": "d-1j",
-     "date": "2026-09-22",
+     "date": "2027-09-22",
      "city": "Daszbaszi",
      "title": "Kanion Daszbaszi, jezioro Algeti i Diamentowy Most",
      "intro": "Dzień przyrody: panoramy kanionu i szklany most z zawieszoną pośrodku konstrukcją w kształcie diamentu.",
@@ -536,7 +536,7 @@
     },
     {
      "id": "d-1u",
-     "date": "2026-09-23",
+     "date": "2027-09-23",
      "city": "Tbilisi → Kutaisi",
      "title": "Ostatnie zwiedzanie Tbilisi i przejazd do Kutaisi",
      "intro": "Spokojne zwiedzanie mniej oczywistych miejsc w centrum. Trasa kończy się obiadem o 13:00, potem jest czas na bagaż i dojazd do autobusu.",
@@ -650,7 +650,7 @@
     },
     {
      "id": "d-29",
-     "date": "2026-09-24",
+     "date": "2027-09-24",
      "city": "Kutaisi",
      "title": "Kutaisi, zabytki i kuchnia Imeretii",
      "intro": "Kutaisi to jedno z najstarszych miast Gruzji. Centrum zwiedzisz pieszo, a do Gelati i Mocamety najlepiej dojechać taksówką.",
@@ -801,7 +801,7 @@
     },
     {
      "id": "d-2h",
-     "date": "2026-09-25",
+     "date": "2027-09-25",
      "city": "Okolice Kutaisi",
      "title": "Kaniony Martwili i Okatse oraz Jaskinia Prometeusza",
      "intro": "Wykupiona wycieczka z Kutaisi. Godziny są propozycją do potwierdzenia na voucherze, a kolejność może być inna.",
@@ -874,13 +874,13 @@
     },
     {
      "id": "d-2u",
-     "date": "2026-09-26",
+     "date": "2027-09-26",
      "city": "Kutaisi → Batumi",
      "title": "Przejazd do Batumi i spokojne zwiedzanie",
      "intro": "Poranna marszrutka z głównego dworca w Kutaisi, potem bez pośpiechu po Batumi.",
      "tips": [
       "Dworzec w Kutaisi: rejon alei Chavchavadzego, przy McDonald’s. Bądź tam ok. 07:30.",
-      "Jazda 2,5–3 godziny, ok. 15–25 GEL od osoby. Kurs na 26.09.2026 niepotwierdzony.",
+      "Jazda 2,5–3 godziny, ok. 15–25 GEL od osoby. Kurs na 26.09.2027 niepotwierdzony.",
       "Autobusy City Bus Georgia jadą ok. 2–2,5 godziny i są wygodniejsze z walizką, ale nie każdy poranny kurs pasuje.",
       "Po przyjeździe licz 20–40 minut transportem miejskim do noclegu."
      ],
@@ -1025,7 +1025,7 @@
     },
     {
      "id": "d-31",
-     "date": "2026-09-27",
+     "date": "2027-09-27",
      "city": "Batumi",
      "title": "Wypoczynek na plaży",
      "intro": "Dzień wyłącznie na odpoczynek, bez wycieczek i długich spacerów.",
@@ -1085,12 +1085,12 @@
     },
     {
      "id": "d-38",
-     "date": "2026-09-28",
+     "date": "2027-09-28",
      "city": "Batumi → Kutaisi",
      "title": "Ostatnie plażowanie i powrót do Kutaisi",
      "intro": "Rano jeszcze plaża, po południu powrót do Kutaisi.",
      "tips": [
-      "Rekomendacja: autobus City Bus Georgia ok. 18:00, przyjazd ok. 20:40, z rezerwacją miejsca. Rozkład na wrzesień 2026 do sprawdzenia.",
+      "Rekomendacja: autobus City Bus Georgia ok. 18:00, przyjazd ok. 20:40, z rezerwacją miejsca. Rozkład na wrzesień 2027 do sprawdzenia.",
       "Alternatywa: marszrutka ze Starego Dworca (Old Bus Station), zwykle co godzinę, 2,5–3 godziny, ok. 20 GEL."
      ],
      "points": [
@@ -1156,7 +1156,8 @@
     "summary": "",
     "journal": [],
     "gallery": []
-   }
+   },
+   "rev": 2
   },
   {
    "id": "braszow-2027",
@@ -2344,6 +2345,689 @@
      "done": false
     }
    ],
+   "memories": {
+    "summary": "",
+    "journal": [],
+    "gallery": []
+   }
+  },
+  {
+   "id": "lazurowe-2026",
+   "title": "Lazurowe Wybrzeże 2026",
+   "subtitle": "5 dni samochodem z Nicei, 4–8 grudnia",
+   "status": "archive",
+   "country": "Francja",
+   "category": "objazdówka",
+   "start": "2026-12-04",
+   "end": "2026-12-08",
+   "cities": [
+    "Nicea",
+    "Marsylia",
+    "Saint-Tropez",
+    "Cannes",
+    "San Remo",
+    "Monako"
+   ],
+   "description": "Pięć dni z bazą w Nicei i wypożyczonym samochodem: Marsylia, Saint-Tropez z posterunkiem Żandarma i Cannes, włoskie San Remo z Teatro Ariston, Monako z zakrętem F1, na koniec Nicea i lotnisko. Niedrogie obiady i tanie parkingi publiczne.",
+   "cover": {
+    "theme": "sea",
+    "src": "./img/lazurowe/nicea-panorama.jpg"
+   },
+   "note": "Budżet bez noclegu i auta: ok. 265–425 € na osobę (paliwo, autostrady, parkingi, obiady, bilety).",
+   "stages": [
+    {
+     "id": "s-l1",
+     "kind": "pobyt",
+     "label": "Baza w Nicei, wyjazdy samochodem",
+     "from": "2026-12-04",
+     "to": "2026-12-08",
+     "base": "Nicea"
+    }
+   ],
+   "days": [
+    {
+     "id": "d-l1",
+     "date": "2026-12-04",
+     "city": "Marsylia",
+     "title": "Marsylia",
+     "intro": "Najdłuższy dzień (ok. 410 km). Notre-Dame de la Garde, Stary Port, Le Panier, katedra La Major i MuCEM, głównie z zewnątrz.",
+     "tips": [
+      "Trasa płatna A8 → A52 → A50. Bezpłatna DN7 przez Brignoles i Aubagne zajmuje 4–5 h w jedną stronę, tego dnia się nie opłaca.",
+      "Sprawdź naklejkę Crit’Air i strefę niskoemisyjną w Marsylii."
+     ],
+     "points": [
+      {
+       "id": "p-l1",
+       "time": "10:00",
+       "title": "Wyjazd z Nicei",
+       "category": "transport"
+      },
+      {
+       "id": "p-l2",
+       "time": "12:30",
+       "title": "Bazylika Notre-Dame de la Garde",
+       "category": "zabytek",
+       "desc": "Bazylika na wzgórzu nad miastem, najlepsza panorama Marsylii.",
+       "lat": 43.2841,
+       "lng": 5.371,
+       "photo": "./img/lazurowe/notre-dame-de-la-garde.jpg"
+      },
+      {
+       "id": "p-l3",
+       "time": "13:05",
+       "title": "Parking Vieux-Port Hôtel de Ville",
+       "category": "transport",
+       "desc": "Publiczny parking w centrum, budżet 10–18 €.",
+       "lat": 43.2965,
+       "lng": 5.3706,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.2965,5.3706",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l4",
+       "time": "14:00",
+       "title": "Stary Port (Vieux-Port)",
+       "category": "widok",
+       "desc": "Serce miasta, nabrzeża pełne łodzi.",
+       "lat": 43.2947,
+       "lng": 5.3741,
+       "photo": "./img/lazurowe/vieux-port.jpg"
+      },
+      {
+       "id": "p-l5",
+       "time": "14:25",
+       "title": "Le Panier i Vieille Charité",
+       "category": "zabytek",
+       "desc": "Najstarsza dzielnica Marsylii i dawny przytułek z XVII wieku.",
+       "lat": 43.3001,
+       "lng": 5.3676
+      },
+      {
+       "id": "p-l6",
+       "time": "14:50",
+       "title": "Katedra La Major",
+       "category": "zabytek",
+       "desc": "Neobizantyjska katedra nad portem.",
+       "lat": 43.2998,
+       "lng": 5.3646
+      },
+      {
+       "id": "p-l7",
+       "time": "15:15",
+       "title": "MuCEM i Fort Saint-Jean",
+       "category": "zabytek",
+       "desc": "Nowoczesne muzeum połączone kładką z historycznym fortem.",
+       "lat": 43.2967,
+       "lng": 5.361,
+       "photo": "./img/lazurowe/mucem.jpg"
+      },
+      {
+       "id": "p-l8",
+       "time": "16:00",
+       "title": "Wyjazd do Nicei",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-l9",
+       "meal": "Obiad",
+       "time": "13:20",
+       "name": "Chez Étienne",
+       "address": "43 Rue de Lorette, Marsylia",
+       "desc": "Tradycyjna kuchnia marsylska, budżet 15–25 €.",
+       "dishes": [
+        "kalmary",
+        "dania mięsne"
+       ],
+       "lat": 43.2989,
+       "lng": 5.3697
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Nicei",
+      "address": "Nicea (baza na cały pobyt)",
+      "lat": 43.7009,
+      "lng": 7.2683
+     }
+    },
+    {
+     "id": "d-l2",
+     "date": "2026-12-05",
+     "city": "Saint-Tropez",
+     "title": "Saint-Tropez i Cannes",
+     "intro": "Najpierw dalsze Saint-Tropez z posterunkiem żandarmerii z filmów z Louisem de Funèsem, potem Cannes: Le Suquet, port, Pałac Festiwalowy i La Croisette.",
+     "tips": [
+      "Parking przy Hôtel de Paris w Saint-Tropez jest zimą zamknięty, stąd Nouveau Port (taryfa zimowa).",
+      "Trasa płatna: A8 do Le Muy, potem D25, D559, D98A. Bezpłatna: D6007 przez Antibes i Fréjus, dalej D559, wolniejsza, ale ładna."
+     ],
+     "points": [
+      {
+       "id": "p-l10",
+       "time": "10:00",
+       "title": "Wyjazd z Nicei",
+       "category": "transport"
+      },
+      {
+       "id": "p-l11",
+       "time": "12:00",
+       "title": "Parking Nouveau Port, Saint-Tropez",
+       "category": "transport",
+       "desc": "Taryfa zimowa.",
+       "lat": 43.2705,
+       "lng": 6.634,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.2705,6.634",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l12",
+       "time": "12:15",
+       "title": "Muzeum Żandarmerii i Kina",
+       "category": "zabytek",
+       "desc": "Słynny posterunek z filmów o Żandarmie z Louisem de Funèsem, przy Place Blanqui.",
+       "lat": 43.2699,
+       "lng": 6.6354,
+       "photo": "./img/lazurowe/zandarmeria.jpg"
+      },
+      {
+       "id": "p-l13",
+       "time": "12:50",
+       "title": "Stary Port w Saint-Tropez",
+       "category": "widok",
+       "desc": "Jachty i promenada.",
+       "lat": 43.2722,
+       "lng": 6.6381,
+       "photo": "./img/lazurowe/saint-tropez-port.jpg"
+      },
+      {
+       "id": "p-l14",
+       "time": "13:40",
+       "title": "Place des Lices",
+       "category": "inne",
+       "desc": "Plac z platanami, gra w petanque.",
+       "lat": 43.2694,
+       "lng": 6.64
+      },
+      {
+       "id": "p-l15",
+       "time": "14:00",
+       "title": "Stare miasto i kościół Notre-Dame",
+       "category": "zabytek",
+       "desc": "Kościół z charakterystyczną dzwonnicą.",
+       "lat": 43.273,
+       "lng": 6.6405
+      },
+      {
+       "id": "p-l16",
+       "time": "14:15",
+       "title": "Podejście pod cytadelę",
+       "category": "widok",
+       "desc": "Panorama zatoki.",
+       "lat": 43.2724,
+       "lng": 6.6441
+      },
+      {
+       "id": "p-l17",
+       "time": "14:30",
+       "title": "Przejazd do Cannes",
+       "category": "transport"
+      },
+      {
+       "id": "p-l18",
+       "time": "16:00",
+       "title": "Parking Forville, Cannes",
+       "category": "transport",
+       "desc": "Budżet 5–10 €.",
+       "lat": 43.5527,
+       "lng": 7.0119,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.5527,7.0119",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l19",
+       "time": "16:10",
+       "title": "Le Suquet i kościół Notre-Dame d’Espérance",
+       "category": "zabytek",
+       "desc": "Wzgórze starego miasta z widokiem na port.",
+       "lat": 43.5511,
+       "lng": 7.0109
+      },
+      {
+       "id": "p-l20",
+       "time": "16:50",
+       "title": "Pałac Festiwalowy",
+       "category": "zabytek",
+       "desc": "Miejsce festiwalu filmowego, czerwone schody.",
+       "lat": 43.5508,
+       "lng": 7.0177,
+       "photo": "./img/lazurowe/cannes.jpg"
+      },
+      {
+       "id": "p-l21",
+       "time": "17:10",
+       "title": "Promenada La Croisette",
+       "category": "widok",
+       "desc": "Nadmorski bulwar Cannes.",
+       "lat": 43.5506,
+       "lng": 7.0245
+      },
+      {
+       "id": "p-l22",
+       "time": "18:00",
+       "title": "Powrót do Nicei",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-l23",
+       "meal": "Obiad",
+       "time": "13:05",
+       "name": "La Tarte Tropézienne",
+       "address": "Bd Vasserot, Saint-Tropez",
+       "desc": "Lekki obiad w stylu bistro i słynne lokalne ciasto, 12–20 €.",
+       "dishes": [
+        "tarte tropézienne",
+        "kanapki"
+       ],
+       "lat": 43.2694,
+       "lng": 6.639
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Nicei",
+      "address": "Nicea (baza na cały pobyt)",
+      "lat": 43.7009,
+      "lng": 7.2683
+     },
+     "links": [
+      {
+       "label": "Trasa piesza po Saint-Tropez (Google Maps)",
+       "url": "https://www.google.com/maps/dir/?api=1&origin=Parking+du+Nouveau+Port,Saint-Tropez&destination=Parking+du+Nouveau+Port,Saint-Tropez&waypoints=Mus%C3%A9e+de+la+Gendarmerie+et+du+Cin%C3%A9ma,Saint-Tropez|Vieux+Port,Saint-Tropez|La+Tarte+Trop%C3%A9zienne+Boulevard+Vasserot,Saint-Tropez|Place+des+Lices,Saint-Tropez|%C3%89glise+Notre-Dame-de-l%27Assomption,Saint-Tropez|Citadelle+de+Saint-Tropez&travelmode=walking"
+      },
+      {
+       "label": "Nicea → Saint-Tropez bez autostrad",
+       "url": "https://www.google.com/maps/dir/?api=1&origin=Nice,France&destination=Parking+Nouveau+Port,Saint-Tropez,France&travelmode=driving&avoid=tolls"
+      }
+     ]
+    },
+    {
+     "id": "d-l3",
+     "date": "2026-12-06",
+     "city": "San Remo",
+     "title": "San Remo",
+     "intro": "Włoska Riwiera: cerkiew, kasyno, Teatro Ariston (festiwal piosenki), katedra San Siro, dzielnica La Pigna i sanktuarium Madonna della Costa.",
+     "tips": [
+      "Trasa bezpłatna M6098 przez Menton i SS1 Via Aurelia przez Ventimiglię jest bardzo widokowa.",
+      "Sprawdź, czy wypożyczalnia pozwala wjechać do Włoch.",
+      "Z parkingu przy Pian di Poma do centrum 35–45 min nadmorskim spacerem."
+     ],
+     "points": [
+      {
+       "id": "p-l24",
+       "time": "10:00",
+       "title": "Wyjazd z Nicei",
+       "category": "transport"
+      },
+      {
+       "id": "p-l25",
+       "time": "11:30",
+       "title": "Parking przy stadionie Pian di Poma",
+       "category": "transport",
+       "desc": "Miejsca na białych liniach, sprawdź oznaczenia.",
+       "lat": 43.8057,
+       "lng": 7.7448,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.8057,7.7448",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l26",
+       "time": "12:15",
+       "title": "Cerkiew prawosławna",
+       "category": "zabytek",
+       "desc": "Cerkiew Chrystusa Zbawiciela z kolorowymi kopułami.",
+       "lat": 43.8154,
+       "lng": 7.77,
+       "photo": "./img/lazurowe/cerkiew-sanremo.jpg"
+      },
+      {
+       "id": "p-l27",
+       "time": "12:30",
+       "title": "Casino di Sanremo",
+       "category": "zabytek",
+       "desc": "Secesyjne kasyno z 1905 roku.",
+       "lat": 43.8158,
+       "lng": 7.7714
+      },
+      {
+       "id": "p-l28",
+       "time": "14:00",
+       "title": "Teatro Ariston",
+       "category": "zabytek",
+       "desc": "Tu odbywa się Festiwal Piosenki Włoskiej, Via Matteotti.",
+       "lat": 43.8179,
+       "lng": 7.7776,
+       "photo": "./img/lazurowe/ariston.jpg"
+      },
+      {
+       "id": "p-l29",
+       "time": "14:20",
+       "title": "Katedra San Siro",
+       "category": "zabytek",
+       "desc": "Romańska katedra.",
+       "lat": 43.819,
+       "lng": 7.7744
+      },
+      {
+       "id": "p-l30",
+       "time": "14:40",
+       "title": "La Pigna",
+       "category": "zabytek",
+       "desc": "Średniowieczna dzielnica wąskich uliczek na wzgórzu.",
+       "lat": 43.8205,
+       "lng": 7.776,
+       "photo": "./img/lazurowe/la-pigna.jpg"
+      },
+      {
+       "id": "p-l31",
+       "time": "15:10",
+       "title": "Sanktuarium Madonna della Costa",
+       "category": "widok",
+       "desc": "Sanktuarium nad miastem z panoramą.",
+       "lat": 43.8227,
+       "lng": 7.7754
+      },
+      {
+       "id": "p-l32",
+       "time": "15:40",
+       "title": "Stary Port",
+       "category": "widok",
+       "desc": "Porto Vecchio.",
+       "lat": 43.8154,
+       "lng": 7.7805
+      },
+      {
+       "id": "p-l33",
+       "time": "17:00",
+       "title": "Powrót do Nicei",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-l34",
+       "meal": "Obiad",
+       "time": "13:00",
+       "name": "Ristorante Flipper",
+       "address": "Sanremo, centrum",
+       "desc": "Makarony i owoce morza, 15–25 €.",
+       "dishes": [
+        "makaron",
+        "owoce morza"
+       ],
+       "lat": 43.8172,
+       "lng": 7.7754
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Nicei",
+      "address": "Nicea (baza na cały pobyt)",
+      "lat": 43.7009,
+      "lng": 7.2683
+     }
+    },
+    {
+     "id": "d-l4",
+     "date": "2026-12-07",
+     "city": "Monako",
+     "title": "Monako i Monte Carlo",
+     "intro": "Skała Monako z muzeum, katedrą i pałacem, potem port, kasyno i słynny zakręt F1 Fairmont Hairpin.",
+     "tips": [
+      "Pierwsza godzina na parkingach publicznych w Monako jest bezpłatna; 6 h na Chemin des Pêcheurs to ok. 19,70 €.",
+      "Najlepiej jechać bezpłatnie nadmorską M6098 (Basse Corniche) przez Villefranche i Èze."
+     ],
+     "points": [
+      {
+       "id": "p-l35",
+       "time": "10:00",
+       "title": "Wyjazd z Nicei",
+       "category": "transport"
+      },
+      {
+       "id": "p-l36",
+       "time": "11:00",
+       "title": "Parking Chemin des Pêcheurs",
+       "category": "transport",
+       "desc": "Pod zabytkową częścią Monako.",
+       "lat": 43.7308,
+       "lng": 7.4261,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.7308,7.4261",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l37",
+       "time": "11:15",
+       "title": "Muzeum Oceanograficzne",
+       "category": "zabytek",
+       "desc": "Gmach na klifie nad morzem.",
+       "lat": 43.7309,
+       "lng": 7.4255
+      },
+      {
+       "id": "p-l38",
+       "time": "11:40",
+       "title": "Katedra św. Mikołaja",
+       "category": "zabytek",
+       "desc": "Grobowiec Grace Kelly.",
+       "lat": 43.7307,
+       "lng": 7.4219
+      },
+      {
+       "id": "p-l39",
+       "time": "12:00",
+       "title": "Pałac Książęcy i stare miasto",
+       "category": "zabytek",
+       "desc": "Siedziba Grimaldich, zmiana warty.",
+       "lat": 43.7316,
+       "lng": 7.4204,
+       "photo": "./img/lazurowe/palac-monako.jpg"
+      },
+      {
+       "id": "p-l40",
+       "time": "13:30",
+       "title": "Port Hercule",
+       "category": "widok",
+       "desc": "Port z jachtami.",
+       "lat": 43.7355,
+       "lng": 7.4252
+      },
+      {
+       "id": "p-l41",
+       "time": "14:30",
+       "title": "Kasyno Monte Carlo i Hôtel de Paris",
+       "category": "zabytek",
+       "desc": "Najsłynniejsze kasyno świata.",
+       "lat": 43.739,
+       "lng": 7.4272,
+       "photo": "./img/lazurowe/kasyno.jpg"
+      },
+      {
+       "id": "p-l42",
+       "time": "15:00",
+       "title": "Zakręt F1 – Fairmont Hairpin",
+       "category": "widok",
+       "desc": "Najwolniejszy zakręt Formuły 1, widoczny z chodnika przy hotelu Fairmont.",
+       "lat": 43.7401,
+       "lng": 7.4285,
+       "photo": "./img/lazurowe/fairmont-hairpin.jpg"
+      },
+      {
+       "id": "p-l43",
+       "time": "15:30",
+       "title": "Ogród Japoński",
+       "category": "widok",
+       "desc": "Ogród przy promenadzie.",
+       "lat": 43.743,
+       "lng": 7.431
+      },
+      {
+       "id": "p-l44",
+       "time": "17:30",
+       "title": "Powrót do Nicei",
+       "category": "transport"
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-l45",
+       "meal": "Obiad",
+       "time": "12:40",
+       "name": "Marché de la Condamine",
+       "address": "Place d’Armes, Monako",
+       "desc": "Stoiska z lokalnymi specjałami (do 15:30), 10–18 €.",
+       "dishes": [
+        "barbagiuan",
+        "socca"
+       ],
+       "lat": 43.7328,
+       "lng": 7.4207
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Nicei",
+      "address": "Nicea (baza na cały pobyt)",
+      "lat": 43.7009,
+      "lng": 7.2683
+     }
+    },
+    {
+     "id": "d-l5",
+     "date": "2026-12-08",
+     "city": "Nicea",
+     "title": "Nicea i lotnisko",
+     "intro": "Ostatni dzień w Nicei: port, Wzgórze Zamkowe, Cours Saleya, stare miasto, Place Masséna i Promenade des Anglais. O 17:30 wyjazd na lotnisko.",
+     "tips": [
+      "Parking Port Lympia: 2,40 €/h, w godz. 12–14 połowa ceny.",
+      "Na lotnisko bezpłatną M6098 wzdłuż Promenade des Anglais; doliczyć tankowanie i zwrot auta."
+     ],
+     "points": [
+      {
+       "id": "p-l46",
+       "time": "10:00",
+       "title": "Parking Port Lympia",
+       "category": "transport",
+       "desc": "Pierwsze 15 min gratis, ok. 15,60 € za cały dzień.",
+       "lat": 43.6944,
+       "lng": 7.284,
+       "link": "https://www.google.com/maps/search/?api=1&query=43.6944,7.284",
+       "linkLabel": "Parking w nawigacji"
+      },
+      {
+       "id": "p-l47",
+       "time": "10:15",
+       "title": "Stary Port w Nicei",
+       "category": "widok",
+       "desc": "Kolorowe łodzie i kamienice.",
+       "lat": 43.6961,
+       "lng": 7.2845
+      },
+      {
+       "id": "p-l48",
+       "time": "10:40",
+       "title": "Wzgórze Zamkowe (Colline du Château)",
+       "category": "widok",
+       "desc": "Najlepsza panorama Nicei i Baie des Anges.",
+       "lat": 43.6956,
+       "lng": 7.2795,
+       "photo": "./img/lazurowe/nicea-panorama.jpg"
+      },
+      {
+       "id": "p-l49",
+       "time": "11:45",
+       "title": "Cours Saleya – targ i stare miasto",
+       "category": "inne",
+       "desc": "Targ kwiatowy i warzywny.",
+       "lat": 43.6957,
+       "lng": 7.275,
+       "photo": "./img/lazurowe/cours-saleya.jpg"
+      },
+      {
+       "id": "p-l50",
+       "time": "13:15",
+       "title": "Katedra Sainte-Réparate",
+       "category": "zabytek",
+       "desc": "Barokowa katedra w Vieux Nice.",
+       "lat": 43.6972,
+       "lng": 7.2759
+      },
+      {
+       "id": "p-l51",
+       "time": "14:00",
+       "title": "Place Masséna",
+       "category": "zabytek",
+       "desc": "Główny plac z fontanną Apollina.",
+       "lat": 43.6971,
+       "lng": 7.2703,
+       "photo": "./img/lazurowe/place-massena.jpg"
+      },
+      {
+       "id": "p-l52",
+       "time": "14:30",
+       "title": "Promenade des Anglais",
+       "category": "widok",
+       "desc": "Słynny nadmorski bulwar.",
+       "lat": 43.6955,
+       "lng": 7.2669
+      },
+      {
+       "id": "p-l53",
+       "time": "15:45",
+       "title": "Place Garibaldi",
+       "category": "zabytek",
+       "desc": "Arkadowy plac w stylu turyńskim.",
+       "lat": 43.7008,
+       "lng": 7.278
+      },
+      {
+       "id": "p-l54",
+       "time": "17:30",
+       "title": "Wyjazd na lotnisko",
+       "category": "transport",
+       "desc": "Zwrot auta ok. 18:00–18:15.",
+       "lat": 43.6584,
+       "lng": 7.2159
+      }
+     ],
+     "restaurants": [
+      {
+       "id": "r-l55",
+       "meal": "Obiad",
+       "time": "12:30",
+       "name": "Chez Thérésa",
+       "address": "Cours Saleya, Nicea",
+       "desc": "Kultowe nicejskie przekąski, bez pizzy; 8–15 €.",
+       "dishes": [
+        "socca",
+        "pissaladière"
+       ],
+       "lat": 43.6973,
+       "lng": 7.2765
+      }
+     ],
+     "tours": [],
+     "stay": {
+      "name": "Nocleg w Nicei",
+      "address": "Nicea (baza na cały pobyt)",
+      "lat": 43.7009,
+      "lng": 7.2683
+     }
+    }
+   ],
+   "checklist": [],
    "memories": {
     "summary": "",
     "journal": [],
