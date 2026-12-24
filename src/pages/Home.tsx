@@ -34,7 +34,7 @@ export default function Home() {
         ref={ref}
         onPointerMove={move}
         onPointerLeave={() => { ref.current?.style.setProperty('--px', '0'); ref.current?.style.setProperty('--py', '0'); }}
-        className="hero relative grid flex-1 overflow-hidden md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:pl-8"
+        className="hero relative grid flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:pl-8"
       >
         {/* Warstwa 1: zdjęcie autora */}
         <div className="hero-photo relative h-[46vh] min-h-[300px] overflow-hidden md:h-auto md:min-h-[540px]">
@@ -50,9 +50,9 @@ export default function Home() {
 
         {/* Warstwa 2: napis i akcje */}
         <div className="hero-title relative z-10 -mt-24 flex flex-col px-4 pb-8 md:mt-0 md:justify-center md:px-8 md:py-14">
-          <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(40px,6vw,104px)] md:-ml-[100%] md:whitespace-nowrap md:text-right lg:text-[clamp(40px,6.9vw,104px)]">
+          <h1 className="font-display font-black uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(40px,6vw,104px)] w-max self-center whitespace-nowrap text-center md:self-end lg:text-[clamp(40px,6.9vw,104px)]">
             <span className="hero-line block">Podróże</span>
-            <span className="hero-line block text-right">z&nbsp;Rondlem</span>
+            <span className="hero-line block">z&nbsp;Rondlem</span>
           </h1>
           <p className="hero-line mt-6 max-w-[34ch] text-xl leading-relaxed text-ink-soft md:mt-14 md:max-w-[30ch] md:text-[27px]">
             Plany wypraw dzień po dniu: godziny, miejsca na mapie, restauracje i wycieczki. Po powrocie wspomnienia, oceny i zdjęcia.
