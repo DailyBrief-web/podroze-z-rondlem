@@ -39,10 +39,10 @@ export default function Home() {
         {/* Warstwa 1: zdjęcie autora */}
         <div className="hero-photo relative h-[46vh] min-h-[300px] overflow-hidden md:h-auto md:min-h-[540px]">
           <img
-            src="./img/autor.jpg"
-            srcSet="./img/autor-640.jpg 640w, ./img/autor.jpg 1206w"
+            src="./img/autor-rondel.jpg"
+            srcSet="./img/autor-rondel-640.jpg 640w, ./img/autor-rondel.jpg 1206w"
             sizes="(min-width: 768px) 60vw, 100vw"
-            alt="Autor strony w okularach przeciwsłonecznych i z plecakiem, w tle wysokie stalowe drzewa Gardens by the Bay w Singapurze"
+            alt="Autor strony z rondlem na głowie, w okularach przeciwsłonecznych i z plecakiem, w tle wysokie stalowe drzewa Gardens by the Bay w Singapurze"
             className="absolute inset-[-24px] h-[calc(100%+48px)] w-[calc(100%+48px)] max-w-none object-cover object-[60%_22%] md:left-[-18%] md:w-[calc(118%+24px)] 2xl:left-[-12%] 2xl:w-[calc(112%+24px)]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/10 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:via-[58%] 2xl:via-[72%] md:to-paper" aria-hidden />
@@ -58,8 +58,8 @@ export default function Home() {
             Plany wypraw dzień po dniu: godziny, miejsca na mapie, restauracje i wycieczki. Po powrocie wspomnienia, oceny i zdjęcia.
           </p>
           <div className="hero-line mt-8 flex flex-wrap gap-4 md:mt-10">
-            <LinkButton href="#/planowane" variant="primary" size="xl">Wycieczki planowane</LinkButton>
-            <LinkButton href="#/zakonczone" size="xl">Wycieczki zakończone</LinkButton>
+            <LinkButton href="#/planowane" variant="primary" size="xl" className="md:max-lg:px-5 md:max-lg:text-base">Wycieczki planowane</LinkButton>
+            <LinkButton href="#/zakonczone" size="xl" className="md:max-lg:px-5 md:max-lg:text-base">Wycieczki zakończone</LinkButton>
             <a href="#/wszystkie" className="group inline-flex h-12 basis-full items-center gap-3 text-lg font-bold text-ink hover:text-brand">
               <FolderOpen size={24} className="text-brand" aria-hidden /> Zobacz wszystkie podróże
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" aria-hidden />
