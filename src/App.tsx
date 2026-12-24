@@ -7,6 +7,7 @@ import { BottomNav, TopNav } from './components/Nav';
 import { Button, LinkButton, ToastProvider, useToast } from './components/ui';
 import Home from './pages/Home';
 import { Finished, Planned } from './pages/Worlds';
+import AllTrips from './pages/AllTrips';
 import TripView from './pages/TripView';
 import NewTrip, { TripForm } from './pages/Editor';
 
@@ -95,6 +96,7 @@ function Routes() {
   if (!a) page = <Home />;
   else if (a === 'planowane') page = <Planned view={b || ''} />;
   else if (a === 'zakonczone') page = <Finished />;
+  else if (a === 'wszystkie') page = <AllTrips />;
   else if (a === 'new') page = <NewTrip mode={route.query.get('mode')} />;
   else if (a === 'today') page = <Today />;
   else if (a === 'share' && b) page = <Shared data={b} day={route.query.get('day')} />;
