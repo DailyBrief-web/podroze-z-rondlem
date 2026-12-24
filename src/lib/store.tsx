@@ -151,7 +151,7 @@ const SUB = ['', 'kalendarz', 'dodaj'];
 const depthOf = (r: Route) => {
   const [a, , c] = r.parts;
   if (!a) return 0;
-  if (a === 'planowane' || a === 'zakonczone' || a === 'today') return 1;
+  if (a === 'planowane' || a === 'zakonczone' || a === 'wszystkie' || a === 'today') return 1;
   if (a === 'trip' && c === 'edit') return 3;
   return 2;
 };

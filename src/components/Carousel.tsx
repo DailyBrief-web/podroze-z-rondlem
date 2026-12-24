@@ -116,7 +116,7 @@ function Slide({ children, active }: { children: ReactNode; active: boolean }) {
   );
 }
 
-export function TripCard({ trip }: { trip: Trip }) {
+export function TripCard({ trip, morph = true }: { trip: Trip; morph?: boolean }) {
   const isArchive = trip.status === 'archive';
   const today = todayISO();
   const until = daysBetween(today, trip.start);
@@ -125,7 +125,7 @@ export function TripCard({ trip }: { trip: Trip }) {
   const ongoing = !isArchive && until <= 0 && daysBetween(today, trip.end) >= 0;
   return (
     <a href={`#/trip/${trip.id}`} className="group flex h-full min-h-[420px] flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-brand">
-      <div className="relative aspect-[4/3] overflow-hidden" style={{ viewTransitionName: `cover-${trip.id}` }}>
+      <div className="relative aspect-[4/3] overflow-hidden" style={morph ? { viewTransitionName: `cover-${trip.id}` } : undefined}>
         <Cover trip={trip} />
         <span className="absolute left-4 top-4 rounded-md bg-black/80 px-2.5 py-1 text-sm font-bold">
           {isArchive ? 'Zakończona' : ongoing ? 'Trwa teraz' : until > 0 ? `Za ${until} ${plural(until, 'dzień', 'dni', 'dni')}` : 'Planowana'}
